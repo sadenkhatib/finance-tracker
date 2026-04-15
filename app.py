@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from categoriser import categorise
+from mapper import map_csv
 
 st.set_page_config(page_title="Finance Tracker", page_icon="💰", layout="wide")
 
@@ -17,20 +18,24 @@ with st.sidebar:
 # ── Load & process data ────────────────────────────────────────────────────────
 @st.cache_data
 def load_data(file):
-    df = pd.read_csv(file)
-    df.columns = df.columns.str.strip()
-    df["Date"] = pd.to_datetime(df["Date"])
+    raw = pd.read_csv(file)
+    raw.columns = raw.columns.str.strip()
+    df, mapping, warnings = map_csv(raw)
     df["Category"] = df["Description"].apply(categorise)
     df["Month"] = df["Date"].dt.to_period("M").astype(str)
     df["Week"] = df["Date"].dt.to_period("W").astype(str)
     df["Year"] = df["Date"].dt.year.astype(str)
-    return df
+    return df, warnings
 
 if uploaded_file is None:
     st.info("Upload a CSV file using the sidebar to get started.")
     st.stop()
 
-df = load_data(uploaded_file)
+df, warnings = load_data(uploaded_file)
+
+if warnings:
+    for w in warnings:
+        st.warning(w)
 
 # ── Sidebar filters ────────────────────────────────────────────────────────────
 with st.sidebar:
