@@ -97,6 +97,57 @@ with tab1:
         fig2.update_layout(margin=dict(t=0, b=0, l=0, r=0))
         st.plotly_chart(fig2, use_container_width=True)
 
+    # ── Month-over-month insights ──────────────────────────────────────────────
+    st.markdown("---")
+    st.subheader("Month-over-Month Insights")
+
+    sorted_months = sorted(debits["Month"].unique())
+
+    if len(sorted_months) >= 2:
+        current_month = sorted_months[-1]
+        previous_month = sorted_months[-2]
+
+        current_spend = debits[debits["Month"] == current_month].groupby("Category")["Amount"].sum()
+        previous_spend = debits[debits["Month"] == previous_month].groupby("Category")["Amount"].sum()
+
+        all_cats = set(current_spend.index) | set(previous_spend.index)
+        insights = []
+
+        for cat in all_cats:
+            curr = current_spend.get(cat, 0)
+            prev = previous_spend.get(cat, 0)
+            if prev > 0:
+                pct_change = ((curr - prev) / prev) * 100
+                if abs(pct_change) >= 10:
+                    direction = "more" if pct_change > 0 else "less"
+                    insights.append((abs(pct_change), cat, curr, prev, pct_change, direction))
+
+        insights.sort(reverse=True)
+
+        if insights:
+            col_a, col_b = st.columns(2)
+            increases = [(c, cat, curr, prev, pct, d) for c, cat, curr, prev, pct, d in insights if pct > 0]
+            decreases = [(c, cat, curr, prev, pct, d) for c, cat, curr, prev, pct, d in insights if pct < 0]
+
+            with col_a:
+                st.markdown(f"**vs {previous_month}**")
+                for _, cat, curr, prev, pct, _ in increases[:5]:
+                    st.error(f"**{cat}** up {abs(pct):.0f}% — ${prev:,.0f} → ${curr:,.0f}")
+            with col_b:
+                st.markdown("&nbsp;")
+                for _, cat, curr, prev, pct, _ in decreases[:5]:
+                    st.success(f"**{cat}** down {abs(pct):.0f}% — ${prev:,.0f} → ${curr:,.0f}")
+
+            total_curr = debits[debits["Month"] == current_month]["Amount"].sum()
+            total_prev = debits[debits["Month"] == previous_month]["Amount"].sum()
+            total_change = ((total_curr - total_prev) / total_prev) * 100 if total_prev > 0 else 0
+            direction = "more" if total_change > 0 else "less"
+            st.info(f"Overall you spent **{abs(total_change):.0f}% {direction}** in {current_month} compared to {previous_month} (${total_prev:,.0f} → ${total_curr:,.0f})")
+        else:
+            st.caption("No significant changes between the last two months.")
+    else:
+        st.caption("Need at least 2 months of data to show insights.")
+
 # ── Tab 2: Transactions ────────────────────────────────────────────────────────
 with tab2:
     st.subheader("All Transactions")
