@@ -1,8 +1,9 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-from categoriser import categorise
+from categoriser import categorise, CATEGORY_KEYWORDS
 from mapper import map_csv
+from corrections import load_corrections, save_correction, apply_corrections
 
 st.set_page_config(page_title="Finance Tracker", page_icon="💰", layout="wide")
 
@@ -21,7 +22,6 @@ def load_data(file):
     raw = pd.read_csv(file)
     raw.columns = raw.columns.str.strip()
     df, mapping, warnings = map_csv(raw)
-    df["Category"] = df["Description"].apply(categorise)
     df["Month"] = df["Date"].dt.to_period("M").astype(str)
     df["Week"] = df["Date"].dt.to_period("W").astype(str)
     df["Year"] = df["Date"].dt.year.astype(str)
@@ -32,6 +32,12 @@ if uploaded_file is None:
     st.stop()
 
 df, warnings = load_data(uploaded_file)
+
+# Apply auto-categorisation + user corrections
+corrections = load_corrections()
+df["Category"] = df["Description"].apply(
+    lambda d: apply_corrections(d, categorise(d), corrections)
+)
 
 if warnings:
     for w in warnings:
@@ -94,18 +100,36 @@ with tab1:
 # ── Tab 2: Transactions ────────────────────────────────────────────────────────
 with tab2:
     st.subheader("All Transactions")
+    st.caption("Change a category by editing the Category column directly. Corrections are remembered for future uploads.")
 
     search = st.text_input("Search by description")
     display = filtered.copy()
     if search:
         display = display[display["Description"].str.contains(search, case=False)]
 
-    display = display.sort_values("Date", ascending=False)
-    st.dataframe(
+    display = display.sort_values("Date", ascending=False).reset_index(drop=True)
+
+    all_categories = sorted(CATEGORY_KEYWORDS.keys()) + ["Other"]
+
+    edited = st.data_editor(
         display[["Date", "Description", "Amount", "Transaction Type", "Category", "Account Name"]],
+        column_config={
+            "Category": st.column_config.SelectboxColumn(
+                "Category",
+                options=all_categories,
+                required=True,
+            )
+        },
         use_container_width=True,
         hide_index=True,
     )
+
+    # Save any category changes the user made
+    changed = edited[edited["Category"] != display["Category"]]
+    if not changed.empty:
+        for _, row in changed.iterrows():
+            save_correction(row["Description"], row["Category"])
+        st.success(f"Saved {len(changed)} correction(s). They'll apply automatically next time.")
 
 # ── Tab 3: Trends ──────────────────────────────────────────────────────────────
 with tab3:
