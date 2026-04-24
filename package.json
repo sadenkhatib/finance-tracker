@@ -1,0 +1,10 @@
+{
+  "name": "clarity",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c magenta,cyan \"uvicorn clarity.backend.main:app --reload --port 8000\" \"npm run dev --prefix clarity/frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

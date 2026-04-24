@@ -2,3 +2,12 @@ __pycache__/
 *.pyc
 .claude/
 .env
+node_modules/
+venv/
+.venv/
+*.egg-info/
+dist/
+.DS_Store
+clarity/frontend/dist/
+
+
