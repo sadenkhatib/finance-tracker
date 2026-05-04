@@ -30,6 +30,7 @@ export function TransactionTable({
   const [sortKey, setSortKey]       = useState<SortKey>('date');
   const [sortDir, setSortDir]       = useState<SortDir>(-1);
   const [correcting, setCorrecting] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
     let list = [...transactions];
@@ -346,20 +347,44 @@ export function TransactionTable({
                     </Badge>
                   </td>
                   <td style={{ padding: '14px 20px' }}>
-                    <button
-                      onClick={() => onDelete(tx.id)}
-                      style={{
-                        padding: '5px 10px',
-                        borderRadius: 8,
-                        border: `1px solid ${C.border}`,
-                        background: C.bg,
-                        color: C.red,
-                        fontSize: 12,
-                        fontWeight: 600,
-                      }}
-                    >
-                      Delete
-                    </button>
+                    {confirmDelete === tx.id ? (
+                      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                        <button
+                          onClick={() => { onDelete(tx.id); setConfirmDelete(null); }}
+                          style={{
+                            padding: '5px 10px', borderRadius: 8, border: 'none',
+                            background: C.red, color: '#fff', fontSize: 12, fontWeight: 600,
+                          }}
+                        >
+                          Delete
+                        </button>
+                        <button
+                          onClick={() => setConfirmDelete(null)}
+                          style={{
+                            padding: '5px 10px', borderRadius: 8,
+                            border: `1px solid ${C.border}`,
+                            background: C.bg, color: C.textMid, fontSize: 12, fontWeight: 600,
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => setConfirmDelete(tx.id)}
+                        style={{
+                          padding: '5px 10px',
+                          borderRadius: 8,
+                          border: `1px solid ${C.border}`,
+                          background: C.bg,
+                          color: C.red,
+                          fontSize: 12,
+                          fontWeight: 600,
+                        }}
+                      >
+                        Delete
+                      </button>
+                    )}
                   </td>
                 </tr>
               );

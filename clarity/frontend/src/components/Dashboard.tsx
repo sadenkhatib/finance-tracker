@@ -10,9 +10,17 @@ interface DashboardProps {
   onAdd: () => void;
   onUpload: (file: File) => Promise<void>;
   uploading: boolean;
+  onViewAll: () => void;
 }
 
-export function Dashboard({ transactions, onAdd, onUpload, uploading }: DashboardProps) {
+function greeting(): string {
+  const h = new Date().getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 18) return 'Good afternoon';
+  return 'Good evening';
+}
+
+export function Dashboard({ transactions, onAdd, onUpload, uploading, onViewAll }: DashboardProps) {
   const monthlyTxs = transactions.filter((t) => isCurrentMonth(t.date));
   const income  = monthlyTxs.filter((t) => t.amount > 0).reduce((s, t) => s + t.amount, 0);
   const expense = monthlyTxs.filter((t) => t.amount < 0).reduce((s, t) => s + Math.abs(t.amount), 0);
@@ -40,7 +48,7 @@ export function Dashboard({ transactions, onAdd, onUpload, uploading }: Dashboar
     return (
       <div className="fade-up">
         <div style={{ marginBottom: 24 }}>
-          <div style={{ fontSize: 24, fontWeight: 700, color: C.text }}>Good morning 👋</div>
+          <div style={{ fontSize: 24, fontWeight: 700, color: C.text }}>{greeting()} 👋</div>
           <div style={{ fontSize: 14, color: C.textMid, marginTop: 3 }}>
             Welcome to Clarity — your personal finance dashboard
           </div>
@@ -57,7 +65,7 @@ export function Dashboard({ transactions, onAdd, onUpload, uploading }: Dashboar
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <div style={{ fontSize: 24, fontWeight: 700, color: C.text }}>Good morning 👋</div>
+          <div style={{ fontSize: 24, fontWeight: 700, color: C.text }}>{greeting()} 👋</div>
           <div style={{ fontSize: 14, color: C.textMid, marginTop: 3 }}>
             Here's your financial overview for {monthLabel}
           </div>
@@ -143,6 +151,20 @@ export function Dashboard({ transactions, onAdd, onUpload, uploading }: Dashboar
           }}
         >
           <div style={{ fontSize: 16, fontWeight: 700 }}>Recent Transactions</div>
+          <button
+            onClick={onViewAll}
+            style={{
+              background: 'none',
+              border: 'none',
+              color: C.blue,
+              fontSize: 13,
+              fontWeight: 600,
+              cursor: 'pointer',
+              padding: 0,
+            }}
+          >
+            View all →
+          </button>
         </div>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>

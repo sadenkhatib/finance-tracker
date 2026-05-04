@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { C, CAT_META } from '../tokens';
 import { fmt, isCurrentMonth } from '../utils';
 import { Card, StatCard, Badge } from './shared';
@@ -9,7 +9,9 @@ interface BudgetConfig {
   limit: number;
 }
 
-const DEFAULT_BUDGETS: BudgetConfig[] = [
+const STORAGE_KEY = 'clarity_budgets';
+
+const FALLBACK_BUDGETS: BudgetConfig[] = [
   { category: 'Dining',        limit: 400  },
   { category: 'Entertainment', limit: 150  },
   { category: 'Transport',     limit: 200  },
@@ -20,23 +22,39 @@ const DEFAULT_BUDGETS: BudgetConfig[] = [
   { category: 'Subscriptions', limit: 100  },
 ];
 
+function loadBudgets(): BudgetConfig[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw) as BudgetConfig[];
+  } catch { /* ignore */ }
+  return FALLBACK_BUDGETS;
+}
+
+function saveBudgets(budgets: BudgetConfig[]) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(budgets));
+}
+
 interface BudgetsProps {
   transactions: Transaction[];
 }
 
 export function Budgets({ transactions }: BudgetsProps) {
+  const [configs, setConfigs] = useState<BudgetConfig[]>(loadBudgets);
+  const [editing, setEditing] = useState<Category | null>(null);
+  const [draft, setDraft] = useState('');
+
   const budgets = useMemo(() => {
     const monthlyTxs = transactions.filter((t) => isCurrentMonth(t.date) && t.amount < 0);
     const spentMap: Partial<Record<Category, number>> = {};
     monthlyTxs.forEach((t) => {
       spentMap[t.category] = (spentMap[t.category] ?? 0) + Math.abs(t.amount);
     });
-    return DEFAULT_BUDGETS.map((b) => ({
+    return configs.map((b) => ({
       ...b,
       spent: spentMap[b.category] ?? 0,
       meta: CAT_META[b.category],
     }));
-  }, [transactions]);
+  }, [transactions, configs]);
 
   const totalLimit = budgets.reduce((s, b) => s + b.limit, 0);
   const totalSpent = budgets.reduce((s, b) => s + b.spent, 0);
@@ -44,6 +62,21 @@ export function Budgets({ transactions }: BudgetsProps) {
 
   const now = new Date();
   const monthLabel = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+  const startEdit = (cat: Category, currentLimit: number) => {
+    setEditing(cat);
+    setDraft(String(currentLimit));
+  };
+
+  const saveEdit = (cat: Category) => {
+    const val = parseFloat(draft);
+    if (!isNaN(val) && val >= 0) {
+      const updated = configs.map((c) => c.category === cat ? { ...c, limit: val } : c);
+      setConfigs(updated);
+      saveBudgets(updated);
+    }
+    setEditing(null);
+  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }} className="fade-up">
@@ -89,23 +122,19 @@ export function Budgets({ transactions }: BudgetsProps) {
       {/* Category cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 16 }}>
         {budgets.map((b) => {
-          const pct       = b.limit > 0 ? Math.min(100, (b.spent / b.limit) * 100) : 0;
-          const barColor  = pct >= 100 ? C.red : pct >= 85 ? C.amber : C.green;
-          const isWarn    = pct >= 85;
+          const pct      = b.limit > 0 ? Math.min(100, (b.spent / b.limit) * 100) : 0;
+          const barColor = pct >= 100 ? C.red : pct >= 85 ? C.amber : C.green;
+          const isWarn   = pct >= 85;
+          const isEditingThis = editing === b.category;
 
           return (
             <Card key={b.category} style={{ padding: '20px 24px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 16 }}>
                 <div
                   style={{
-                    width: 46,
-                    height: 46,
-                    borderRadius: 14,
+                    width: 46, height: 46, borderRadius: 14,
                     background: b.meta.color + '18',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: 22,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22,
                   }}
                 >
                   {b.meta.icon}
@@ -113,7 +142,37 @@ export function Budgets({ transactions }: BudgetsProps) {
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>{b.category}</div>
                   <div style={{ fontSize: 13, color: C.textLight, marginTop: 2 }}>
-                    {fmt(b.spent)} of {fmt(b.limit)}
+                    {fmt(b.spent)} of{' '}
+                    {isEditingThis ? (
+                      <input
+                        autoFocus
+                        value={draft}
+                        onChange={(e) => setDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') saveEdit(b.category);
+                          if (e.key === 'Escape') setEditing(null);
+                        }}
+                        onBlur={() => saveEdit(b.category)}
+                        style={{
+                          width: 70, padding: '2px 6px', borderRadius: 6,
+                          border: `1.5px solid ${C.blue}`,
+                          fontSize: 13, color: C.text, outline: 'none',
+                          background: '#fff',
+                        }}
+                      />
+                    ) : (
+                      <button
+                        onClick={() => startEdit(b.category, b.limit)}
+                        title="Click to edit limit"
+                        style={{
+                          background: 'none', border: 'none', padding: 0,
+                          fontSize: 13, color: C.textLight, cursor: 'pointer',
+                          textDecoration: 'underline dotted',
+                        }}
+                      >
+                        {fmt(b.limit)}
+                      </button>
+                    )}
                   </div>
                 </div>
                 <div style={{ fontSize: 16, fontWeight: 700, color: barColor }}>

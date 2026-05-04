@@ -1,9 +1,20 @@
+import uuid
 import pandas as pd
 from fastapi import APIRouter
+from pydantic import BaseModel
+from typing import Literal
 
 from clarity.backend.routers.transactions import _store
 
 router = APIRouter(prefix="/insights", tags=["insights"])
+
+InsightType = Literal["positive", "negative", "neutral"]
+
+
+class Insight(BaseModel):
+    id: str
+    text: str
+    type: InsightType
 
 
 def _transactions_df() -> pd.DataFrame:
@@ -80,11 +91,24 @@ def _largest_single_expense(df: pd.DataFrame) -> str | None:
     return f"Largest single expense: {row['merchant']} (£{abs(row['amount']):.2f})"
 
 
-@router.get("", response_model=list[str])
-def get_insights() -> list[str]:
+def _classify(text: str) -> InsightType:
+    lowered = text.lower()
+    if any(w in lowered for w in ("up ", "more", "highest", "largest", "over")):
+        return "negative"
+    if any(w in lowered for w in ("down ", "less", "lower", "saved")):
+        return "positive"
+    return "neutral"
+
+
+def _make(text: str) -> Insight:
+    return Insight(id=str(uuid.uuid4()), text=text, type=_classify(text))
+
+
+@router.get("", response_model=list[Insight])
+def get_insights() -> list[Insight]:
     df = _transactions_df()
     if df.empty:
-        return ["Upload a CSV to see personalised insights"]
+        return [_make("Upload a CSV to see personalised insights")]
 
     generators = [
         _top_category_insight,
@@ -94,10 +118,10 @@ def get_insights() -> list[str]:
         _largest_single_expense,
     ]
 
-    chips: list[str] = []
+    chips: list[Insight] = []
     for fn in generators:
         result = fn(df)
         if result:
-            chips.append(result)
+            chips.append(_make(result))
 
-    return chips if chips else ["Not enough data for insights yet"]
+    return chips if chips else [_make("Not enough data for insights yet")]

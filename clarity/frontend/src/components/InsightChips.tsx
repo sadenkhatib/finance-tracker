@@ -11,12 +11,34 @@ function chipTheme(type: Insight['type']): { color: string; bg: string; icon: st
 
 export function InsightChips() {
   const [insights, setInsights] = useState<Insight[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     api.getInsights()
       .then(setInsights)
-      .catch(() => setInsights([]));
+      .catch(() => setInsights([]))
+      .finally(() => setLoading(false));
   }, []);
+
+  if (loading) {
+    return (
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+        {[200, 260, 180].map((w) => (
+          <div
+            key={w}
+            style={{
+              height: 36,
+              width: w,
+              borderRadius: 99,
+              background: C.border,
+              opacity: 0.6,
+              animation: 'pulse 1.4s ease-in-out infinite',
+            }}
+          />
+        ))}
+      </div>
+    );
+  }
 
   if (insights.length === 0) return null;
 

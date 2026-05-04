@@ -1,19 +1,22 @@
 import { useState } from 'react';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthPage } from './components/AuthPage';
 import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
 import { TransactionTable } from './components/TransactionTable';
 import { Budgets } from './components/Budgets';
 import { Analytics } from './components/Analytics';
+import { Settings } from './components/Settings';
 import { AddModal } from './components/AddModal';
 import { useTransactions } from './hooks/useTransactions';
 import { C } from './tokens';
 import type { Transaction } from './types';
 
-export type Screen = 'dashboard' | 'transactions' | 'budgets' | 'analytics';
+export type Screen = 'dashboard' | 'transactions' | 'budgets' | 'analytics' | 'settings';
 
 function LoadingScreen() {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', flexDirection: 'column', gap: 16 }}>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', flexDirection: 'column', gap: 16 }}>
       <div style={{ fontSize: 32 }}>💎</div>
       <div style={{ fontSize: 15, color: C.textMid }}>Loading your finances…</div>
     </div>
@@ -41,7 +44,9 @@ function Banner({ message, color, bg }: { message: string; color: string; bg: st
   );
 }
 
-export function App() {
+function AppShell() {
+  const { user, loading } = useAuth();
+
   const [screen, setScreen] = useState<Screen>(() => {
     const saved = localStorage.getItem('clarity_screen');
     return (saved as Screen | null) ?? 'dashboard';
@@ -50,7 +55,7 @@ export function App() {
 
   const {
     transactions,
-    loading,
+    loading: txLoading,
     uploading,
     error,
     uploadError,
@@ -70,17 +75,20 @@ export function App() {
     setShowAdd(false);
   };
 
+  if (loading) return <LoadingScreen />;
+  if (!user)   return <AuthPage />;
+
   return (
     <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
       <Sidebar active={screen} onNav={navigate} />
       <main style={{ flex: 1, overflow: 'auto', padding: '32px 36px' }}>
-        {loading ? (
+        {txLoading ? (
           <LoadingScreen />
         ) : (
           <>
             {error && (
               <Banner
-                message={`⚠️ Backend unreachable — ${error}. Make sure the backend is running on port 8000.`}
+                message={`⚠️ Backend unreachable — make sure it's running on port 8000.`}
                 color={C.red}
                 bg={C.redLight}
               />
@@ -106,6 +114,7 @@ export function App() {
                 onAdd={() => setShowAdd(true)}
                 onUpload={uploadCSV}
                 uploading={uploading}
+                onViewAll={() => navigate('transactions')}
               />
             )}
             {screen === 'transactions' && (
@@ -118,8 +127,9 @@ export function App() {
                 uploading={uploading}
               />
             )}
-            {screen === 'budgets' && <Budgets transactions={transactions} />}
-            {screen === 'analytics' && <Analytics transactions={transactions} />}
+            {screen === 'budgets'      && <Budgets transactions={transactions} />}
+            {screen === 'analytics'    && <Analytics transactions={transactions} />}
+            {screen === 'settings'     && <Settings />}
           </>
         )}
       </main>
@@ -128,5 +138,13 @@ export function App() {
         <AddModal onSave={handleSave} onClose={() => setShowAdd(false)} />
       )}
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <AuthProvider>
+      <AppShell />
+    </AuthProvider>
   );
 }
