@@ -31,7 +31,15 @@ VITE_SUPABASE_URL=
 VITE_SUPABASE_ANON_KEY=
 ```
 
-Then from the project root:
+One-time setup from the project root:
+
+```
+python3 -m venv venv
+venv/bin/pip install -r requirements.txt
+npm install && npm install --prefix frontend
+```
+
+Then:
 
 ```
 npm run dev
