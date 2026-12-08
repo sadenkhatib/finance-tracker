@@ -1,8 +1,14 @@
 import type { Category } from './types';
 
 export const C = {
-  navy:        '#0B1628',
-  navyMid:     '#1a2e4a',
+  // Brand — derived from logo
+  brand:       '#1e5f56',   // dark teal (C ring)
+  brandMid:    '#165249',   // hover/pressed teal
+  brandLight:  '#e8f5f3',   // tinted bg
+  gold:        '#c9a84c',   // logo arrow accent
+  goldLight:   '#fdf6e3',
+
+  // Semantic
   blue:        '#2563eb',
   blueLight:   '#eff6ff',
   green:       '#16a34a',
@@ -15,13 +21,22 @@ export const C = {
   purpleLight: '#f5f3ff',
   teal:        '#0891b2',
   tealLight:   '#ecfeff',
+
+  // Text
   text:        '#0d1a2d',
   textMid:     '#4a5568',
   textLight:   '#8897ab',
+
+  // Surface
   bg:          '#f0f2f5',
   card:        '#ffffff',
   border:      '#e8edf3',
-  sidebar:     '#0B1628',
+  sidebar:     '#0e2b27',   // deep teal sidebar
+  sidebarMid:  '#1a4d45',
+
+  // Legacy aliases kept for compat
+  navy:        '#0e2b27',
+  navyMid:     '#1a4d45',
 } as const;
 
 export const CAT_META: Record<Category, { icon: string; color: string }> = {

@@ -2,7 +2,7 @@ import json
 import os
 import re
 
-from clarity.backend.corrections import load_corrections
+from backend.corrections import load_corrections
 
 # Categories match CLAUDE.md exactly.
 # Patterns use fragments, never full merchant names.

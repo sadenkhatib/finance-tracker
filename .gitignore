@@ -8,6 +8,6 @@ venv/
 *.egg-info/
 dist/
 .DS_Store
-clarity/frontend/dist/
+screenshots/
 
 

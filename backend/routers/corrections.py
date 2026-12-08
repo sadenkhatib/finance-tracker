@@ -1,8 +1,8 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from clarity.backend.corrections import save_correction, VALID_CATEGORIES
-from clarity.backend.routers.transactions import _store
+from backend.corrections import save_correction, VALID_CATEGORIES
+from backend.routers.transactions import _store
 
 router = APIRouter(prefix="/corrections", tags=["corrections"])
 

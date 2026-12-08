@@ -4,7 +4,7 @@ from fastapi import APIRouter
 from pydantic import BaseModel
 from typing import Literal
 
-from clarity.backend.routers.transactions import _store
+from backend.routers.transactions import _store
 
 router = APIRouter(prefix="/insights", tags=["insights"])
 

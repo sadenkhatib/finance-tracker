@@ -6,10 +6,10 @@ from typing import Annotated
 import pandas as pd
 from fastapi import APIRouter, HTTPException, UploadFile, File
 
-from clarity.backend.mapper import map_csv
-from clarity.backend.categoriser import categorise_batch
-from clarity.backend.corrections import load_corrections
-from clarity.backend.models import Transaction
+from backend.mapper import map_csv
+from backend.categoriser import categorise_batch
+from backend.corrections import load_corrections
+from backend.models import Transaction
 
 router = APIRouter(prefix="/transactions", tags=["transactions"])
 

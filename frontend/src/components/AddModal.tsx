@@ -99,7 +99,7 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
                 background: type === t ? C.card : 'transparent',
                 color: type === t ? (t === 'expense' ? C.red : C.green) : C.textMid,
                 boxShadow: type === t ? '0 1px 4px rgba(0,0,0,0.08)' : 'none',
-                transition: 'all 0.18s',
+                transition: 'background 0.15s, color 0.15s, box-shadow 0.15s',
               }}
             >
               {t === 'expense' ? '— Expense' : '+ Income'}
@@ -121,7 +121,7 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
               onChange={(e) => setAmt(e.target.value)}
               type="number"
               placeholder="0.00"
-              onFocus={(e) => (e.target.style.borderColor = C.blue)}
+              onFocus={(e) => (e.target.style.borderColor = C.brand)}
               onBlur={(e) => (e.target.style.borderColor = C.border)}
               style={{
                 width: '100%',
@@ -148,7 +148,7 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="e.g. Starbucks"
-            onFocus={(e) => (e.target.style.borderColor = C.blue)}
+            onFocus={(e) => (e.target.style.borderColor = C.brand)}
             onBlur={(e) => (e.target.style.borderColor = C.border)}
             style={{
               width: '100%',
@@ -204,9 +204,9 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
                   border: 'none',
                   fontSize: 13,
                   fontWeight: 500,
-                  background: cat === c ? C.navy : C.bg,
+                  background: cat === c ? C.brand : C.bg,
                   color: cat === c ? '#fff' : C.textMid,
-                  transition: 'all 0.15s',
+                  transition: 'background 0.15s, color 0.15s',
                 }}
               >
                 <span>{CAT_META[c].icon}</span>
@@ -226,10 +226,10 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
             border: 'none',
             fontSize: 16,
             fontWeight: 700,
-            background: valid ? C.navy : '#cbd5e1',
+            background: valid ? C.brand : '#cbd5e1',
             color: '#fff',
             cursor: valid ? 'pointer' : 'not-allowed',
-            transition: 'all 0.2s',
+            transition: 'background 0.2s, opacity 0.2s',
           }}
         >
           Save Transaction

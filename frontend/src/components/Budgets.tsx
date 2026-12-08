@@ -107,7 +107,7 @@ export function Budgets({ transactions }: BudgetsProps) {
             style={{
               height: '100%',
               width: `${Math.min(100, overallPct)}%`,
-              background: `linear-gradient(90deg,${C.green},${C.blue})`,
+              background: `linear-gradient(90deg,${C.brand},${C.gold})`,
               borderRadius: 99,
               transition: 'width 0.6s',
             }}

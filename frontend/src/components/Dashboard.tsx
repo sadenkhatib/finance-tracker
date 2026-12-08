@@ -81,7 +81,7 @@ export function Dashboard({ transactions, onAdd, onUpload, uploading, onViewAll 
               padding: '11px 20px',
               borderRadius: 12,
               border: 'none',
-              background: C.navy,
+              background: C.brand,
               color: '#fff',
               fontSize: 14,
               fontWeight: 600,

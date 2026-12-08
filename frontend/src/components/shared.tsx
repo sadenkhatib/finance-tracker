@@ -17,6 +17,7 @@ export function Card({ children, style, className }: CardProps) {
         background: C.card,
         borderRadius: 16,
         border: `1px solid ${C.border}`,
+        boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(14,43,39,0.06)',
         padding: 24,
         ...style,
       }}
@@ -149,7 +150,7 @@ export function UploadButton({ onUpload, label = 'Upload CSV', uploading = false
         gap: 8,
         padding: '11px 20px',
         borderRadius: 12,
-        background: uploading ? '#93c5fd' : C.blue,
+        background: uploading ? C.brandMid : C.brand,
         color: '#fff',
         fontSize: 14,
         fontWeight: 600,

@@ -97,24 +97,8 @@ export function Sidebar({ active, onNav }: SidebarProps) {
       }}
     >
       {/* Logo */}
-      <div style={{ padding: '0 24px 32px', display: 'flex', alignItems: 'center', gap: 10 }}>
-        <div
-          style={{
-            width: 36,
-            height: 36,
-            borderRadius: 11,
-            background: 'linear-gradient(135deg,#3b82f6,#06b6d4)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 18,
-          }}
-        >
-          💎
-        </div>
-        <div style={{ color: '#fff', fontSize: 18, fontWeight: 700, letterSpacing: -0.3 }}>
-          Clarity
-        </div>
+      <div style={{ padding: '0 20px 32px' }}>
+        <img src="/logo.png" alt="Clarity Finance Tracker" style={{ width: 148, height: 'auto', display: 'block' }} />
       </div>
 
       {/* Nav */}
@@ -142,7 +126,7 @@ export function Sidebar({ active, onNav }: SidebarProps) {
                 color: isActive ? '#fff' : 'rgba(255,255,255,0.5)',
                 fontSize: 14,
                 fontWeight: isActive ? 600 : 500,
-                transition: 'all 0.15s',
+                transition: 'background 0.15s, color 0.15s',
                 textAlign: 'left',
                 width: '100%',
                 cursor: 'pointer',
@@ -157,7 +141,7 @@ export function Sidebar({ active, onNav }: SidebarProps) {
                     width: 6,
                     height: 6,
                     borderRadius: '50%',
-                    background: '#3b82f6',
+                    background: C.gold,
                   }}
                 />
               )}
@@ -252,7 +236,7 @@ export function Sidebar({ active, onNav }: SidebarProps) {
               width: 34,
               height: 34,
               borderRadius: '50%',
-              background: 'linear-gradient(135deg,#3b82f6,#8b5cf6)',
+              background: `linear-gradient(135deg,${C.brand},${C.gold})`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
