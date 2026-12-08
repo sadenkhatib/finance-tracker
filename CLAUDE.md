@@ -16,11 +16,10 @@ non-obvious AI insights. Not another Mint clone.
 - Visualisations: Recharts
 - Data manipulation: pandas
 - AI/LLM: Gemini API (free tier) — no OpenAI, no Anthropic API calls
-- Database: Supabase (coming soon)
+- Database: Supabase 
 - No Streamlit — fully migrated away
 
 ## Folder structure
-clarity/
 ├── backend/
 │   ├── main.py                  — FastAPI app entry point
 │   ├── routers/
@@ -82,9 +81,9 @@ e.g. r"(pizza|burger|grill|bistro|restaurant)" not "PIZZA HUT".
 4. Data Science layer — anomaly detection, recurring transaction
    identification, month-over-month trend modelling, merchant clustering.
 
-## Team split
-- Frontend (React, UI, Recharts visualisations) — [your name]
-- Backend + Data Science (FastAPI, categorisation, insights, pandas) — [friend's name]
+## Ownership
+Solo project — one developer owns the frontend (React, UI, Recharts), the
+backend (FastAPI, categorisation pipeline), and the data science / insights layer.
 
 ## AI/LLM rules
 - Use Gemini API (free tier) only
@@ -103,16 +102,46 @@ e.g. r"(pizza|burger|grill|bistro|restaurant)" not "PIZZA HUT".
 - Keep categoriser layers in strict order, never skip layers
 - Commit per feature, small PRs, descriptive commit messages
 
-## UI Design reference
-Replicate Finance Tracker Web.html exactly for visual style.
-Colours, dark sidebar, typography, spacing, component patterns all come
-from that file. Do not deviate from it.
+## Front end 
+- **Invoke the `frontend-design` skill** before writing any frontend code, every session, no exceptions.
 
-## Current status
-- Migrating from Streamlit to React + FastAPI
-- Existing Python logic (categoriser.py, mapper.py, corrections.py) stays
-- Scaffolding new folder structure first
-- Frontend to be built from HTML prototype
+- If a reference image is provided: match layout, spacing, typography, and color exactly. Swap in placeholder content (images via `https://placehold.co/`, generic copy). Do not improve or add to the design.
+- If no reference image: design from scratch with high craft (see guardrails below).
+- Screenshot your output, compare against reference, fix mismatches, re-screenshot. Do at least 2 comparison rounds. Stop only when no visible differences remain or user says so.
+
+- **Dev server:** Vite runs at `http://localhost:5173` via `npm run dev` (or `npm run dev` from project root which starts both backend + frontend via concurrently)
+- Check the server is running before screenshotting — if not, start it first.
+
+## Screenshot workflow
+- `screenshot.mjs` lives at the project root. Puppeteer is installed at `node_modules/puppeteer`.
+- **Always screenshot from the Vite dev server:** `node screenshot.mjs http://localhost:5173`
+- Screenshots save automatically to `./screenshots/screenshot-N.png` (auto-incremented, never overwritten).
+- Optional label suffix: `node screenshot.mjs http://localhost:5173 label` → `screenshot-N-label.png`
+- After screenshotting, read the PNG with the Read tool — Claude can see and analyze the image directly.
+- Do at least 2 screenshot → compare → fix passes. Stop only when visually correct or user says so.
+- When comparing, be specific: "heading is 32px but should be 24px", "card gap is 16px but should be 24px"
+- Check: spacing/padding, font size/weight/line-height, colors (exact hex), alignment, border-radius, shadows
+
+- Always check the `brand_assets/` folder before designing. It may contain logos, color guides, style guides, or images.
+- If assets exist there, use them. Do not use placeholders where real assets are available.
+- If a logo is present, use it. If a color palette is defined, use those exact values — do not invent brand colors.
+
+- **Colors:** Never use default Tailwind palette (indigo-500, blue-600, etc.). Pick a custom brand color and derive from it.
+- **Shadows:** Never use flat `shadow-md`. Use layered, color-tinted shadows with low opacity.
+- **Typography:** Never use the same font for headings and body. Pair a display/serif with a clean sans. Apply tight tracking (`-0.03em`) on large headings, generous line-height (`1.7`) on body.
+- **Gradients:** Layer multiple radial gradients. Add grain/texture via SVG noise filter for depth.
+- **Animations:** Only animate `transform` and `opacity`. Never `transition-all`. Use spring-style easing.
+- **Interactive states:** Every clickable element needs hover, focus-visible, and active states. No exceptions.
+- **Images:** Add a gradient overlay (`bg-gradient-to-t from-black/60`) and a color treatment layer with `mix-blend-multiply`.
+- **Spacing:** Use intentional, consistent spacing tokens — not random Tailwind steps.
+- **Depth:** Surfaces should have a layering system (base → elevated → floating), not all sit at the same z-plane.
+
+- Do not add sections, features, or content not in the reference
+- Do not "improve" a reference design — match it
+- Do not stop after one screenshot pass
+- Do not use `transition-all`
+- Do not use default Tailwind blue/indigo as primary color
+
 
 ## Environment
 - .env file at root — GEMINI_API_KEY
@@ -127,10 +156,12 @@ from that file. Do not deviate from it.
 - No business logic in FastAPI routers
 
 ## API contract
-POST /upload — returns { transactions: Transaction[] }
-GET /transactions — returns { transactions: Transaction[] }
-POST /corrections — body: { id: string, category: string }
-GET /insights — returns { insights: string[] }
+POST /transactions/upload — multipart `file` (CSV), returns Transaction[]
+GET /transactions — returns Transaction[]
+POST /corrections — body: { transaction_id: string, category: string }
+GET /corrections/categories — returns string[]
+GET /insights — returns Insight[] ({ id: string, text: string, type: "positive" | "negative" | "neutral" })
+GET /health — returns { status: "ok" }
 
 ## Transaction type
 {
