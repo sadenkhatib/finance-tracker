@@ -58,6 +58,8 @@ def service_client() -> Client | None:
 class UserContext:
     id: str
     db: Client
+    # The user's choice in Settings. When False, uploads never call Gemini.
+    use_ai: bool = True
 
 
 def _unauthorised(detail: str) -> HTTPException:
@@ -92,4 +94,9 @@ def get_user(
             persist_session=False,
         ),
     )
-    return UserContext(id=response.user.id, db=db)
+    metadata = response.user.user_metadata or {}
+    return UserContext(
+        id=response.user.id,
+        db=db,
+        use_ai=metadata.get("ai_categorisation") is not False,
+    )

@@ -119,6 +119,7 @@ def import_transactions(ctx: UserContext, df: pd.DataFrame) -> tuple[list[Transa
         corrections=corrections,
         cache_lookup=_cache_lookup(ctx),
         cache_store=_cache_store,
+        use_llm=ctx.use_ai,
     )
 
     dates = pd.to_datetime(df["Date"]).dt.strftime("%Y-%m-%d").tolist()

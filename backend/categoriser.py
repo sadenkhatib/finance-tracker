@@ -440,9 +440,11 @@ def categorise_transactions(
     corrections: dict[str, str] | None = None,
     cache_lookup: CacheLookup | None = None,
     cache_store: CacheStore | None = None,
+    use_llm: bool = True,
 ) -> list[Decision]:
     """Run every transaction through the layers in order. Returns one Decision
-    per description, recording both the category and which layer chose it."""
+    per description, recording both the category and which layer chose it.
+    With use_llm=False nothing is sent to Gemini: unplaced merchants become Other."""
     n = len(descriptions)
     amounts = amounts if amounts is not None else [0.0] * n
     bank_categories = bank_categories if bank_categories is not None else [""] * n
@@ -476,7 +478,7 @@ def categorise_transactions(
         except Exception as exc:
             log.warning("Merchant cache lookup failed: %s", exc)
 
-    if pending:
+    if pending and use_llm:
         # Send readable names (better LLM accuracy), remember which key each came from.
         names = {key: normalise_merchant(descriptions[rows[0]]) for key, rows in pending.items()}
         learned: dict[str, str] = {}

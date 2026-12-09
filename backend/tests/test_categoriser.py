@@ -111,3 +111,21 @@ def test_llm_failure_defaults_to_other(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(categoriser, "_llm_categorise", lambda merchants: {})
     decisions = categorise_transactions(["WIDGETCORP"], amounts=[-5])
     assert (decisions[0].category, decisions[0].source) == ("Other", "default")
+
+
+def test_llm_is_skipped_when_switched_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    calls: list[list[str]] = []
+
+    def fake_llm(names: list[str]) -> dict[str, str]:
+        calls.append(names)
+        return {n: "Dining" for n in names}
+
+    monkeypatch.setattr("backend.categoriser._llm_categorise", fake_llm)
+    off = categorise_transactions(["ZXQV HOLDINGS 4471"], amounts=[-12.0], use_llm=False)
+    assert calls == []
+    assert off[0].category == "Other"
+
+    on = categorise_transactions(["ZXQV HOLDINGS 4471"], amounts=[-12.0])
+    assert len(calls) == 1
+    assert on[0].category == "Dining"
