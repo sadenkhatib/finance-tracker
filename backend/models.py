@@ -3,8 +3,17 @@ from typing import Literal, get_args
 from pydantic import BaseModel, Field
 
 Category = Literal[
-    "Groceries", "Dining", "Transport", "Entertainment", "Subscriptions",
-    "Shopping", "Health", "Travel", "Utilities", "Income", "Other",
+    "Groceries",
+    "Dining",
+    "Transport",
+    "Entertainment",
+    "Subscriptions",
+    "Shopping",
+    "Health",
+    "Travel",
+    "Utilities",
+    "Income",
+    "Other",
 ]
 
 # The one list of categories; everything else imports it from here.
@@ -24,6 +33,7 @@ class Transaction(BaseModel):
 
 class NewTransaction(BaseModel):
     """A transaction entered by hand in the app."""
+
     date: str
     description: str
     merchant: str
@@ -69,7 +79,7 @@ class RecurringPayment(BaseModel):
     merchant: str
     category: str
     cadence: Cadence
-    amount: float            # typical charge, positive
+    amount: float  # typical charge, positive
     annual_cost: float
     occurrences: int
     last_date: str
@@ -79,13 +89,13 @@ class RecurringPayment(BaseModel):
 class Anomaly(BaseModel):
     transaction_id: str
     category: str
-    amount: float            # positive
-    typical: float           # median charge in that category
+    amount: float  # positive
+    typical: float  # median charge in that category
     times_typical: float
 
 
 class MonthTotal(BaseModel):
-    month: str               # YYYY-MM
+    month: str  # YYYY-MM
     spending: float
     income: float
 
@@ -100,14 +110,14 @@ class Projection(BaseModel):
 
 class PaydayEffect(BaseModel):
     paydays: int
-    daily_after: float       # avg daily discretionary spend in the 7 days after payday
-    daily_rest: float        # avg daily discretionary spend the rest of the cycle
+    daily_after: float  # avg daily discretionary spend in the 7 days after payday
+    daily_rest: float  # avg daily discretionary spend the rest of the cycle
     ratio: float
 
 
 class Analytics(BaseModel):
     currency: str
-    reference_month: str | None   # latest month with data, YYYY-MM
+    reference_month: str | None  # latest month with data, YYYY-MM
     recurring: list[RecurringPayment]
     anomalies: list[Anomaly]
     monthly: list[MonthTotal]

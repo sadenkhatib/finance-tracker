@@ -37,40 +37,52 @@ def main() -> None:
     totals: Counter[str] = Counter()
     other_total = rows_total = 0
 
-    print(f"{'file':28} {'rows':>5} {'other':>7}  " + " ".join(f"{l:>10}" for l in LAYERS))
+    print(f"{'file':28} {'rows':>5} {'other':>7}  " + " ".join(f"{name:>10}" for name in LAYERS))
     for path in sorted((ROOT / "sample_data").glob("*.csv")):
         df, _, _ = map_csv(pd.read_csv(path))
         df = df.dropna(subset=["Date", "Amount"]).reset_index(drop=True)
         descriptions = df["Description"].fillna("").astype(str).tolist()
         amounts = [
             abs(float(a)) if str(t).lower() == "credit" else -abs(float(a))
-            for a, t in zip(df["Amount"], df["Transaction Type"])
+            for a, t in zip(df["Amount"], df["Transaction Type"], strict=True)
         ]
         decisions = categorise_transactions(
             descriptions,
             amounts=amounts,
-            bank_categories=df.get("Bank Category", pd.Series([""] * len(df))).fillna("").astype(str).tolist(),
+            bank_categories=df.get("Bank Category", pd.Series([""] * len(df)))
+            .fillna("")
+            .astype(str)
+            .tolist(),
             mccs=df.get("MCC", pd.Series([""] * len(df))).fillna("").astype(str).tolist(),
             cache_lookup=lambda keys: {k: memory[k] for k in keys if k in memory},
             cache_store=memory.update,
         )
-        layers = Counter(d.source for d in decisions)
+        layers: Counter[str] = Counter(d.source for d in decisions)
         other = sum(d.category == "Other" for d in decisions)
         totals.update(layers)
         other_total += other
         rows_total += len(decisions)
-        pct = lambda n: f"{100 * n / len(decisions):9.0f}%"
-        print(f"{path.name:28} {len(decisions):5} {100 * other / len(decisions):6.1f}%  "
-              + " ".join(pct(layers[l]) for l in LAYERS))
+        size = len(decisions)
+        print(
+            f"{path.name:28} {len(decisions):5} {100 * other / len(decisions):6.1f}%  "
+            + " ".join(f"{100 * layers[name] / size:9.0f}%" for name in LAYERS)
+        )
         if args.show_other:
-            left = sorted({descriptions[i] for i, d in enumerate(decisions) if d.category == "Other"})
+            left = sorted(
+                {descriptions[i] for i, d in enumerate(decisions) if d.category == "Other"}
+            )
             print("   Other:", " | ".join(left))
 
-    print(f"{'ALL':28} {rows_total:5} {100 * other_total / rows_total:6.1f}%  "
-          + " ".join(f"{100 * totals[l] / rows_total:9.0f}%" for l in LAYERS))
-    free = sum(totals[l] for l in ("correction", "bank", "keyword", "sign", "cache"))
-    print(f"\nDecided without an LLM call: {100 * free / rows_total:.0f}% · "
-          f"LLM: {100 * totals['llm'] / rows_total:.0f}% · unique merchants sent to LLM: {len(memory)}")
+    print(
+        f"{'ALL':28} {rows_total:5} {100 * other_total / rows_total:6.1f}%  "
+        + " ".join(f"{100 * totals[name] / rows_total:9.0f}%" for name in LAYERS)
+    )
+    free = sum(totals[name] for name in ("correction", "bank", "keyword", "sign", "cache"))
+    print(
+        f"\nDecided without an LLM call: {100 * free / rows_total:.0f}% · "
+        f"LLM: {100 * totals['llm'] / rows_total:.0f}% · "
+        f"unique merchants sent to LLM: {len(memory)}"
+    )
 
 
 if __name__ == "__main__":

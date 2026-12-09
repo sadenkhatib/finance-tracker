@@ -45,11 +45,11 @@ def test_layers_run_in_order() -> None:
         corrections={merchant_key("CORNER PHARMACY"): "Shopping"},
     )
     assert [(d.category, d.source) for d in decisions] == [
-        ("Shopping", "correction"),        # correction beats the bank label
+        ("Shopping", "correction"),  # correction beats the bank label
         ("Shopping", "correction"),
-        ("Other", "default"),              # nothing matched, no LLM available
+        ("Other", "default"),  # nothing matched, no LLM available
         ("Income", "keyword"),
-        ("Income", "sign"),                # money in with no other match
+        ("Income", "sign"),  # money in with no other match
     ]
 
 
@@ -63,7 +63,7 @@ def test_bank_category_and_mcc() -> None:
     assert [(d.category, d.source) for d in decisions] == [
         ("Dining", "bank"),
         ("Groceries", "bank"),
-        ("Other", "default"),              # vague labels fall through
+        ("Other", "default"),  # vague labels fall through
     ]
 
 
@@ -93,7 +93,7 @@ def test_cache_then_llm_then_store(monkeypatch: pytest.MonkeyPatch) -> None:
         ("Subscriptions", "llm"),
         ("Shopping", "cache"),
     ]
-    assert sent == [["Netflix"]]           # one call, deduplicated by merchant
+    assert sent == [["Netflix"]]  # one call, deduplicated by merchant
     assert stored == {"netflix": "Subscriptions"}
 
 

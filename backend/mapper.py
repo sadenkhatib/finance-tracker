@@ -18,10 +18,57 @@ _PROCESSOR_PREFIX = re.compile(r"^(?:TST|SQ|SP|PP|PY|DD|PAYPAL)\s*\*\s*", re.IGN
 _DOMAIN = re.compile(r"\.(?:COM|NET|ORG|IO|CO|UK|DE|FR|EU)\b", re.IGNORECASE)
 _LEGAL_SUFFIXES = {"LTD", "LIMITED", "PLC", "INC", "LLC", "CORP", "CO", "BV", "AB", "SARL", "GMBH"}
 _US_STATES = {
-    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA",
-    "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ",
-    "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT",
-    "VA", "WA", "WV", "WI", "WY", "DC",
+    "AL",
+    "AK",
+    "AZ",
+    "AR",
+    "CA",
+    "CO",
+    "CT",
+    "DE",
+    "FL",
+    "GA",
+    "HI",
+    "ID",
+    "IL",
+    "IN",
+    "IA",
+    "KS",
+    "KY",
+    "LA",
+    "ME",
+    "MD",
+    "MA",
+    "MI",
+    "MN",
+    "MS",
+    "MO",
+    "MT",
+    "NE",
+    "NV",
+    "NH",
+    "NJ",
+    "NM",
+    "NY",
+    "NC",
+    "ND",
+    "OH",
+    "OK",
+    "OR",
+    "PA",
+    "RI",
+    "SC",
+    "SD",
+    "TN",
+    "TX",
+    "UT",
+    "VT",
+    "VA",
+    "WA",
+    "WV",
+    "WI",
+    "WY",
+    "DC",
 }
 # First words of two-word city names ("SAN FRANCISCO", "NEW YORK").
 _CITY_PREFIXES = {"SAN", "SANTA", "LOS", "LAS", "NEW", "ST", "FORT", "EL", "SALT"}
@@ -34,7 +81,7 @@ def _is_location_or_reference(token: str) -> bool:
     return (
         token.startswith("#")
         or digits >= 3
-        or (digits > 0 and len(token) >= 5)            # reference codes like "3RZJM"
+        or (digits > 0 and len(token) >= 5)  # reference codes like "3RZJM"
         or bool(re.fullmatch(r"\d+/\d+", token))
     )
 
@@ -53,14 +100,14 @@ def _clean_tokens(description: str) -> list[str]:
         if token == "*":
             after_star = True
             continue
-        if after_star and re.search(r"\d", token):     # "UBER *TRIP 5XQFD", "AMAZON.COM*MQ7TB7"
+        if after_star and re.search(r"\d", token):  # "UBER *TRIP 5XQFD", "AMAZON.COM*MQ7TB7"
             after_star = False
             continue
         after_star = False
         if _DOMAIN.search(token):
             if kept:
-                break                                  # "UBER TRIP HELP.UBER.COM" → stop here
-            kept.append(token[: token.index(".")])     # "NETFLIX.COM" → "NETFLIX"
+                break  # "UBER TRIP HELP.UBER.COM" → stop here
+            kept.append(token[: token.index(".")])  # "NETFLIX.COM" → "NETFLIX"
             continue
         if _is_location_or_reference(token):
             if kept:
@@ -73,16 +120,16 @@ def _clean_tokens(description: str) -> list[str]:
     while len(kept) > 1 and kept[-1].upper() in _LEGAL_SUFFIXES:
         kept.pop()
     if len(kept) > 1 and kept[-1].upper() in _US_STATES:
-        kept.pop()                                     # state
+        kept.pop()  # state
         if len(kept) > 1:
-            kept.pop()                                 # city
+            kept.pop()  # city
         while len(kept) > 1 and kept[-1].upper() in _CITY_PREFIXES:
             kept.pop()
     return kept[:_MAX_WORDS]
 
 
 def _title(word: str) -> str:
-    if len(word) <= 2 or "&" in word:                  # BP, O2, AT&T
+    if len(word) <= 2 or "&" in word:  # BP, O2, AT&T
         return word.upper()
     return "-".join(part[:1].upper() + part[1:].lower() for part in word.split("-"))
 
@@ -108,14 +155,30 @@ def merchant_key(description: str) -> str:
     """Stable lookup key for corrections and the shared merchant cache."""
     return re.sub(r"[^a-z0-9& ]", "", normalise_merchant(description).lower()).strip()
 
+
 COLUMN_ALIASES = {
     "date": [
-        "date", "transaction date", "posting date", "trans date", "value date",
-        "started date", "completed date", "settlement date", "processed date",
+        "date",
+        "transaction date",
+        "posting date",
+        "trans date",
+        "value date",
+        "started date",
+        "completed date",
+        "settlement date",
+        "processed date",
     ],
     "description": [
-        "description", "merchant", "payee", "transaction description", "memo",
-        "name", "details", "narrative", "reference", "particulars",
+        "description",
+        "merchant",
+        "payee",
+        "transaction description",
+        "memo",
+        "name",
+        "details",
+        "narrative",
+        "reference",
+        "particulars",
     ],
     "amount": ["amount", "transaction amount", "sum", "value"],
     "debit": ["debit", "withdrawal", "debit amount", "withdrawals", "money out"],
@@ -135,14 +198,15 @@ _HEADER_CURRENCY = {"sort code": "GBP", "iban": "EUR", "bsb": "AUD", "transit nu
 _DEAD_STATES = {"reverted", "declined", "failed", "cancelled", "canceled", "voided"}
 
 
-def detect_currency(df: pd.DataFrame, mapping: dict) -> pd.Series:
+def detect_currency(df: pd.DataFrame, mapping: dict[str, str]) -> pd.Series:
     """Currency per row: an explicit column if the bank gives one, otherwise
     currency symbols in the amounts, otherwise a header only one region uses."""
     if "currency" in mapping:
         codes = df[mapping["currency"]].astype(str).str.strip().str.upper()
         fallback = codes[codes.str.fullmatch(r"[A-Z]{3}")].mode()
         default = fallback.iloc[0] if not fallback.empty else "USD"
-        return codes.where(codes.str.fullmatch(r"[A-Z]{3}"), default)
+        result: pd.Series = codes.where(codes.str.fullmatch(r"[A-Z]{3}"), default)
+        return result
 
     amount_cols = [mapping[k] for k in ("amount", "debit", "credit") if k in mapping]
     text = " ".join(df[c].astype(str).str.cat(sep=" ") for c in amount_cols)
@@ -157,7 +221,7 @@ def detect_currency(df: pd.DataFrame, mapping: dict) -> pd.Series:
     return pd.Series("USD", index=df.index)
 
 
-def detect_columns(df: pd.DataFrame) -> dict:
+def detect_columns(df: pd.DataFrame) -> dict[str, str]:
     normalised = {col.strip().lower(): col for col in df.columns}
     mapping: dict[str, str] = {}
     for field, aliases in COLUMN_ALIASES.items():
@@ -179,24 +243,24 @@ def _parse_amount(series: pd.Series) -> pd.Series:
     """
     s = series.astype(str).str.strip()
     # Remove surrounding quotes
-    s = s.str.strip('"\'')
+    s = s.str.strip("\"'")
     # Parenthetical negatives: (89.99) → -89.99
-    paren = s.str.match(r'^\([\d,.]+\)$')
-    s = s.where(~paren, '-' + s.str.strip('()'))
+    paren = s.str.match(r"^\([\d,.]+\)$")
+    s = s.where(~paren, "-" + s.str.strip("()"))
     # Strip currency symbols and internal spaces around minus
-    s = s.str.replace(r'[£$€¥]', '', regex=True)
-    s = s.str.replace(r',', '', regex=True)
-    s = s.str.replace(r'-\s+', '-', regex=True)
-    return pd.to_numeric(s, errors='coerce')
+    s = s.str.replace(r"[£$€¥]", "", regex=True)
+    s = s.str.replace(r",", "", regex=True)
+    s = s.str.replace(r"-\s+", "-", regex=True)
+    return pd.to_numeric(s, errors="coerce")
 
 
 _DEBIT_CREDIT_VALUES = {"debit", "credit", "dr", "cr"}
 
 
-def normalise_amounts(df: pd.DataFrame, mapping: dict) -> pd.DataFrame:
+def normalise_amounts(df: pd.DataFrame, mapping: dict[str, str]) -> pd.DataFrame:
     if "debit" in mapping and "credit" in mapping:
         credits = _parse_amount(df[mapping["credit"]]).fillna(0)
-        debits  = _parse_amount(df[mapping["debit"]]).fillna(0)
+        debits = _parse_amount(df[mapping["debit"]]).fillna(0)
         df["Amount"] = credits - debits
         df["Transaction Type"] = df["Amount"].apply(lambda x: "credit" if x > 0 else "debit")
         df["Amount"] = df["Amount"].abs()
@@ -237,7 +301,7 @@ def normalise_dates(df: pd.DataFrame, date_col: str) -> pd.DataFrame:
     return df
 
 
-def apply_mapping(df: pd.DataFrame, mapping: dict) -> pd.DataFrame:
+def apply_mapping(df: pd.DataFrame, mapping: dict[str, str]) -> pd.DataFrame:
     rename: dict[str, str] = {}
     if "description" in mapping:
         rename[mapping["description"]] = "Description"
@@ -255,7 +319,7 @@ def apply_mapping(df: pd.DataFrame, mapping: dict) -> pd.DataFrame:
     return df
 
 
-def map_csv(df: pd.DataFrame) -> tuple[pd.DataFrame, dict, list]:
+def map_csv(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, str], list[str]]:
     """
     Main entry point. Strips leading/trailing whitespace from column headers
     before detection. Returns (cleaned DataFrame, detected mapping, warnings).
@@ -265,9 +329,9 @@ def map_csv(df: pd.DataFrame) -> tuple[pd.DataFrame, dict, list]:
     warnings: list[str] = []
     mapping = detect_columns(df)
 
-    has_date        = "date" in mapping
+    has_date = "date" in mapping
     has_description = "description" in mapping
-    has_amount      = "amount" in mapping or ("debit" in mapping and "credit" in mapping)
+    has_amount = "amount" in mapping or ("debit" in mapping and "credit" in mapping)
 
     if not has_date:
         warnings.append("Could not detect a date column — please check your CSV headers.")
@@ -288,6 +352,15 @@ def map_csv(df: pd.DataFrame) -> tuple[pd.DataFrame, dict, list]:
     if has_amount:
         df = normalise_amounts(df, mapping)
 
-    keep = ["Date", "Description", "Amount", "Transaction Type", "Account Name", "Bank Category", "MCC", "Currency"]
+    keep = [
+        "Date",
+        "Description",
+        "Amount",
+        "Transaction Type",
+        "Account Name",
+        "Bank Category",
+        "MCC",
+        "Currency",
+    ]
     df = df[[col for col in keep if col in df.columns]]
     return df, mapping, warnings

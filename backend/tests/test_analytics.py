@@ -14,10 +14,18 @@ from backend.analytics import (
 from backend.models import Transaction
 
 
-def tx(day: date, merchant: str, amount: float, category: str, currency: str = "USD") -> Transaction:
+def tx(
+    day: date, merchant: str, amount: float, category: str, currency: str = "USD"
+) -> Transaction:
     return Transaction(
-        id=str(uuid.uuid4()), date=day.isoformat(), description=merchant.upper(),
-        merchant=merchant, amount=amount, category=category, corrected=False, currency=currency,
+        id=str(uuid.uuid4()),
+        date=day.isoformat(),
+        description=merchant.upper(),
+        merchant=merchant,
+        amount=amount,
+        category=category,
+        corrected=False,
+        currency=currency,
     )
 
 
@@ -69,7 +77,7 @@ def test_payday_effect() -> None:
     for m in (1, 2, 3):
         txs.append(tx(date(2024, m, 1), "Employer", 3000, "Income"))
         for d in range(1, 28):
-            spend = 60 if d <= 7 else 20          # 3× more in the week after payday
+            spend = 60 if d <= 7 else 20  # 3× more in the week after payday
             txs.append(tx(date(2024, m, d), "Shop", -spend, "Shopping"))
     df, _ = _frame(txs)
     effect = payday_effect(df)
@@ -85,7 +93,7 @@ def test_uses_main_currency_and_its_symbol() -> None:
     ]
     result = build_analytics(txs)
     assert result.currency == "GBP"
-    assert result.monthly[0].spending == 96.0       # the USD hotel is left out
+    assert result.monthly[0].spending == 96.0  # the USD hotel is left out
     assert all("$" not in i.text for i in build_insights(txs))
 
 

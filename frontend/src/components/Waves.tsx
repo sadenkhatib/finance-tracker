@@ -48,6 +48,8 @@ export function Waves({
       window.removeEventListener('mousemove', onMouseMove);
       el.removeEventListener('touchmove', onTouchMove);
     };
+    // Set up once on mount; the handlers read live state through refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const setSize = () => {

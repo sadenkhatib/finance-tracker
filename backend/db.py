@@ -8,12 +8,19 @@ row-level security limits every query to the caller's own rows.
 import os
 from dataclasses import dataclass
 from functools import lru_cache
+from typing import Any, cast
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
 from supabase import Client, ClientOptions, create_client
 
 _bearer = HTTPBearer(auto_error=False)
+
+
+def rows_of(response: Any) -> list[dict[str, Any]]:
+    """Rows from a Supabase response. The client types them as generic JSON."""
+    return cast(list[dict[str, Any]], response.data)
 
 
 def _env(name: str, fallback: str) -> str:

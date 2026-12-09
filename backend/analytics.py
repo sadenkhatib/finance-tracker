@@ -33,7 +33,7 @@ from backend.models import (
 
 _SYMBOLS = {"USD": "$", "GBP": "£", "EUR": "€", "JPY": "¥", "CAD": "CA$", "AUD": "A$", "INR": "₹"}
 _NON_SPENDING = {"Income", "Other"}
-_FIXED_COSTS = {"Utilities", "Subscriptions"}   # not discretionary
+_FIXED_COSTS = {"Utilities", "Subscriptions"}  # not discretionary
 # Day-to-day categories: only count as recurring if the charge is identical
 # each time (a real subscription), not just "similar" like a bill would be.
 _DISCRETIONARY = {"Groceries", "Dining", "Transport", "Shopping", "Entertainment"}
@@ -68,6 +68,7 @@ def _spending(df: pd.DataFrame) -> pd.DataFrame:
 
 # ── Recurring payments ────────────────────────────────────────────────────────
 
+
 @dataclass(frozen=True)
 class _CadenceRule:
     name: Cadence
@@ -75,7 +76,7 @@ class _CadenceRule:
     max_gap: float
     per_year: float
     min_occurrences: int
-    months: int = 0          # step to the next charge in calendar months (0 = use days)
+    months: int = 0  # step to the next charge in calendar months (0 = use days)
 
 
 _CADENCES = [
@@ -98,7 +99,7 @@ def detect_recurring(df: pd.DataFrame) -> list[RecurringPayment]:
 
     for _, g in expenses.groupby("key"):
         g = g.sort_values("date")
-        gaps = g["date"].diff().dt.days.dropna()
+        gaps = (g["date"] - g["date"].shift()).dt.days.dropna()
         gaps = gaps[gaps > 0]
         if gaps.empty:
             continue
@@ -116,21 +117,27 @@ def detect_recurring(df: pd.DataFrame) -> list[RecurringPayment]:
             1.0 if category in _DISCRETIONARY else 0.75
         )
         last = g["date"].iloc[-1]
-        step = pd.DateOffset(months=rule.months) if rule.months else pd.Timedelta(days=int(round(median_gap)))
+        step = (
+            pd.DateOffset(months=rule.months)
+            if rule.months
+            else pd.Timedelta(days=int(round(median_gap)))
+        )
         still_active = (ref_date - last).days <= 2 * median_gap
         if not (steady_timing and steady_amount and still_active):
             continue
 
-        found.append(RecurringPayment(
-            merchant=str(g["merchant"].mode().iloc[0]),
-            category=category,
-            cadence=rule.name,
-            amount=round(typical, 2),
-            annual_cost=round(typical * rule.per_year, 2),
-            occurrences=len(g),
-            last_date=last.strftime("%Y-%m-%d"),
-            next_date=(last + step).strftime("%Y-%m-%d"),
-        ))
+        found.append(
+            RecurringPayment(
+                merchant=str(g["merchant"].mode().iloc[0]),
+                category=category,
+                cadence=rule.name,
+                amount=round(typical, 2),
+                annual_cost=round(typical * rule.per_year, 2),
+                occurrences=len(g),
+                last_date=last.strftime("%Y-%m-%d"),
+                next_date=(last + step).strftime("%Y-%m-%d"),
+            )
+        )
     return sorted(found, key=lambda r: r.annual_cost, reverse=True)
 
 
@@ -163,18 +170,24 @@ def detect_anomalies(df: pd.DataFrame, recurring: list[RecurringPayment]) -> lis
             value = float(row["value"])
             score = 0.6745 * (value - median) / mad
             if score > _ROBUST_Z and value >= 2 * median and value - median >= 10:
-                found.append((score, Anomaly(
-                    transaction_id=str(row["id"]),
-                    category=str(category),
-                    amount=round(value, 2),
-                    typical=round(median, 2),
-                    times_typical=round(value / median, 1),
-                )))
+                found.append(
+                    (
+                        score,
+                        Anomaly(
+                            transaction_id=str(row["id"]),
+                            category=str(category),
+                            amount=round(value, 2),
+                            typical=round(median, 2),
+                            times_typical=round(value / median, 1),
+                        ),
+                    )
+                )
     found.sort(key=lambda pair: pair[0], reverse=True)
     return [a for _, a in found[:20]]
 
 
 # ── Monthly totals and projection ─────────────────────────────────────────────
+
 
 def monthly_totals(df: pd.DataFrame) -> list[MonthTotal]:
     if df.empty:
@@ -251,11 +264,14 @@ def payday_effect(df: pd.DataFrame) -> PaydayEffect | None:
     start, end = paydays[0], df["date"].max().normalize()
     daily = (
         spend[spend["date"] >= start]
-        .groupby(spend["date"].dt.normalize())["value"].sum()
+        .groupby(spend["date"].dt.normalize())["value"]
+        .sum()
         .reindex(pd.date_range(start, end, freq="D"), fill_value=0.0)
     )
     last_payday = pd.Series(pd.NaT, index=daily.index)
-    last_payday[last_payday.index.isin(paydays)] = last_payday.index[last_payday.index.isin(paydays)]
+    last_payday[last_payday.index.isin(paydays)] = last_payday.index[
+        last_payday.index.isin(paydays)
+    ]
     days_since = (daily.index.to_series() - last_payday.ffill()).dt.days
 
     after = daily[days_since < _AFTER_PAYDAY_DAYS]
@@ -272,11 +288,19 @@ def payday_effect(df: pd.DataFrame) -> PaydayEffect | None:
 
 # ── Everything together ───────────────────────────────────────────────────────
 
+
 def build_analytics(transactions: list[Transaction]) -> Analytics:
     df, currency = _frame(transactions)
     if df.empty:
-        return Analytics(currency=currency, reference_month=None, recurring=[], anomalies=[],
-                         monthly=[], projection=None, payday=None)
+        return Analytics(
+            currency=currency,
+            reference_month=None,
+            recurring=[],
+            anomalies=[],
+            monthly=[],
+            projection=None,
+            payday=None,
+        )
     recurring = detect_recurring(df)
     return Analytics(
         currency=currency,
@@ -291,11 +315,12 @@ def build_analytics(transactions: list[Transaction]) -> Analytics:
 
 # ── Insights: generate candidates, rank by effect size ────────────────────────
 
+
 @dataclass(frozen=True)
 class _Candidate:
     text: str
     type: InsightType
-    score: float     # effect size; bigger = more worth showing
+    score: float  # effect size; bigger = more worth showing
 
 
 def _month_name(period: str) -> str:
@@ -313,17 +338,22 @@ def _payday_insight(effect: PaydayEffect | None) -> _Candidate | None:
         return None
     if effect.ratio >= 1.25:
         pct = round((effect.ratio - 1) * 100)
-        return _Candidate(f"You spend {pct}% more per day in the week after payday", "negative",
-                          min(effect.ratio - 1, 3.0))
+        return _Candidate(
+            f"You spend {pct}% more per day in the week after payday",
+            "negative",
+            min(effect.ratio - 1, 3.0),
+        )
     if effect.ratio <= 0.8:
         pct = round((1 - effect.ratio) * 100)
-        return _Candidate(f"Your spending drops {pct}% in the week after payday", "positive",
-                          1 - effect.ratio)
+        return _Candidate(
+            f"Your spending drops {pct}% in the week after payday", "positive", 1 - effect.ratio
+        )
     return None
 
 
-def _projection_insight(df: pd.DataFrame, projection: Projection | None,
-                        monthly: list[MonthTotal], currency: str) -> _Candidate | None:
+def _projection_insight(
+    df: pd.DataFrame, projection: Projection | None, monthly: list[MonthTotal], currency: str
+) -> _Candidate | None:
     if projection is None or projection.days_elapsed >= projection.days_in_month - 1:
         return None
     previous = [m.spending for m in monthly if m.month < projection.month][-3:]
@@ -351,14 +381,16 @@ def _month_change_insight(complete: list[MonthTotal]) -> _Candidate | None:
         return None
     word = "up" if pct > 0 else "down"
     return _Candidate(
-        f"Spending was {word} {abs(pct)}% in {_month_name(last.month)} vs {_month_name(prev.month)}",
+        f"Spending was {word} {abs(pct)}% in {_month_name(last.month)} "
+        f"vs {_month_name(prev.month)}",
         "negative" if pct > 0 else "positive",
         abs(pct) / 100,
     )
 
 
-def _category_shift_insight(df: pd.DataFrame, complete: list[MonthTotal],
-                            currency: str) -> _Candidate | None:
+def _category_shift_insight(
+    df: pd.DataFrame, complete: list[MonthTotal], currency: str
+) -> _Candidate | None:
     if len(complete) < 2:
         return None
     last, prev = pd.Period(complete[-1].month, "M"), pd.Period(complete[-2].month, "M")
@@ -373,7 +405,7 @@ def _category_shift_insight(df: pd.DataFrame, complete: list[MonthTotal],
         return None
     delta = by[last] - by[prev]
     category = str(delta.abs().idxmax())
-    change, before = float(delta[category]), float(by.at[category, prev])
+    change, before = float(delta[category]), float(by[prev][category])
     if before <= 0 or abs(change) < 0.05 * total:
         return None
     pct = round(change / before * 100)
@@ -388,8 +420,9 @@ def _category_shift_insight(df: pd.DataFrame, complete: list[MonthTotal],
     )
 
 
-def _subscription_insight(recurring: list[RecurringPayment], df: pd.DataFrame,
-                          currency: str) -> _Candidate | None:
+def _subscription_insight(
+    recurring: list[RecurringPayment], df: pd.DataFrame, currency: str
+) -> _Candidate | None:
     if not recurring:
         return None
     annual = sum(r.annual_cost for r in recurring)
@@ -398,15 +431,17 @@ def _subscription_insight(recurring: list[RecurringPayment], df: pd.DataFrame,
     biggest = recurring[0]
     n = len(recurring)
     return _Candidate(
-        f"{n} recurring bill{'s' if n != 1 else ''} and subscriptions cost {_money(annual, currency)} a year"
+        f"{n} recurring bill{'s' if n != 1 else ''} and subscriptions cost "
+        f"{_money(annual, currency)} a year"
         f" — biggest is {biggest.merchant}",
         "neutral",
         min(annual / yearly_spend, 1.0) if yearly_spend > 0 else 0.1,
     )
 
 
-def _anomaly_insight(anomalies: list[Anomaly], df: pd.DataFrame,
-                     currency: str) -> _Candidate | None:
+def _anomaly_insight(
+    anomalies: list[Anomaly], df: pd.DataFrame, currency: str
+) -> _Candidate | None:
     if not anomalies:
         return None
     top = anomalies[0]
@@ -431,17 +466,21 @@ def _weekend_insight(df: pd.DataFrame) -> _Candidate | None:
         return None
     days = pd.date_range(df["date"].min().normalize(), df["date"].max().normalize(), freq="D")
     daily = spend.groupby(spend["date"].dt.normalize())["value"].sum().reindex(days, fill_value=0.0)
-    weekend = daily[daily.index.dayofweek >= 5].mean()
-    weekday = daily[daily.index.dayofweek < 5].mean()
+    weekend = daily[days.dayofweek >= 5].mean()
+    weekday = daily[days.dayofweek < 5].mean()
     if weekday <= 0 or weekend <= 0:
         return None
     ratio = weekend / weekday
     if ratio >= 1.25:
-        return _Candidate(f"You spend {round((ratio - 1) * 100)}% more per day on weekends",
-                          "negative", ratio - 1)
+        return _Candidate(
+            f"You spend {round((ratio - 1) * 100)}% more per day on weekends", "negative", ratio - 1
+        )
     if ratio <= 0.8:
-        return _Candidate(f"Weekdays cost you {round((1 / ratio - 1) * 100)}% more per day than weekends",
-                          "neutral", 1 / ratio - 1)
+        return _Candidate(
+            f"Weekdays cost you {round((1 / ratio - 1) * 100)}% more per day than weekends",
+            "neutral",
+            1 / ratio - 1,
+        )
     return None
 
 
@@ -451,8 +490,9 @@ def _top_category_insight(df: pd.DataFrame) -> _Candidate | None:
         return None
     by = spend.groupby("category")["value"].sum().sort_values(ascending=False)
     share = by.iloc[0] / by.sum()
-    return _Candidate(f"{round(share * 100)}% of your spending goes to {by.index[0]}",
-                      "neutral", 0.15)   # always true, so it only fills spare slots
+    return _Candidate(
+        f"{round(share * 100)}% of your spending goes to {by.index[0]}", "neutral", 0.15
+    )  # always true, so it only fills spare slots
 
 
 _MAX_INSIGHTS = 5
@@ -461,8 +501,13 @@ _MAX_INSIGHTS = 5
 def build_insights(transactions: list[Transaction]) -> list[Insight]:
     df, currency = _frame(transactions)
     if df.empty:
-        return [Insight(id=str(uuid.uuid4()), text="Upload a CSV to see personalised insights",
-                        type="neutral")]
+        return [
+            Insight(
+                id=str(uuid.uuid4()),
+                text="Upload a CSV to see personalised insights",
+                type="neutral",
+            )
+        ]
 
     analytics = build_analytics(transactions)
     complete = _complete_months(df, analytics.monthly)
@@ -478,5 +523,7 @@ def build_insights(transactions: list[Transaction]) -> list[Insight]:
     ]
     ranked = sorted((c for c in candidates if c is not None), key=lambda c: c.score, reverse=True)
     if not ranked:
-        return [Insight(id=str(uuid.uuid4()), text="Not enough data for insights yet", type="neutral")]
+        return [
+            Insight(id=str(uuid.uuid4()), text="Not enough data for insights yet", type="neutral")
+        ]
     return [Insight(id=str(uuid.uuid4()), text=c.text, type=c.type) for c in ranked[:_MAX_INSIGHTS]]

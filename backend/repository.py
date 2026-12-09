@@ -11,14 +11,14 @@ import pandas as pd
 
 from backend.categoriser import categorise_transactions
 from backend.corrections import load_corrections, save_correction
-from backend.db import UserContext, service_client
+from backend.db import UserContext, rows_of, service_client
 from backend.mapper import derive_merchant, merchant_key
 from backend.models import Budget, Category, NewTransaction, Transaction
 
 _COLUMNS = "id, date, description, merchant, amount, category, corrected, currency"
-_PAGE_SIZE = 1000   # Supabase caps a single select at 1000 rows
+_PAGE_SIZE = 1000  # Supabase caps a single select at 1000 rows
 _INSERT_CHUNK = 500
-_CACHE_CHUNK = 200   # keys per merchant_cache lookup, keeps the URL short
+_CACHE_CHUNK = 200  # keys per merchant_cache lookup, keeps the URL short
 
 
 def _to_transaction(row: dict[str, Any]) -> Transaction:
@@ -49,19 +49,20 @@ def _row_hash(date: str, description: str, amount: float, occurrence: int) -> st
 
 # ── Shared merchant cache ─────────────────────────────────────────────────────
 
+
 def _cache_lookup(ctx: UserContext) -> Callable[[list[str]], dict[str, str]]:
     def lookup(keys: list[str]) -> dict[str, str]:
         found: dict[str, str] = {}
         for start in range(0, len(keys), _CACHE_CHUNK):
-            rows: list[dict[str, Any]] = (
+            rows = rows_of(
                 ctx.db.table("merchant_cache")
                 .select("merchant_key, category")
                 .in_("merchant_key", keys[start : start + _CACHE_CHUNK])
                 .execute()
-                .data
             )
             found.update({str(r["merchant_key"]): str(r["category"]) for r in rows})
         return found
+
     return lookup
 
 
@@ -79,18 +80,18 @@ def _cache_store(learned: dict[str, str]) -> None:
 
 # ── Transactions ──────────────────────────────────────────────────────────────
 
+
 def list_transactions(ctx: UserContext) -> list[Transaction]:
     out: list[Transaction] = []
     start = 0
     while True:
-        rows: list[dict[str, Any]] = (
+        rows = rows_of(
             ctx.db.table("transactions")
             .select(_COLUMNS)
             .order("date", desc=True)
             .order("id")
             .range(start, start + _PAGE_SIZE - 1)
             .execute()
-            .data
         )
         out.extend(_to_transaction(r) for r in rows)
         if len(rows) < _PAGE_SIZE:
@@ -104,7 +105,9 @@ def import_transactions(ctx: UserContext, df: pd.DataFrame) -> tuple[list[Transa
     descriptions = df["Description"].fillna("").astype(str).tolist()
     signed = [
         abs(float(a)) if str(t).lower() == "credit" else -abs(float(a))
-        for a, t in zip(df["Amount"], df.get("Transaction Type", pd.Series(["debit"] * len(df))))
+        for a, t in zip(
+            df["Amount"], df.get("Transaction Type", pd.Series(["debit"] * len(df))), strict=True
+        )
     ]
     currencies = _text_column(df, "Currency") if "Currency" in df.columns else ["USD"] * len(df)
     corrections = load_corrections(ctx.db)
@@ -118,45 +121,53 @@ def import_transactions(ctx: UserContext, df: pd.DataFrame) -> tuple[list[Transa
         cache_store=_cache_store,
     )
 
+    dates = pd.to_datetime(df["Date"]).dt.strftime("%Y-%m-%d").tolist()
     seen: Counter[tuple[str, str, float]] = Counter()
     rows: list[dict[str, Any]] = []
     for i, desc in enumerate(descriptions):
         amount = round(signed[i], 2)
-        date = pd.Timestamp(df.at[i, "Date"]).strftime("%Y-%m-%d")
+        date = dates[i]
 
         base = (date, desc.strip().lower(), amount)
         occurrence = seen[base]
         seen[base] += 1
 
-        rows.append({
-            "user_id": ctx.id,
-            "date": date,
-            "description": desc,
-            "merchant": derive_merchant(desc),
-            "amount": amount,
-            "category": decisions[i].category,
-            "category_source": decisions[i].source,
-            "currency": currencies[i],
-            "corrected": decisions[i].source == "correction",
-            "source": "upload",
-            "hash": _row_hash(date, desc, amount, occurrence),
-        })
+        rows.append(
+            {
+                "user_id": ctx.id,
+                "date": date,
+                "description": desc,
+                "merchant": derive_merchant(desc),
+                "amount": amount,
+                "category": decisions[i].category,
+                "category_source": decisions[i].source,
+                "currency": currencies[i],
+                "corrected": decisions[i].source == "correction",
+                "source": "upload",
+                "hash": _row_hash(date, desc, amount, occurrence),
+            }
+        )
 
     inserted: list[dict[str, Any]] = []
     for start in range(0, len(rows), _INSERT_CHUNK):
         inserted.extend(
-            ctx.db.table("transactions")
-            .upsert(rows[start : start + _INSERT_CHUNK], on_conflict="user_id,hash", ignore_duplicates=True)
-            .execute()
-            .data
+            rows_of(
+                ctx.db.table("transactions")
+                .upsert(
+                    rows[start : start + _INSERT_CHUNK],
+                    on_conflict="user_id,hash",
+                    ignore_duplicates=True,
+                )
+                .execute()
+            )
         )
     return [_to_transaction(r) for r in inserted], len(rows) - len(inserted)
 
 
 def _usual_currency(ctx: UserContext) -> str:
     """Hand-entered transactions default to the currency of the user's latest one."""
-    rows: list[dict[str, Any]] = (
-        ctx.db.table("transactions").select("currency").order("date", desc=True).limit(1).execute().data
+    rows = rows_of(
+        ctx.db.table("transactions").select("currency").order("date", desc=True).limit(1).execute()
     )
     return str(rows[0]["currency"]) if rows else "USD"
 
@@ -174,49 +185,47 @@ def create_transaction(ctx: UserContext, tx: NewTransaction) -> Transaction:
         "source": "manual",
         "hash": f"manual-{uuid.uuid4()}",
     }
-    created = ctx.db.table("transactions").insert(row).execute().data
+    created = rows_of(ctx.db.table("transactions").insert(row).execute())
     return _to_transaction(created[0])
 
 
 def delete_transaction(ctx: UserContext, transaction_id: str) -> bool:
-    deleted = ctx.db.table("transactions").delete().eq("id", transaction_id).execute().data
+    deleted = rows_of(ctx.db.table("transactions").delete().eq("id", transaction_id).execute())
     return len(deleted) > 0
 
 
 # ── Corrections ───────────────────────────────────────────────────────────────
 
+
 def apply_correction(ctx: UserContext, transaction_id: str, category: Category) -> list[str] | None:
     """Save the correction and re-label every transaction from the same merchant.
     Returns the ids that changed, or None if the transaction doesn't exist."""
-    found: list[dict[str, Any]] = (
+    found = rows_of(
         ctx.db.table("transactions")
         .select("id, description, merchant")
         .eq("id", transaction_id)
         .limit(1)
         .execute()
-        .data
     )
     if not found:
         return None
 
     tx = found[0]
     save_correction(ctx.db, ctx.id, merchant_key(str(tx["description"])), category)
-    updated: list[dict[str, Any]] = (
+    updated = rows_of(
         ctx.db.table("transactions")
         .update({"category": category, "corrected": True, "category_source": "correction"})
         .eq("merchant", tx["merchant"])
         .execute()
-        .data
     )
     return [str(r["id"]) for r in updated]
 
 
 # ── Budgets ───────────────────────────────────────────────────────────────────
 
+
 def list_budgets(ctx: UserContext) -> list[Budget]:
-    rows: list[dict[str, Any]] = (
-        ctx.db.table("budgets").select("category, monthly_limit").execute().data
-    )
+    rows = rows_of(ctx.db.table("budgets").select("category, monthly_limit").execute())
     return [Budget(category=r["category"], limit=float(r["monthly_limit"])) for r in rows]
 
 
