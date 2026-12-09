@@ -1,0 +1,103 @@
+"""Pipeline tests. Gemini is never called here: GEMINI_API_KEY is cleared."""
+
+import pytest
+
+from backend import categoriser
+from backend.categoriser import categorise_transactions
+from backend.mapper import merchant_key, normalise_merchant
+
+
+@pytest.fixture(autouse=True)
+def no_gemini(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("SQ *BLUE BOTTLE COFFEE CHICAGO IL", "Blue Bottle Coffee"),
+        ("TST* SHAKE SHACK CHICAGO IL", "Shake Shack"),
+        ("BP#6734801 CHICAGO IL", "BP"),
+        ("WHOLEFDS #10196 BROOKLYN NY", "Wholefds"),
+        ("AMAZON.COM*MQ7TB7NV3 AMZN.COM/BILL WA", "Amazon"),
+        ("HULU 888-265-0118 CA", "Hulu"),
+        ("PENDING - UBER *TRIP 3RZJM", "Uber Trip"),
+        ("DOORDASH*CHIPOTLE SAN FRANCISCO CA", "Doordash Chipotle"),
+        ("RECURRING PAYMENT NETFLIX.COM", "Netflix"),
+        ("SALARY EMPLOYER LTD", "Salary Employer"),
+        ("McDonald's", "McDonald's"),
+    ],
+)
+def test_normalise_merchant(raw: str, expected: str) -> None:
+    assert normalise_merchant(raw) == expected
+
+
+def test_same_merchant_shares_a_key() -> None:
+    assert merchant_key("UBER *TRIP 5XQFD") == merchant_key("PENDING - UBER *TRIP 3RZJM")
+
+
+def test_layers_run_in_order() -> None:
+    descriptions = ["CORNER PHARMACY", "CORNER PHARMACY", "MYSTERY CO", "ACME PAYROLL", "VENMO"]
+    decisions = categorise_transactions(
+        descriptions,
+        amounts=[-10, -10, -5, 2000, 50],
+        bank_categories=["", "Restaurants", "", "", ""],
+        corrections={merchant_key("CORNER PHARMACY"): "Shopping"},
+    )
+    assert [(d.category, d.source) for d in decisions] == [
+        ("Shopping", "correction"),        # correction beats the bank label
+        ("Shopping", "correction"),
+        ("Other", "default"),              # nothing matched, no LLM available
+        ("Income", "keyword"),
+        ("Income", "sign"),                # money in with no other match
+    ]
+
+
+def test_bank_category_and_mcc() -> None:
+    decisions = categorise_transactions(
+        ["SOMEWHERE", "ELSEWHERE", "ANOTHER"],
+        amounts=[-1, -1, -1],
+        bank_categories=["Food & Drink", "", "Payments"],
+        mccs=["", "5411", ""],
+    )
+    assert [(d.category, d.source) for d in decisions] == [
+        ("Dining", "bank"),
+        ("Groceries", "bank"),
+        ("Other", "default"),              # vague labels fall through
+    ]
+
+
+def test_keywords_need_whole_words() -> None:
+    # "bus" must not match "business", "rent" must not match "parent".
+    decisions = categorise_transactions(["BUSINESS PARENT CO"], amounts=[-1])
+    assert decisions[0].source == "default"
+
+
+def test_cache_then_llm_then_store(monkeypatch: pytest.MonkeyPatch) -> None:
+    sent: list[list[str]] = []
+
+    def fake_llm(merchants: list[str]) -> dict[str, str]:
+        sent.append(merchants)
+        return {m: "Subscriptions" for m in merchants}
+
+    monkeypatch.setattr(categoriser, "_llm_categorise", fake_llm)
+    stored: dict[str, str] = {}
+    decisions = categorise_transactions(
+        ["NETFLIX.COM", "RECURRING PAYMENT NETFLIX.COM", "WIDGETCORP"],
+        amounts=[-15, -15, -5],
+        cache_lookup=lambda keys: {"widgetcorp": "Shopping"} if "widgetcorp" in keys else {},
+        cache_store=stored.update,
+    )
+    assert [(d.category, d.source) for d in decisions] == [
+        ("Subscriptions", "llm"),
+        ("Subscriptions", "llm"),
+        ("Shopping", "cache"),
+    ]
+    assert sent == [["Netflix"]]           # one call, deduplicated by merchant
+    assert stored == {"netflix": "Subscriptions"}
+
+
+def test_llm_failure_defaults_to_other(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(categoriser, "_llm_categorise", lambda merchants: {})
+    decisions = categorise_transactions(["WIDGETCORP"], amounts=[-5])
+    assert (decisions[0].category, decisions[0].source) == ("Other", "default")
