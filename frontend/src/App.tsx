@@ -1,23 +1,25 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { DemoBar } from './components/DemoBar';
 import { enterDemo, leaveDemo, useDemo } from './demo/demoMode';
 import { MobileTabBar, MobileTopBar } from './components/MobileNav';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import { AuthPage } from './components/AuthPage';
 import type { Mode } from './components/AuthPage';
 import { Landing } from './components/landing/Landing';
 import { Sidebar } from './components/Sidebar';
-import { Dashboard } from './components/Dashboard';
-import { TransactionTable } from './components/TransactionTable';
-import { Budgets } from './components/Budgets';
-import { Statistics } from './components/statistics/Statistics';
-import { Settings } from './components/Settings';
 import { AddModal } from './components/AddModal';
 import { useTransactions } from './hooks/useTransactions';
 import { useAnalytics } from './hooks/useAnalytics';
 import { C } from './tokens';
 import { LogoMark } from './components/Logo';
 import type { NewTransaction } from './types';
+
+// Screens load on demand, so the landing page doesn't download the charts or sign-in animation.
+const AuthPage = lazy(() => import('./components/AuthPage').then((m) => ({ default: m.AuthPage })));
+const Dashboard = lazy(() => import('./components/Dashboard').then((m) => ({ default: m.Dashboard })));
+const TransactionTable = lazy(() => import('./components/TransactionTable').then((m) => ({ default: m.TransactionTable })));
+const Budgets = lazy(() => import('./components/Budgets').then((m) => ({ default: m.Budgets })));
+const Statistics = lazy(() => import('./components/statistics/Statistics').then((m) => ({ default: m.Statistics })));
+const Settings = lazy(() => import('./components/Settings').then((m) => ({ default: m.Settings })));
 
 export type Screen = 'dashboard' | 'transactions' | 'budgets' | 'analytics' | 'settings';
 
@@ -126,7 +128,11 @@ function AppShell() {
   if (!user && !demo) {
     return publicView === 'landing'
       ? <Landing onSignIn={() => setPublicView('login')} onSignUp={() => setPublicView('signup')} onDemo={enterDemo} />
-      : <AuthPage key={publicView} initialMode={publicView} onBack={() => setPublicView('landing')} />;
+      : (
+        <Suspense fallback={<LoadingScreen />}>
+          <AuthPage key={publicView} initialMode={publicView} onBack={() => setPublicView('landing')} />
+        </Suspense>
+      );
   }
 
   return (
@@ -176,6 +182,7 @@ function AppShell() {
               />
             )}
 
+            <Suspense fallback={<LoadingScreen />}>
             {screen === 'dashboard' && (
               <Dashboard
                 transactions={transactions}
@@ -200,6 +207,7 @@ function AppShell() {
             {screen === 'budgets'      && <Budgets transactions={transactions} />}
             {screen === 'analytics'    && <Statistics transactions={transactions} analytics={analytics} />}
             {screen === 'settings'     && <Settings />}
+            </Suspense>
           </>
         )}
       </main>
