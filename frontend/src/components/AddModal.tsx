@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from './Icon';
 import { C, CAT_META, CATEGORIES, FONT, SHADOW, ink } from '../tokens';
 import type { Transaction, Category } from '../types';
@@ -16,6 +16,14 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
   const [description, setDescription] = useState('');
   const [cat, setCat] = useState<Category>('Dining');
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   const expenseCats = CATEGORIES.filter((c) => c !== 'Income');
   const cats = type === 'income' ? (['Income'] as Category[]) : expenseCats;
@@ -55,6 +63,9 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Add transaction"
         onClick={(e) => e.stopPropagation()}
         className="fade-up"
         style={{
