@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { DemoBar } from './components/DemoBar';
 import { enterDemo, leaveDemo, useDemo } from './demo/demoMode';
 import { MobileTabBar, MobileTopBar } from './components/MobileNav';
@@ -35,8 +35,11 @@ function LoadingScreen() {
   );
 }
 
-/** Shown after an upload: what was added, and a reminder about Gemini with a link to the switch. */
-function UploadNotice({
+const TOAST_MS = 8000;
+
+/** Pops up after an upload: what was added, and a Gemini reminder linking to the switch.
+ *  Disappears on its own after a few seconds; hovering or focusing it holds it open. */
+function UploadToast({
   summary,
   aiEnabled,
   onOpenSettings,
@@ -47,39 +50,42 @@ function UploadNotice({
   onOpenSettings: () => void;
   onDismiss: () => void;
 }) {
+  const [held, setHeld] = useState(false);
+
+  useEffect(() => {
+    if (held) return;
+    const timer = window.setTimeout(onDismiss, TOAST_MS);
+    return () => window.clearTimeout(timer);
+  }, [held, onDismiss, summary]);
+
   const { added, other } = summary;
   const addedText = added === 0
-    ? 'No new transactions. Everything in this file was already uploaded.'
-    : `Added ${added} transaction${added === 1 ? '' : 's'}.`;
-  const geminiText = added === 0
-    ? null
+    ? 'No new transactions'
+    : `Added ${added} transaction${added === 1 ? '' : 's'}`;
+  const detail = added === 0
+    ? 'Everything in this file was already uploaded.'
     : aiEnabled
-      ? "Any merchant names Clarity couldn't categorise on its own were sent to Google's Gemini."
-      : `Gemini is off, so ${other} ${other === 1 ? 'was' : 'were'} filed under Other for you to check.`;
+      ? "Merchant names Clarity couldn't categorise on its own were sent to Google's Gemini."
+      : `Gemini is off, so ${other} ${other === 1 ? 'was' : 'were'} filed under Other.`;
 
   return (
     <div
       role="status"
-      style={{
-        background: C.brandLight,
-        border: `1px solid ${C.brand}33`,
-        borderRadius: 14,
-        padding: '12px 12px 12px 16px',
-        fontSize: 14,
-        lineHeight: 1.6,
-        color: C.text,
-        marginBottom: 24,
-        display: 'flex',
-        alignItems: 'center',
-        gap: 12,
-      }}
+      className="toast"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={() => setHeld(false)}
     >
-      <span style={{ flex: 1 }}>
-        <strong style={{ fontWeight: 600 }}>{addedText}</strong>
-        {geminiText && <> <span style={{ color: C.textMid }}>{geminiText}</span>{' '}
-          <button type="button" className="text-link" onClick={onOpenSettings}>Gemini settings</button>
-        </>}
-      </span>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontWeight: 600, color: C.text }}>{addedText}</div>
+        <div style={{ color: C.textMid, marginTop: 2 }}>{detail}</div>
+        {added > 0 && (
+          <button type="button" className="text-link" style={{ marginTop: 8 }} onClick={onOpenSettings}>
+            Gemini settings
+          </button>
+        )}
+      </div>
       <button type="button" className="icon-btn" onClick={onDismiss} aria-label="Dismiss">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
       </button>
@@ -231,7 +237,7 @@ function AppShell() {
               />
             )}
             {lastUpload && !uploading && (
-              <UploadNotice
+              <UploadToast
                 summary={lastUpload}
                 aiEnabled={user?.user_metadata?.ai_categorisation !== false}
                 onOpenSettings={() => { dismissUpload(); navigate('settings'); }}

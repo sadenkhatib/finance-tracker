@@ -38,6 +38,8 @@ export function useTransactions(userId: string | null): UseTransactionsReturn {
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [lastUpload, setLastUpload] = useState<UploadSummary | null>(null);
+  // Stable so the toast's auto-close timer isn't restarted on every render.
+  const dismissUpload = useCallback(() => setLastUpload(null), []);
 
   const refresh = useCallback(async () => {
     if (!userId) return;
@@ -120,7 +122,7 @@ export function useTransactions(userId: string | null): UseTransactionsReturn {
     uploadError,
     actionError,
     lastUpload,
-    dismissUpload: () => setLastUpload(null),
+    dismissUpload,
     refresh,
     uploadCSV,
     correctCategory,
