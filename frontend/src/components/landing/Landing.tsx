@@ -208,8 +208,8 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
                 <button type="button" className="btn btn-secondary" onClick={() => onDemo()}>Try the demo</button>
               </div>
               <p className="lp-banks">
-                <strong>No bank login needed.</strong> Works with exports from Chase, Monzo, Revolut, Amex,
-                Barclays and anything else that gives you a CSV.
+                <strong>No bank login needed.</strong> Works with the CSV export most banks and card
+                providers offer, with no setup.
               </p>
             </div>
             <HeroPreview />

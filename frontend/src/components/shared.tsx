@@ -203,8 +203,8 @@ export function EmptyState({ onUpload, uploading }: EmptyStateProps) {
         No transactions yet
       </div>
       <div style={{ fontSize: 14, color: C.textMid, maxWidth: 340, lineHeight: 1.7 }}>
-        Upload a CSV export from any bank to get started. Clarity supports Barclays, Chase, Revolut,
-        Bank of America, and more.
+        Upload a CSV export from your bank to get started. Clarity works out the columns, dates and
+        currency on its own, so there's nothing to set up.
       </div>
       <UploadButton onUpload={onUpload} label="Upload your first CSV" uploading={uploading} />
     </div>
