@@ -12,6 +12,8 @@ interface AuthContextValue {
   signOut: () => Promise<void>;
   updateProfile: (fullName: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
+  /** Saved on the account; the backend skips Gemini on uploads when it's false. */
+  setAiCategorisation: (enabled: boolean) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -72,13 +74,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) throw new Error(error.message);
   };
 
+  const setAiCategorisation = async (enabled: boolean) => {
+    const { data, error } = await supabase.auth.updateUser({ data: { ai_categorisation: enabled } });
+    if (error) throw new Error(error.message);
+    if (data.user) setUser(data.user);
+  };
+
   const updatePassword = async (password: string) => {
     const { error } = await supabase.auth.updateUser({ password });
     if (error) throw new Error(error.message);
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, signInWithGoogle, signOut, updateProfile, updatePassword }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, signInWithGoogle, signOut, updateProfile, updatePassword, setAiCategorisation }}>
       {children}
     </AuthContext.Provider>
   );

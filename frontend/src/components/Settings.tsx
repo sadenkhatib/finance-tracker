@@ -43,7 +43,24 @@ interface SettingsProps {
 }
 
 export function Settings({ transactionCount, onClearData }: SettingsProps) {
-  const { user, updateProfile, updatePassword, signOut } = useAuth();
+  const { user, updateProfile, updatePassword, signOut, setAiCategorisation } = useAuth();
+
+  /* Privacy: Gemini on/off, stored on the account (on unless switched off) */
+  const aiEnabled = user?.user_metadata?.ai_categorisation !== false;
+  const [savingAi, setSavingAi] = useState(false);
+  const [aiMsg, setAiMsg] = useState<{ text: string; ok: boolean } | null>(null);
+
+  const handleToggleAi = async () => {
+    setSavingAi(true);
+    setAiMsg(null);
+    try {
+      await setAiCategorisation(!aiEnabled);
+    } catch (e) {
+      setAiMsg({ text: e instanceof Error ? e.message : 'Could not save this setting', ok: false });
+    } finally {
+      setSavingAi(false);
+    }
+  };
 
   /* Start over */
   const [confirmingClear, setConfirmingClear] = useState(false);
@@ -232,6 +249,53 @@ export function Settings({ transactionCount, onClearData }: SettingsProps) {
             {savingPw ? 'Updating…' : 'Update password'}
           </button>
           {pwMsg && <div style={msgStyle(pwMsg.ok)}>{pwMsg.text}</div>}
+        </Section>
+      </Card>
+
+      {/* Privacy */}
+      <Card>
+        <Section title="Privacy" subtitle="What Clarity stores and what it shares">
+          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 20 }}>
+            <div>
+              <div id="ai-label" style={{ fontSize: 14, fontWeight: 600, color: C.text }}>Categorise with Gemini</div>
+              <div style={{ fontSize: 13, color: C.textMid, marginTop: 2, lineHeight: 1.6, maxWidth: 520 }}>
+                {aiEnabled
+                  ? "Merchants Clarity's own rules can't place are sent to Google's Gemini to be categorised."
+                  : 'Off. Merchants Clarity\u2019s own rules can\u2019t place are filed under Other for you to correct.'}
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={aiEnabled}
+              aria-labelledby="ai-label"
+              className={`switch${aiEnabled ? ' is-on' : ''}`}
+              onClick={() => void handleToggleAi()}
+              disabled={savingAi}
+            >
+              <span className="switch-knob" />
+            </button>
+          </div>
+          {aiMsg && <div style={msgStyle(aiMsg.ok)}>{aiMsg.text}</div>}
+
+          <div style={{ marginTop: 20, paddingTop: 18, borderTop: `1px solid ${C.border}`, display: 'grid', gap: 12, fontSize: 13, lineHeight: 1.6, color: C.textMid }}>
+            <p>
+              <strong style={{ color: C.text, fontWeight: 600 }}>What's stored.</strong> The transactions you upload (date,
+              description, amount and category), your category corrections and your budgets. They're kept in Clarity's
+              database, and only your account can read them.
+            </p>
+            <p>
+              <strong style={{ color: C.text, fontWeight: 600 }}>What Gemini receives.</strong> Only cleaned merchant names,
+              such as "Blue Bottle Coffee". Never amounts, dates, account details or your name. Clarity uses Gemini's free
+              tier, and Google may use what it receives to improve its products.
+            </p>
+            <p>
+              <strong style={{ color: C.text, fontWeight: 600 }}>Shared merchant list.</strong> When Gemini categorises a
+              merchant, the name and category are saved to a list shared by all accounts so it isn't looked up again.
+              The list isn't linked to you or your transactions.
+            </p>
+            <p>Turning Gemini off applies to future uploads. Categories you already have stay as they are.</p>
+          </div>
         </Section>
       </Card>
 
