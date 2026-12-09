@@ -127,7 +127,7 @@ function AppShell() {
 
   if (!user && !demo) {
     return publicView === 'landing'
-      ? <Landing onSignIn={() => setPublicView('login')} onSignUp={() => setPublicView('signup')} onDemo={enterDemo} />
+      ? <Landing onSignIn={() => setPublicView('login')} onSignUp={() => setPublicView('signup')} onDemo={(s) => { navigate(s ?? 'dashboard'); enterDemo(); }} />
       : (
         <Suspense fallback={<LoadingScreen />}>
           <AuthPage key={publicView} initialMode={publicView} onBack={() => setPublicView('landing')} />

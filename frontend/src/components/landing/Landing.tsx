@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Logo } from '../Logo';
 import { ThemeToggle } from '../ThemeToggle';
 import { useTheme } from '../../theme';
-import { CAT_META, C, FONT, ink } from '../../tokens';
-import type { Category } from '../../types';
 import 'devices.css/dist/devices.min.css';
 import './landing.css';
 
@@ -12,17 +10,57 @@ const REPO_URL = 'https://github.com/sadenkhatib/finance-tracker';
 interface Props {
   onSignIn: () => void;
   onSignUp: () => void;
-  /** Opens the app on sample data, no account needed. */
-  onDemo: () => void;
+  /** Opens the app on sample data, no account needed, optionally on a given screen. */
+  onDemo: (screen?: FeatureScreen) => void;
 }
 
 /* ── Static content ───────────────────────────────────────────── */
 
-const PIPELINE: { raw: string; merchant: string; cat: Category; layer: string }[] = [
-  { raw: 'POS 4471 WHOLEFDS MKT #10234 CHICAGO IL', merchant: 'Whole Foods', cat: 'Groceries', layer: 'Keyword rule' },
-  { raw: 'UBER *TRIP HELP.UBER.COM CA 09/14',      merchant: 'Uber',        cat: 'Transport', layer: 'Keyword rule' },
-  { raw: 'SQ *BLUE BOTTLE COFFE 8774174',            merchant: 'Blue Bottle', cat: 'Dining',    layer: 'Gemini, cached' },
-  { raw: 'RECURRING PYMT NETFLIX.COM 866-579',      merchant: 'Netflix',     cat: 'Subscriptions', layer: 'Your correction' },
+export type FeatureScreen = 'transactions' | 'analytics' | 'budgets';
+
+const FEATURES: {
+  image: string;
+  title: string;
+  body: string;
+  alt: string;
+  cta: string;
+  screen: FeatureScreen;
+  statsTab?: 'overview' | 'cashflow';
+}[] = [
+  {
+    image: 'transactions',
+    title: 'Every transaction, named and sorted',
+    body: 'Upload a CSV from any bank. Clarity works out who each charge was from, files it under a category and flags anything far above your usual. Fix a category once and it sticks for that merchant in every upload after.',
+    alt: 'The Transactions page, listing categorised transactions with money in, money out and net totals',
+    cta: 'Open transactions in the demo',
+    screen: 'transactions',
+  },
+  {
+    image: 'statistics',
+    title: 'Patterns, not just totals',
+    body: 'See how this month compares with your usual one, how much more you spend in the week after payday, and where the money goes by category over the last seven months.',
+    alt: 'The Statistics overview, with this month against the usual, the payday effect and a seven-month trend',
+    cta: 'Open statistics in the demo',
+    screen: 'analytics',
+    statsTab: 'overview',
+  },
+  {
+    image: 'budgets',
+    title: 'Budgets that keep up',
+    body: 'Set a monthly limit for each category. Bars fill as you spend, and anything over its limit is called out with how much it went over.',
+    alt: 'The Budgets page, with total budget, spending and a progress bar for each category',
+    cta: 'Open budgets in the demo',
+    screen: 'budgets',
+  },
+  {
+    image: 'cashflow',
+    title: 'Know what you actually keep',
+    body: "Money in, money out and what's left, month by month, plus how many months of spending your savings would cover.",
+    alt: 'The Cashflow tab, with income and spending bars, the amount kept each month and a monthly breakdown',
+    cta: 'Open cashflow in the demo',
+    screen: 'analytics',
+    statsTab: 'cashflow',
+  },
 ];
 
 const FAQ: { q: string; a: string }[] = [
@@ -49,19 +87,6 @@ const FAQ: { q: string; a: string }[] = [
 ];
 
 /* ── Small pieces ─────────────────────────────────────────────── */
-
-function CatPill({ cat }: { cat: Category }) {
-  const color = CAT_META[cat].color;
-  return (
-    <span style={{
-      display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 99,
-      fontSize: 12, fontWeight: 600, color: ink(color), background: `${color}1f`, whiteSpace: 'nowrap',
-    }}>
-      <span style={{ width: 6, height: 6, borderRadius: 99, background: color }} />
-      {cat}
-    </span>
-  );
-}
 
 const Check = () => (
   <span className="lp-check" aria-hidden="true">
@@ -130,6 +155,13 @@ function HeroPreview() {
 /* ── Page ─────────────────────────────────────────────────────── */
 
 export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
+  const [theme] = useTheme();
+
+  /** Opens the demo straight on the tab a feature row shows (Statistics reads its tab when it mounts). */
+  const openDemoAt = (screen: FeatureScreen, statsTab?: 'overview' | 'cashflow') => {
+    if (statsTab) localStorage.setItem('clarity_stats_tab', statsTab);
+    onDemo(screen);
+  };
   const scroller = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
 
@@ -149,7 +181,6 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
             <Logo size={28} fontSize={20} />
           </a>
           <nav className="lp-nav-links" aria-label="Sections">
-            <a href="#how">How it works</a>
             <a href="#features">Features</a>
             <a href="#privacy">Privacy</a>
             <a href="#faq">FAQ</a>
@@ -174,7 +205,7 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
               </p>
               <div className="lp-ctas">
                 <button type="button" className="btn btn-primary" onClick={onSignUp}>Create a free account</button>
-                <button type="button" className="btn btn-secondary" onClick={onDemo}>Try the demo</button>
+                <button type="button" className="btn btn-secondary" onClick={() => onDemo()}>Try the demo</button>
               </div>
               <p className="lp-banks">
                 <strong>No bank login needed.</strong> Works with exports from Chase, Monzo, Revolut, Amex,
@@ -185,122 +216,33 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
           </div>
         </section>
 
-        {/* Pipeline */}
-        <section className="lp-section" id="how">
-          <div className="lp-wrap">
-            <h2 className="lp-h2">Bank statements are written for banks. Clarity rewrites them for you.</h2>
-            <p className="lp-sub">
-              Every row goes through the cheapest rule that can name it. Your own corrections win, keyword
-              rules catch the obvious ones, and Gemini only sees what's left.
-            </p>
-            <div className="lp-surface lp-pipe" role="table" aria-label="Example transactions before and after">
-              <div className="lp-pipe-row lp-pipe-head" role="row">
-                <span role="columnheader">What your bank sends</span><span />
-                <span role="columnheader">What you see</span>
-                <span role="columnheader">Named by</span>
-              </div>
-              {PIPELINE.map((p) => (
-                <div className="lp-pipe-row" role="row" key={p.raw}>
-                  <span className="lp-raw" role="cell" title={p.raw}>{p.raw}</span>
-                  <span className="lp-arrow" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                  </span>
-                  <span role="cell" style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                    <span style={{ fontWeight: 600, fontSize: 15 }}>{p.merchant}</span>
-                    <CatPill cat={p.cat} />
-                  </span>
-                  <span className="lp-layer" role="cell">{p.layer}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="lp-steps">
-              {[
-                { t: 'Export a CSV', d: "Download your statement from your bank's website or app. Any date range works." },
-                { t: 'Upload it', d: 'Clarity detects the columns, date format and currency, then categorises every row in seconds.' },
-                { t: 'Fix and forget', d: "Correct a category once and it sticks for that merchant in every upload after." },
-              ].map((s, i) => (
-                <div className="lp-surface lp-step" key={s.t}>
-                  <div className="lp-step-num">{i + 1}</div>
-                  <h3>{s.t}</h3>
-                  <p>{s.d}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Features */}
+        {/* Features: real screenshots of each tab, alternating sides */}
         <section className="lp-section" id="features">
           <div className="lp-wrap">
-            <h2 className="lp-h2">Observations, not just totals.</h2>
-            <p className="lp-sub">
-              Knowing you spent $340 on dining is easy. Knowing when and why you overspend is the useful part.
-            </p>
-            <div className="lp-bento">
-              <div className="lp-surface lp-tile span-4">
-                <h3>Insights that notice timing</h3>
-                <p>Clarity compares spending across pay cycles, weekdays and months, and keeps only the findings that stand out.</p>
-                <div className="lp-tile-visual" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                  {[
-                    { t: 'You spend 34% more per day on weekends', c: C.amber },
-                    { t: 'Dining is up 480% this month ($200 more)', c: C.red },
-                    { t: 'Groceries are 12% under your usual month', c: C.green },
-                    { t: 'A $214 dinner was 14× your usual Dining spend', c: C.purple },
-                  ].map((x) => (
-                    <span key={x.t} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '9px 14px', borderRadius: 99, background: 'var(--bg)', border: '1px solid var(--border)', fontSize: 13 }}>
-                      <span style={{ width: 7, height: 7, borderRadius: 99, background: x.c }} />{x.t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lp-surface lp-tile span-2">
-                <h3>Recurring charges</h3>
-                <p>Subscriptions and bills are picked out automatically, with a monthly total.</p>
-                <div className="lp-tile-visual">
-                  {[['Netflix', '$15.49'], ['Spotify', '$11.99'], ['Gym', '$45.00']].map(([n, a]) => (
-                    <div key={n} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, padding: '8px 0', borderTop: '1px solid var(--border)' }}>
-                      <span style={{ color: 'var(--text-mid)' }}>{n}</span>
-                      <span style={{ fontFamily: FONT.display, fontWeight: 600 }}>{a}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lp-surface lp-tile span-3">
-                <h3>Budgets per category</h3>
-                <p>Set a monthly limit once. Bars fill as you spend and warn you before you go over.</p>
-                <div className="lp-tile-visual" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                  {[
-                    { c: 'Dining' as Category, p: 97 },
-                    { c: 'Transport' as Category, p: 36 },
-                    { c: 'Groceries' as Category, p: 58 },
-                  ].map((b) => (
-                    <div key={b.c}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 6 }}>
-                        <span>{b.c}</span>
-                        <span style={{ fontFamily: FONT.display, fontWeight: 600, color: b.p > 90 ? C.amber : 'var(--text-mid)' }}>{b.p}%</span>
-                      </div>
-                      <div style={{ height: 6, borderRadius: 99, background: 'var(--surface2)', overflow: 'hidden' }}>
-                        <div style={{ width: `${b.p}%`, height: '100%', borderRadius: 99, background: b.p > 90 ? C.amber : CAT_META[b.c].color }} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lp-surface lp-tile span-3">
-                <h3>Unusual transactions</h3>
-                <p>Charges far outside a category's normal range are flagged, so a double charge or a surprise bill doesn't slip past.</p>
-                <div className="lp-tile-visual">
-                  <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 70 }}>
-                    {[18, 24, 15, 22, 19, 26, 17, 21, 64, 20, 23, 16].map((h, i) => (
-                      <span key={i} style={{ flex: 1, height: h, borderRadius: 4, background: h > 50 ? C.red : 'var(--border-strong)' }} />
-                    ))}
+            <h2 className="lp-h2">Features</h2>
+            <p className="lp-sub">Everything below is the real app, running on the sample data from the demo.</p>
+            <div className="lp-features">
+              {FEATURES.map((f) => (
+                <article className="lp-feature" key={f.image}>
+                  <img
+                    className="lp-feature-shot"
+                    src={`/previews/feature-${f.image}-${theme}.webp`}
+                    width={1600}
+                    height={1000}
+                    alt={f.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="lp-feature-copy">
+                    <h3>{f.title}</h3>
+                    <p>{f.body}</p>
+                    <button type="button" className="lp-feature-link" onClick={() => openDemoAt(f.screen, f.statsTab)}>
+                      {f.cta}
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </button>
                   </div>
-                </div>
-              </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -360,7 +302,7 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
             <p className="lp-sub" style={{ margin: '16px auto 0' }}>Create an account, upload one CSV, and the dashboard fills itself in.</p>
             <div className="lp-ctas" style={{ justifyContent: 'center' }}>
               <button type="button" className="btn btn-primary" onClick={onSignUp}>Create a free account</button>
-              <button type="button" className="btn btn-secondary" onClick={onDemo}>Try the demo first</button>
+              <button type="button" className="btn btn-secondary" onClick={() => onDemo()}>Try the demo first</button>
             </div>
           </div>
         </section>
@@ -377,8 +319,7 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
             </div>
             <div>
               <h4>Product</h4>
-              <a href="#how">How it works</a>
-              <a href="#features">Features</a>
+                <a href="#features">Features</a>
               <a href="#privacy">Privacy</a>
               <a href="#faq">FAQ</a>
             </div>
@@ -386,7 +327,7 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
               <h4>Account</h4>
               <button type="button" className="lp-foot-link" onClick={onSignIn}>Sign in</button>
               <button type="button" className="lp-foot-link" onClick={onSignUp}>Create an account</button>
-              <button type="button" className="lp-foot-link" onClick={onDemo}>Try the demo</button>
+              <button type="button" className="lp-foot-link" onClick={() => onDemo()}>Try the demo</button>
               <a href={REPO_URL} target="_blank" rel="noreferrer">Source on GitHub</a>
             </div>
           </div>

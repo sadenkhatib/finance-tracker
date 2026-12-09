@@ -1,4 +1,4 @@
-// Captures the landing-page device previews from the running dev server.
+// Captures the landing-page device previews and feature screenshots from the running dev server.
 // Usage: npm run dev (in another terminal), then: node scripts/capture-previews.mjs [baseUrl]
 import puppeteer from '../node_modules/puppeteer/lib/esm/puppeteer/puppeteer.js';
 import { mkdirSync, statSync } from 'fs';
@@ -10,10 +10,18 @@ const base = process.argv[2] || 'http://localhost:5173';
 const out = join(root, 'frontend', 'public', 'previews');
 mkdirSync(out, { recursive: true });
 
+const home = { clarity_screen: 'dashboard' };
 const shots = [
-  { name: 'laptop', width: 1440, height: 900, scale: 1, mobile: false },
+  { name: 'laptop', width: 1440, height: 900, scale: 1, mobile: false, store: home, ready: 'Net Balance' },
   // 390x830 is the iPhone 14 Pro screen in the device frame; the top 47px is the status bar.
-  { name: 'phone', width: 390, height: 830, scale: 2, mobile: true },
+  { name: 'phone', width: 390, height: 830, scale: 2, mobile: true, store: home, ready: 'Net Balance' },
+  // Landing-page Features list: one screenshot per tab.
+  ...[
+    { name: 'feature-transactions', store: { clarity_screen: 'transactions' }, ready: 'transactions found' },
+    { name: 'feature-statistics', store: { clarity_screen: 'analytics', clarity_stats_tab: 'overview' }, ready: 'Payday effect' },
+    { name: 'feature-budgets', store: { clarity_screen: 'budgets' }, ready: 'remaining' },
+    { name: 'feature-cashflow', store: { clarity_screen: 'analytics', clarity_stats_tab: 'cashflow' }, ready: 'Money in' },
+  ].map((f) => ({ ...f, width: 1280, height: 800, scale: 1.25, mobile: false })),
 ];
 
 /** Paints an iOS-style status bar above the app, like a phone browser in standalone mode. */
@@ -45,14 +53,15 @@ try {
       await page.setViewport({
         width: s.width, height: s.height, deviceScaleFactor: s.scale, isMobile: s.mobile, hasTouch: s.mobile,
       });
-      await page.evaluateOnNewDocument((t) => {
+      await page.evaluateOnNewDocument((t, store) => {
         localStorage.setItem('clarity_theme', t);
+        for (const [k, v] of Object.entries(store)) localStorage.setItem(k, v);
         sessionStorage.removeItem('clarity_demo');
-      }, theme);
+      }, theme, s.store);
       await page.goto(`${base}/?demo`, { waitUntil: 'networkidle2', timeout: 20000 });
       // The demo banner is for live visitors, not the marketing image.
       await page.addStyleTag({ content: '.demo-bar{display:none!important} *{animation:none!important;caret-color:transparent!important}' });
-      await page.waitForFunction(() => document.body.innerText.includes('Net Balance'), { timeout: 15000 });
+      await page.waitForFunction((text) => document.body.innerText.includes(text), { timeout: 15000 }, s.ready);
       if (s.mobile) await page.evaluate(addStatusBar);
       await new Promise((r) => setTimeout(r, 1500)); // let charts settle
       const file = join(out, `${s.name}-${theme}.webp`);
