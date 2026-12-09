@@ -8,7 +8,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -68,7 +68,7 @@
    "amount": -19.07,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -108,7 +108,7 @@
    "amount": -52.49,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -138,7 +138,7 @@
    "amount": -69.99,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Spectrum Internet Autopay",
+   "merchant": "Spectrum Internet",
    "currency": "USD"
   },
   {
@@ -178,7 +178,7 @@
    "amount": -13.52,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -198,7 +198,7 @@
    "amount": -85.0,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Verizon Wireless Autopay",
+   "merchant": "Verizon Wireless",
    "currency": "USD"
   },
   {
@@ -208,7 +208,7 @@
    "amount": -24.99,
    "category": "Health",
    "corrected": false,
-   "merchant": "Planet Fitness Club Fees",
+   "merchant": "Planet Fitness Club",
    "currency": "USD"
   },
   {
@@ -218,7 +218,7 @@
    "amount": -13.72,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -248,7 +248,7 @@
    "amount": -107.58,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -258,7 +258,7 @@
    "amount": -2.99,
    "category": "Subscriptions",
    "corrected": true,
-   "merchant": "Apple Bill Icloud",
+   "merchant": "Apple",
    "currency": "USD"
   },
   {
@@ -278,7 +278,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -298,7 +298,7 @@
    "amount": -69.48,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Con Edison Bill Payment",
+   "merchant": "Con Edison",
    "currency": "USD"
   },
   {
@@ -338,7 +338,7 @@
    "amount": -11.99,
    "category": "Subscriptions",
    "corrected": false,
-   "merchant": "Spotify Usa",
+   "merchant": "Spotify",
    "currency": "USD"
   },
   {
@@ -368,7 +368,7 @@
    "amount": -98.12,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -518,7 +518,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -558,7 +558,7 @@
    "amount": -23.57,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -618,7 +618,7 @@
    "amount": -52.48,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Amazon Mktpl",
+   "merchant": "Amazon Marketplace",
    "currency": "USD"
   },
   {
@@ -648,7 +648,7 @@
    "amount": -43.5,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Amazon Mktpl",
+   "merchant": "Amazon Marketplace",
    "currency": "USD"
   },
   {
@@ -658,7 +658,7 @@
    "amount": -46.0,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Amazon Mktpl",
+   "merchant": "Amazon Marketplace",
    "currency": "USD"
   },
   {
@@ -668,7 +668,7 @@
    "amount": -69.99,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Spectrum Internet Autopay",
+   "merchant": "Spectrum Internet",
    "currency": "USD"
   },
   {
@@ -688,7 +688,7 @@
    "amount": -66.65,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Uniqlo Usa 5th Ave",
+   "merchant": "Uniqlo",
    "currency": "USD"
   },
   {
@@ -708,7 +708,7 @@
    "amount": -19.99,
    "category": "Entertainment",
    "corrected": false,
-   "merchant": "Steam Purchase",
+   "merchant": "Steam",
    "currency": "USD"
   },
   {
@@ -738,7 +738,7 @@
    "amount": -85.0,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Verizon Wireless Autopay",
+   "merchant": "Verizon Wireless",
    "currency": "USD"
   },
   {
@@ -748,7 +748,7 @@
    "amount": -71.47,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -758,7 +758,7 @@
    "amount": -69.27,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Amazon Mktpl",
+   "merchant": "Amazon Marketplace",
    "currency": "USD"
   },
   {
@@ -768,7 +768,7 @@
    "amount": -24.99,
    "category": "Health",
    "corrected": false,
-   "merchant": "Planet Fitness Club Fees",
+   "merchant": "Planet Fitness Club",
    "currency": "USD"
   },
   {
@@ -808,7 +808,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -818,7 +818,7 @@
    "amount": -2.99,
    "category": "Subscriptions",
    "corrected": true,
-   "merchant": "Apple Bill Icloud",
+   "merchant": "Apple",
    "currency": "USD"
   },
   {
@@ -868,7 +868,7 @@
    "amount": -98.82,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Con Edison Bill Payment",
+   "merchant": "Con Edison",
    "currency": "USD"
   },
   {
@@ -908,7 +908,7 @@
    "amount": -11.99,
    "category": "Subscriptions",
    "corrected": false,
-   "merchant": "Spotify Usa",
+   "merchant": "Spotify",
    "currency": "USD"
   },
   {
@@ -998,7 +998,7 @@
    "amount": -23.99,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -1018,7 +1018,7 @@
    "amount": -80.6,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -1068,7 +1068,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -1098,7 +1098,7 @@
    "amount": -20.74,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -1118,7 +1118,7 @@
    "amount": -112.48,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -1168,7 +1168,7 @@
    "amount": -69.99,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Spectrum Internet Autopay",
+   "merchant": "Spectrum Internet",
    "currency": "USD"
   },
   {
@@ -1248,7 +1248,7 @@
    "amount": -85.0,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Verizon Wireless Autopay",
+   "merchant": "Verizon Wireless",
    "currency": "USD"
   },
   {
@@ -1258,7 +1258,7 @@
    "amount": -24.99,
    "category": "Health",
    "corrected": false,
-   "merchant": "Planet Fitness Club Fees",
+   "merchant": "Planet Fitness Club",
    "currency": "USD"
   },
   {
@@ -1298,7 +1298,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -1308,7 +1308,7 @@
    "amount": -2.99,
    "category": "Subscriptions",
    "corrected": true,
-   "merchant": "Apple Bill Icloud",
+   "merchant": "Apple",
    "currency": "USD"
   },
   {
@@ -1328,7 +1328,7 @@
    "amount": -101.01,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Con Edison Bill Payment",
+   "merchant": "Con Edison",
    "currency": "USD"
   },
   {
@@ -1388,7 +1388,7 @@
    "amount": -11.99,
    "category": "Subscriptions",
    "corrected": false,
-   "merchant": "Spotify Usa",
+   "merchant": "Spotify",
    "currency": "USD"
   },
   {
@@ -1398,7 +1398,7 @@
    "amount": -100.85,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -1408,7 +1408,7 @@
    "amount": -19.32,
    "category": "Health",
    "corrected": false,
-   "merchant": "Cvs Pharmacy",
+   "merchant": "CVS Pharmacy",
    "currency": "USD"
   },
   {
@@ -1428,7 +1428,7 @@
    "amount": -14.36,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -1488,7 +1488,7 @@
    "amount": -47.06,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Uniqlo Usa 5th Ave",
+   "merchant": "Uniqlo",
    "currency": "USD"
   },
   {
@@ -1508,7 +1508,7 @@
    "amount": -23.2,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -1538,7 +1538,7 @@
    "amount": -98.13,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -1568,7 +1568,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -1678,7 +1678,7 @@
    "amount": -22.91,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -1688,7 +1688,7 @@
    "amount": -69.99,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Spectrum Internet Autopay",
+   "merchant": "Spectrum Internet",
    "currency": "USD"
   },
   {
@@ -1728,7 +1728,7 @@
    "amount": -94.84,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -1738,7 +1738,7 @@
    "amount": -14.46,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -1758,7 +1758,7 @@
    "amount": -85.0,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Verizon Wireless Autopay",
+   "merchant": "Verizon Wireless",
    "currency": "USD"
   },
   {
@@ -1768,7 +1768,7 @@
    "amount": -23.39,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -1778,7 +1778,7 @@
    "amount": -24.99,
    "category": "Health",
    "corrected": false,
-   "merchant": "Planet Fitness Club Fees",
+   "merchant": "Planet Fitness Club",
    "currency": "USD"
   },
   {
@@ -1818,7 +1818,7 @@
    "amount": -2.99,
    "category": "Subscriptions",
    "corrected": true,
-   "merchant": "Apple Bill Icloud",
+   "merchant": "Apple",
    "currency": "USD"
   },
   {
@@ -1848,7 +1848,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -1868,7 +1868,7 @@
    "amount": -80.2,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Con Edison Bill Payment",
+   "merchant": "Con Edison",
    "currency": "USD"
   },
   {
@@ -1918,7 +1918,7 @@
    "amount": -11.99,
    "category": "Subscriptions",
    "corrected": false,
-   "merchant": "Spotify Usa",
+   "merchant": "Spotify",
    "currency": "USD"
   },
   {
@@ -1938,7 +1938,7 @@
    "amount": -59.28,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Amazon Mktpl",
+   "merchant": "Amazon Marketplace",
    "currency": "USD"
   },
   {
@@ -1968,7 +1968,7 @@
    "amount": -32.47,
    "category": "Health",
    "corrected": false,
-   "merchant": "Cvs Pharmacy",
+   "merchant": "CVS Pharmacy",
    "currency": "USD"
   },
   {
@@ -2018,7 +2018,7 @@
    "amount": -87.56,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -2028,7 +2028,7 @@
    "amount": -15.91,
    "category": "Health",
    "corrected": false,
-   "merchant": "Cvs Pharmacy",
+   "merchant": "CVS Pharmacy",
    "currency": "USD"
   },
   {
@@ -2088,7 +2088,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -2158,7 +2158,7 @@
    "amount": -25.34,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -2188,7 +2188,7 @@
    "amount": -69.99,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Spectrum Internet Autopay",
+   "merchant": "Spectrum Internet",
    "currency": "USD"
   },
   {
@@ -2228,7 +2228,7 @@
    "amount": -19.99,
    "category": "Entertainment",
    "corrected": false,
-   "merchant": "Steam Purchase",
+   "merchant": "Steam",
    "currency": "USD"
   },
   {
@@ -2258,7 +2258,7 @@
    "amount": -79.63,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -2278,7 +2278,7 @@
    "amount": -85.0,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Verizon Wireless Autopay",
+   "merchant": "Verizon Wireless",
    "currency": "USD"
   },
   {
@@ -2298,7 +2298,7 @@
    "amount": -24.99,
    "category": "Health",
    "corrected": false,
-   "merchant": "Planet Fitness Club Fees",
+   "merchant": "Planet Fitness Club",
    "currency": "USD"
   },
   {
@@ -2328,7 +2328,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -2348,7 +2348,7 @@
    "amount": -2.99,
    "category": "Subscriptions",
    "corrected": true,
-   "merchant": "Apple Bill Icloud",
+   "merchant": "Apple",
    "currency": "USD"
   },
   {
@@ -2378,7 +2378,7 @@
    "amount": -80.28,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Con Edison Bill Payment",
+   "merchant": "Con Edison",
    "currency": "USD"
   },
   {
@@ -2388,7 +2388,7 @@
    "amount": -82.32,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -2428,7 +2428,7 @@
    "amount": -11.99,
    "category": "Subscriptions",
    "corrected": false,
-   "merchant": "Spotify Usa",
+   "merchant": "Spotify",
    "currency": "USD"
   },
   {
@@ -2438,7 +2438,7 @@
    "amount": -52.76,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Amazon Mktpl",
+   "merchant": "Amazon Marketplace",
    "currency": "USD"
   },
   {
@@ -2538,7 +2538,7 @@
    "amount": -14.38,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -2588,7 +2588,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -2618,7 +2618,7 @@
    "amount": -17.04,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -2638,7 +2638,7 @@
    "amount": -37.36,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Uniqlo Usa 5th Ave",
+   "merchant": "Uniqlo",
    "currency": "USD"
   },
   {
@@ -2658,7 +2658,7 @@
    "amount": -69.99,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Spectrum Internet Autopay",
+   "merchant": "Spectrum Internet",
    "currency": "USD"
   },
   {
@@ -2728,7 +2728,7 @@
    "amount": -85.0,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Verizon Wireless Autopay",
+   "merchant": "Verizon Wireless",
    "currency": "USD"
   },
   {
@@ -2738,7 +2738,7 @@
    "amount": -24.99,
    "category": "Health",
    "corrected": false,
-   "merchant": "Planet Fitness Club Fees",
+   "merchant": "Planet Fitness Club",
    "currency": "USD"
   },
   {
@@ -2768,7 +2768,7 @@
    "amount": -104.07,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -2798,7 +2798,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -2818,7 +2818,7 @@
    "amount": -2.99,
    "category": "Subscriptions",
    "corrected": true,
-   "merchant": "Apple Bill Icloud",
+   "merchant": "Apple",
    "currency": "USD"
   },
   {
@@ -2828,7 +2828,7 @@
    "amount": -15.86,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -2838,7 +2838,7 @@
    "amount": -71.68,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -2858,7 +2858,7 @@
    "amount": -82.42,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Con Edison Bill Payment",
+   "merchant": "Con Edison",
    "currency": "USD"
   },
   {
@@ -2878,7 +2878,7 @@
    "amount": -84.98,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -2888,7 +2888,7 @@
    "amount": -11.99,
    "category": "Subscriptions",
    "corrected": false,
-   "merchant": "Spotify Usa",
+   "merchant": "Spotify",
    "currency": "USD"
   },
   {
@@ -2928,7 +2928,7 @@
    "amount": -53.09,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Uniqlo Usa 5th Ave",
+   "merchant": "Uniqlo",
    "currency": "USD"
   },
   {
@@ -2998,7 +2998,7 @@
    "amount": -16.17,
    "category": "Health",
    "corrected": false,
-   "merchant": "Cvs Pharmacy",
+   "merchant": "CVS Pharmacy",
    "currency": "USD"
   },
   {
@@ -3018,7 +3018,7 @@
    "amount": -49.71,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -3028,7 +3028,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -3038,7 +3038,7 @@
    "amount": -14.17,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -3078,7 +3078,7 @@
    "amount": -31.56,
    "category": "Health",
    "corrected": false,
-   "merchant": "Cvs Pharmacy",
+   "merchant": "CVS Pharmacy",
    "currency": "USD"
   },
   {
@@ -3108,7 +3108,7 @@
    "amount": -69.99,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Spectrum Internet Autopay",
+   "merchant": "Spectrum Internet",
    "currency": "USD"
   },
   {
@@ -3158,7 +3158,7 @@
    "amount": -21.51,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Amazon Mktpl",
+   "merchant": "Amazon Marketplace",
    "currency": "USD"
   },
   {
@@ -3168,7 +3168,7 @@
    "amount": -14.68,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -3188,7 +3188,7 @@
    "amount": -85.0,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Verizon Wireless Autopay",
+   "merchant": "Verizon Wireless",
    "currency": "USD"
   },
   {
@@ -3198,7 +3198,7 @@
    "amount": -24.99,
    "category": "Health",
    "corrected": false,
-   "merchant": "Planet Fitness Club Fees",
+   "merchant": "Planet Fitness Club",
    "currency": "USD"
   },
   {
@@ -3238,7 +3238,7 @@
    "amount": 2150.0,
    "category": "Income",
    "corrected": false,
-   "merchant": "Payroll Direct Dep Northwind",
+   "merchant": "Northwind Labs",
    "currency": "USD"
   },
   {
@@ -3258,7 +3258,7 @@
    "amount": -2.99,
    "category": "Subscriptions",
    "corrected": true,
-   "merchant": "Apple Bill Icloud",
+   "merchant": "Apple",
    "currency": "USD"
   },
   {
@@ -3268,7 +3268,7 @@
    "amount": -24.81,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -3278,7 +3278,7 @@
    "amount": -68.4,
    "category": "Groceries",
    "corrected": false,
-   "merchant": "Wholefds Mkt",
+   "merchant": "Wholefds Market",
    "currency": "USD"
   },
   {
@@ -3288,7 +3288,7 @@
    "amount": -69.93,
    "category": "Utilities",
    "corrected": false,
-   "merchant": "Con Edison Bill Payment",
+   "merchant": "Con Edison",
    "currency": "USD"
   },
   {
@@ -3328,7 +3328,7 @@
    "amount": -11.99,
    "category": "Subscriptions",
    "corrected": false,
-   "merchant": "Spotify Usa",
+   "merchant": "Spotify",
    "currency": "USD"
   },
   {
@@ -3338,7 +3338,7 @@
    "amount": -31.81,
    "category": "Health",
    "corrected": false,
-   "merchant": "Cvs Pharmacy",
+   "merchant": "CVS Pharmacy",
    "currency": "USD"
   },
   {
@@ -3358,7 +3358,7 @@
    "amount": -44.78,
    "category": "Shopping",
    "corrected": false,
-   "merchant": "Uniqlo Usa 5th Ave",
+   "merchant": "Uniqlo",
    "currency": "USD"
   },
   {
@@ -3448,7 +3448,7 @@
    "amount": -24.59,
    "category": "Transport",
    "corrected": false,
-   "merchant": "Lyft Ride Sat 8pm",
+   "merchant": "Lyft Ride",
    "currency": "USD"
   },
   {
@@ -3477,7 +3477,7 @@
   "reference_month": "2026-11",
   "recurring": [
    {
-    "merchant": "Verizon Wireless Autopay",
+    "merchant": "Verizon Wireless",
     "category": "Utilities",
     "cadence": "monthly",
     "amount": 85.0,
@@ -3487,7 +3487,7 @@
     "next_date": "2026-12-18"
    },
    {
-    "merchant": "Spectrum Internet Autopay",
+    "merchant": "Spectrum Internet",
     "category": "Utilities",
     "cadence": "monthly",
     "amount": 69.99,
@@ -3497,7 +3497,7 @@
     "next_date": "2026-12-22"
    },
    {
-    "merchant": "Planet Fitness Club Fees",
+    "merchant": "Planet Fitness Club",
     "category": "Health",
     "cadence": "monthly",
     "amount": 24.99,
@@ -3517,7 +3517,7 @@
     "next_date": "2026-12-05"
    },
    {
-    "merchant": "Spotify Usa",
+    "merchant": "Spotify",
     "category": "Subscriptions",
     "cadence": "monthly",
     "amount": 11.99,
@@ -3527,7 +3527,7 @@
     "next_date": "2026-12-09"
    },
    {
-    "merchant": "Steam Purchase",
+    "merchant": "Steam",
     "category": "Entertainment",
     "cadence": "quarterly",
     "amount": 19.99,
@@ -3537,7 +3537,7 @@
     "next_date": "2027-01-20"
    },
    {
-    "merchant": "Apple Bill Icloud",
+    "merchant": "Apple",
     "category": "Subscriptions",
     "cadence": "monthly",
     "amount": 2.99,
@@ -3707,27 +3707,27 @@
  },
  "insights": [
   {
-   "id": "36a29230-dc41-4eda-a619-f9da7c64a080",
+   "id": "daac32e0-2f2f-424e-86dd-aa2e630ef36c",
    "text": "Best Buy at $350 was 7.4\u00d7 your usual Shopping spend",
    "type": "negative"
   },
   {
-   "id": "69883c28-a4d7-4e04-a74d-d22380b49bdb",
+   "id": "4f3cba73-a7ef-42ae-a954-fc4843bbce8a",
    "text": "You spend 63% more per day on weekends",
    "type": "negative"
   },
   {
-   "id": "fa1cac16-f8cf-436f-93a5-128384aed318",
+   "id": "2817b49c-7f09-46dc-b091-a9a5f18b6620",
    "text": "You spend 48% more per day in the week after payday",
    "type": "negative"
   },
   {
-   "id": "7f56bde4-dfea-4507-a84b-96fb63c6d83a",
+   "id": "17a6b0aa-cb87-46be-824c-516e2d6b56ea",
    "text": "28% of your spending goes to Dining",
    "type": "neutral"
   },
   {
-   "id": "cb0d48ec-445d-4d8c-be72-bc98295a6bef",
+   "id": "dc4ba234-638d-43cb-9b3a-7694fdc4c0b1",
    "text": "Spending was down 14% in November vs October",
    "type": "positive"
   }
