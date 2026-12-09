@@ -102,7 +102,7 @@ function HeroPreview() {
       <div className="dv-stage" style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}>
         <div className="device device-macbook-pro dv-laptop">
           <div className="device-frame">
-            <img className="device-screen" src={`/previews/laptop-${theme}.webp`} alt="" decoding="async" fetchPriority="high" />
+            <img className="device-screen" src={`/previews/laptop-${theme}.webp`} alt="" decoding="async" />
           </div>
           <div className="device-stripe" />
           <div className="device-header" />
