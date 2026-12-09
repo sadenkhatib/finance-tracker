@@ -10,6 +10,10 @@ function localDate(d: string): Date {
   return new Date(y, (m ?? 1) - 1, day ?? 1);
 }
 
+/** Short axis labels: $1.2K, £800, €12K. */
+export const fmtCompact = (n: number, currency = 'USD') =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency, notation: 'compact', maximumFractionDigits: 1 }).format(n);
+
 export const fmtDate = (d: string) =>
   localDate(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 

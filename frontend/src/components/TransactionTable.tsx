@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { Icon } from './Icon';
 import { C, CAT_META, CATEGORIES, FONT, SHADOW, ink } from '../tokens';
 import { fmt, fmtDate, mainCurrency } from '../utils';
 import { Card, Badge, UploadButton, EmptyState } from './shared';
@@ -239,18 +240,17 @@ export function TransactionTable({
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          fontSize: 18,
                           flexShrink: 0,
                         }}
                       >
-                        {meta.icon}
+                        <Icon name={meta.icon} size={18} color={ink(meta.color)} />
                       </div>
                       <div>
                         <div style={{ fontSize: 14, fontWeight: 600, color: C.text }}>
                           {tx.description}
                         </div>
                         {tx.corrected && (
-                          <div style={{ fontSize: 11, color: ink(C.brand), marginTop: 2 }}>✓ corrected</div>
+                          <div style={{ fontSize: 11, color: ink(C.brand), marginTop: 2 }}>Corrected</div>
                         )}
                         {unusual && (
                           <div

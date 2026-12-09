@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Icon } from './Icon';
 import { C, CAT_META, CATEGORIES, FONT, SHADOW, ink } from '../tokens';
 import type { Transaction, Category } from '../types';
 
@@ -134,7 +135,7 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
           <input
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="e.g. Starbucks"
+            placeholder="Enter a description"
             className="field"
             style={{ padding: '12px 14px', fontSize: 15 }}
           />
@@ -177,7 +178,7 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
                   boxShadow: `inset 0 0 0 1px ${cat === c ? `${C.brand}66` : C.border}`,
                 }}
               >
-                <span>{CAT_META[c].icon}</span>
+                <Icon name={CAT_META[c].icon} size={14} />
                 {c}
               </button>
             ))}

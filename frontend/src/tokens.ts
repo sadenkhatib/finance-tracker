@@ -1,4 +1,5 @@
 import type { Category } from './types';
+import type { IconName } from './components/Icon';
 
 /*
  * Theme tokens. Surfaces and text are CSS variables (see index.css) so the
@@ -65,18 +66,18 @@ export const FONT = {
 /** Spacing scale used for layout gaps and padding. */
 export const SPACE = { xs: 8, sm: 12, md: 16, lg: 24, xl: 32 } as const;
 
-export const CAT_META: Record<Category, { icon: string; color: string }> = {
-  Groceries:     { icon: '🛒', color: C.green  },
-  Dining:        { icon: '🍔', color: C.amber  },
-  Transport:     { icon: '🚗', color: C.blue   },
-  Entertainment: { icon: '🎬', color: C.purple },
-  Subscriptions: { icon: '📱', color: C.teal   },
-  Shopping:      { icon: '🛍️', color: C.red   },
-  Health:        { icon: '💊', color: C.teal   },
-  Travel:        { icon: '✈️', color: C.purple },
-  Utilities:     { icon: '⚡', color: C.amber  },
-  Income:        { icon: '💼', color: C.blue   },
-  Other:         { icon: '📌', color: C.textLight },
+export const CAT_META: Record<Category, { icon: IconName; color: string }> = {
+  Groceries:     { icon: 'cart', color: C.green  },
+  Dining:        { icon: 'utensils', color: C.amber  },
+  Transport:     { icon: 'car', color: C.blue   },
+  Entertainment: { icon: 'film', color: C.purple },
+  Subscriptions: { icon: 'repeat', color: C.teal   },
+  Shopping:      { icon: 'bag', color: C.red   },
+  Health:        { icon: 'pulse', color: '#e27aa5' },
+  Travel:        { icon: 'plane', color: '#e0905f' },
+  Utilities:     { icon: 'bolt', color: '#8fa3b8' },
+  Income:        { icon: 'briefcase', color: C.blue   },
+  Other:         { icon: 'tag', color: C.textLight },
 };
 
 export const CATEGORIES: Category[] = [

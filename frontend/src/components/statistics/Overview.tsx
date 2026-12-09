@@ -1,17 +1,19 @@
 import { useMemo } from 'react';
-import { C, CAT_META, FONT, ink } from '../tokens';
-import { fmt, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../utils';
-import { Card } from './shared';
-import { pageTitle, pageSub, cardTitle } from '../textStyles';
-import { BarChart, Donut } from './Charts';
-import type { AnalyticsData, PaydayEffect, Projection, Transaction } from '../types';
+import { Icon } from '../Icon';
+import { C, CAT_META, FONT, ink } from '../../tokens';
+import { fmt, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../../utils';
+import { Card } from '../shared';
+import { cardTitle } from '../../textStyles';
+import { BarChart, Donut } from '../Charts';
+import type { AnalyticsData, PaydayEffect, Projection, Transaction } from '../../types';
 
-interface AnalyticsProps {
+interface OverviewProps {
   transactions: Transaction[];
   analytics: AnalyticsData | null;
 }
 
-export function Analytics({ transactions: all, analytics }: AnalyticsProps) {
+/** Statistics, Overview tab: the latest month at a glance. */
+export function Overview({ transactions: all, analytics }: OverviewProps) {
   const currency = mainCurrency(all);
   const transactions = useMemo(
     () => all.filter((t) => (t.currency ?? 'USD') === currency),
@@ -51,13 +53,7 @@ export function Analytics({ transactions: all, analytics }: AnalyticsProps) {
   }, [analytics]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 1320 }} className="fade-up">
-      <div style={{ paddingBottom: 8 }}>
-        <div style={pageTitle}>Analytics</div>
-        <div style={pageSub}>
-          Spending insights for {monthLabel}
-        </div>
-      </div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
 
       {analytics && (analytics.projection || analytics.payday) && (
         <div style={{ display: 'grid', gridTemplateColumns: analytics.payday ? '1fr 1fr' : '1fr', gap: 16 }}>
@@ -78,7 +74,7 @@ export function Analytics({ transactions: all, analytics }: AnalyticsProps) {
 
         <Card>
           <div style={{ ...cardTitle, marginBottom: 4 }}>Spending mix</div>
-          <div style={{ fontSize: 13, color: C.textLight, marginBottom: 16 }}>By category</div>
+          <div style={{ fontSize: 13, color: C.textLight, marginBottom: 16 }}>By category, {monthLabel}</div>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20 }}>
             <Donut segments={donutSegs} size={150} currency={currency} />
           </div>
@@ -114,7 +110,7 @@ export function Analytics({ transactions: all, analytics }: AnalyticsProps) {
 
       {/* Horizontal bar breakdown */}
       <Card>
-        <div style={{ ...cardTitle, marginBottom: 20 }}>Spending by category</div>
+        <div style={{ ...cardTitle, marginBottom: 20 }}>Spending by category, {monthLabel}</div>
         {breakdown.length === 0 ? (
           <div style={{ textAlign: 'center', fontSize: 14, color: C.textLight, padding: '32px 0' }}>
             No spending recorded this month
@@ -127,7 +123,7 @@ export function Analytics({ transactions: all, analytics }: AnalyticsProps) {
                 <div key={cat}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span>{meta?.icon ?? '📌'}</span>
+                      <Icon name={meta?.icon ?? 'tag'} size={16} color={ink(meta?.color ?? C.textLight)} />
                       <span style={{ fontSize: 14, fontWeight: 600, color: C.text }}>{cat}</span>
                     </div>
                     <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
@@ -246,7 +242,7 @@ function PaydayCard({ effect, money }: { effect: PaydayEffect; money: (n: number
   const max = Math.max(effect.daily_after, effect.daily_rest) || 1;
   const pct = Math.round((effect.ratio - 1) * 100);
   const rows = [
-    { label: 'First week after payday', value: effect.daily_after, color: ink(C.gold) },
+    { label: 'First week after payday', value: effect.daily_after, color: C.gold },
     { label: 'Rest of the pay cycle', value: effect.daily_rest, color: C.textLight },
   ];
 

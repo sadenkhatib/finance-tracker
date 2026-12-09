@@ -11,18 +11,10 @@ import {
   Pie,
   Cell,
 } from 'recharts';
-import { C, SHADOW } from '../tokens';
+import { C } from '../tokens';
 
-const tooltipStyle = {
-  background: C.surface2,
-  border: 'none',
-  borderRadius: 10,
-  boxShadow: SHADOW.float,
-  color: C.text,
-  fontSize: 13,
-  padding: '8px 12px',
-} as const;
-import { fmt } from '../utils';
+import { tooltipStyle } from '../chartStyles';
+import { fmt, fmtCompact } from '../utils';
 import type { MonthlyDataPoint } from '../types';
 
 // ── Bar Chart ─────────────────────────────────────────────────────
@@ -44,7 +36,7 @@ export function BarChart({ data, currency = 'USD' }: BarChartProps) {
           tickLine={false}
         />
         <YAxis
-          tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`}
+          tickFormatter={(v: number) => fmtCompact(v, currency)}
           tick={{ fontSize: 11, fill: C.textLight }}
           axisLine={false}
           tickLine={false}

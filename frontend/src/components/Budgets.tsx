@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Icon } from './Icon';
 import { api } from '../api/client';
 import { C, CAT_META, FONT, ink } from '../tokens';
 import { fmt, isInMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../utils';
@@ -92,9 +93,9 @@ export function Budgets({ transactions }: BudgetsProps) {
 
       {/* Overview cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
-        <StatCard label="Total budget"   value={money(totalLimit)}              icon="🎯" accent={C.blue}  sub="Monthly limit" />
-        <StatCard label="Total spent"    value={money(totalSpent)}              icon="💳" accent={C.red}   sub={`${overallPct.toFixed(1)}% of budget used`} />
-        <StatCard label="Remaining"      value={money(totalLimit - totalSpent)} icon="✅" accent={C.green} sub="Available to spend" />
+        <StatCard label="Total budget"   value={money(totalLimit)}              icon="target" accent={C.blue}  sub="Monthly limit" />
+        <StatCard label="Total spent"    value={money(totalSpent)}              icon="card" accent={C.red}   sub={`${overallPct.toFixed(1)}% of budget used`} />
+        <StatCard label="Remaining"      value={money(totalLimit - totalSpent)} icon="check" accent={C.green} sub="Available to spend" />
       </div>
 
       {/* Overall health bar */}
@@ -137,10 +138,10 @@ export function Budgets({ transactions }: BudgetsProps) {
                     width: 42, height: 42, borderRadius: 13,
                     background: b.meta.color + '1f',
                     boxShadow: `inset 0 0 0 1px ${b.meta.color}26`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}
                 >
-                  {b.meta.icon}
+                  <Icon name={b.meta.icon} size={19} color={ink(b.meta.color)} />
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 15, fontWeight: 600, color: C.text }}>{b.category}</div>

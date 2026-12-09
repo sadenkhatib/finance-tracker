@@ -1,4 +1,5 @@
 import { C, CAT_META, FONT, ink } from '../tokens';
+import { Icon } from './Icon';
 import { fmt, fmtDate, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../utils';
 import { Card, Badge, StatCard, EmptyState, UploadButton } from './shared';
 import { pageTitle, cardTitle } from '../textStyles';
@@ -92,10 +93,10 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
 
       {/* Stat cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
-        <StatCard label="Net Balance"      value={money(balance)} icon="💰" accent={C.blue}   sub="All time" />
-        <StatCard label="Monthly Income"   value={money(income)}  icon="📈" accent={C.green}  sub={monthLabel} />
-        <StatCard label="Monthly Spending" value={money(expense)} icon="📉" accent={C.red}    sub={monthLabel} />
-        <StatCard label="Net Savings"      value={money(savings)} icon="🏦" accent={C.purple} sub={monthLabel} />
+        <StatCard label="Net Balance"      value={money(balance)} icon="wallet" accent={C.blue}   sub="All time" />
+        <StatCard label="Monthly Income"   value={money(income)}  icon="trendUp" accent={C.green}  sub={monthLabel} />
+        <StatCard label="Monthly Spending" value={money(expense)} icon="trendDown" accent={C.red}    sub={monthLabel} />
+        <StatCard label="Net Savings"      value={money(savings)} icon="piggy" accent={C.purple} sub={monthLabel} />
       </div>
 
       {/* Chart + Breakdown */}
@@ -197,11 +198,10 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          fontSize: 18,
                           flexShrink: 0,
                         }}
                       >
-                        {meta.icon}
+                        <Icon name={meta.icon} size={17} color={ink(meta.color)} />
                       </div>
                       <span style={{ fontSize: 14, fontWeight: 600, color: C.text }}>
                         {tx.description}

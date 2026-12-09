@@ -7,7 +7,7 @@ import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
 import { TransactionTable } from './components/TransactionTable';
 import { Budgets } from './components/Budgets';
-import { Analytics } from './components/Analytics';
+import { Statistics } from './components/statistics/Statistics';
 import { Settings } from './components/Settings';
 import { AddModal } from './components/AddModal';
 import { useTransactions } from './hooks/useTransactions';
@@ -134,8 +134,8 @@ function AppShell() {
                   error.toLowerCase().includes('failed to fetch') ||
                   error.toLowerCase().includes('load failed') ||
                   error.includes('000')
-                    ? '⚠️ Backend unreachable — run npm run dev to start it.'
-                    : `⚠️ ${error}`
+                    ? 'Backend unreachable. Run npm run dev to start it.'
+                    : error
                 }
                 color={C.red}
                 bg={C.redLight}
@@ -144,14 +144,14 @@ function AppShell() {
             )}
             {actionError && (
               <Banner
-                message={`⚠️ ${actionError}`}
+                message={actionError}
                 color={C.red}
                 bg={C.redLight}
               />
             )}
             {uploadError && (
               <Banner
-                message={`⚠️ Upload failed — ${uploadError}`}
+                message={`Upload failed: ${uploadError}`}
                 color={C.red}
                 bg={C.redLight}
               />
@@ -186,7 +186,7 @@ function AppShell() {
               />
             )}
             {screen === 'budgets'      && <Budgets transactions={transactions} />}
-            {screen === 'analytics'    && <Analytics transactions={transactions} analytics={analytics} />}
+            {screen === 'analytics'    && <Statistics transactions={transactions} analytics={analytics} />}
             {screen === 'settings'     && <Settings />}
           </>
         )}

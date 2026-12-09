@@ -3,10 +3,10 @@ import { api } from '../api/client';
 import type { Insight, Transaction } from '../types';
 import { C, SHADOW } from '../tokens';
 
-function chipTheme(type: Insight['type']): { color: string; bg: string; icon: string } {
-  if (type === 'positive') return { color: C.green,  bg: C.greenLight,  icon: '✨' };
-  if (type === 'negative') return { color: C.red,    bg: C.redLight,    icon: '⚠️' };
-  return                          { color: C.blue,   bg: C.blueLight,   icon: '💡' };
+function chipTheme(type: Insight['type']): { color: string; bg: string } {
+  if (type === 'positive') return { color: C.green,  bg: C.greenLight };
+  if (type === 'negative') return { color: C.red,    bg: C.redLight };
+  return                          { color: C.blue,   bg: C.blueLight };
 }
 
 interface InsightChipsProps {

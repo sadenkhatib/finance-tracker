@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Logo } from '../Logo';
+import { Icon } from '../Icon';
 import { ThemeToggle } from '../ThemeToggle';
 import { CAT_META, C, FONT, ink } from '../../tokens';
 import type { Category } from '../../types';
@@ -119,8 +120,8 @@ function HeroPreview() {
         <div style={{ marginTop: 12, background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 14, padding: '6px 16px' }}>
           {rows.map((r, i) => (
             <div key={r.m} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderTop: i ? '1px solid var(--border)' : 'none' }}>
-              <span style={{ width: 28, height: 28, borderRadius: 9, background: `${CAT_META[r.cat].color}1f`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
-                {CAT_META[r.cat].icon}
+              <span style={{ width: 28, height: 28, borderRadius: 9, background: `${CAT_META[r.cat].color}1f`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Icon name={CAT_META[r.cat].icon} size={15} color={ink(CAT_META[r.cat].color)} />
               </span>
               <span style={{ fontSize: 13, fontWeight: 600, flex: 1 }}>{r.m}</span>
               <CatPill cat={r.cat} />

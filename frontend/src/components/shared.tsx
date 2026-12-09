@@ -1,4 +1,6 @@
 import { CSSProperties, ReactNode } from 'react';
+import { Icon } from './Icon';
+import type { IconName } from './Icon';
 import { C, FONT, RADIUS, SHADOW, ink } from '../tokens';
 import { LogoMark } from './Logo';
 
@@ -63,7 +65,7 @@ interface StatCardProps {
   value: string;
   sub?: string;
   accent: string;
-  icon: string;
+  icon: IconName;
   trend?: number;
 }
 
@@ -88,11 +90,10 @@ export function StatCard({ label, value, sub, accent, icon, trend }: StatCardPro
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: 15,
             flexShrink: 0,
           }}
         >
-          {icon}
+          <Icon name={icon} size={16} color={ink(accent)} />
         </div>
         <div style={{ fontSize: 13, fontWeight: 500, color: C.textMid }}>{label}</div>
       </div>

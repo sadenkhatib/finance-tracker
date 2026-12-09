@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Icon } from './Icon';
 import { C, CAT_META, FONT, ink } from '../tokens';
 import { fmt, fmtDate } from '../utils';
 import { Card } from './shared';
@@ -101,11 +102,10 @@ export function RecurringCard({ recurring, currency }: RecurringCardProps) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: 16,
                   flexShrink: 0,
                 }}
               >
-                {meta.icon}
+                <Icon name={meta.icon} size={16} color={ink(meta.color)} />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 14, fontWeight: 600, color: C.text }}>{r.merchant}</div>

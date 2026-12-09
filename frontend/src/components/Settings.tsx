@@ -131,7 +131,7 @@ export function Settings() {
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Your name"
+                placeholder="Enter your full name"
                 style={inputStyle}
                 onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
                 onBlur={(e) => (e.currentTarget.style.borderColor = C.border)}
@@ -159,7 +159,7 @@ export function Settings() {
           >
             {savingProfile ? 'Saving…' : 'Save changes'}
           </button>
-          {profileMsg && <div style={msgStyle(profileMsg.ok)}>{profileMsg.ok ? '✓ ' : '✗ '}{profileMsg.text}</div>}
+          {profileMsg && <div style={msgStyle(profileMsg.ok)}>{profileMsg.text}</div>}
         </Section>
       </Card>
 
@@ -173,7 +173,7 @@ export function Settings() {
                 type="password"
                 value={newPw}
                 onChange={(e) => setNewPw(e.target.value)}
-                placeholder="••••••••"
+                placeholder="Enter a new password"
                 style={inputStyle}
                 onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
                 onBlur={(e) => (e.currentTarget.style.borderColor = C.border)}
@@ -185,7 +185,7 @@ export function Settings() {
                 type="password"
                 value={confirmPw}
                 onChange={(e) => setConfirmPw(e.target.value)}
-                placeholder="••••••••"
+                placeholder="Confirm your new password"
                 style={inputStyle}
                 onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
                 onBlur={(e) => (e.currentTarget.style.borderColor = C.border)}
@@ -202,7 +202,7 @@ export function Settings() {
           >
             {savingPw ? 'Updating…' : 'Update password'}
           </button>
-          {pwMsg && <div style={msgStyle(pwMsg.ok)}>{pwMsg.ok ? '✓ ' : '✗ '}{pwMsg.text}</div>}
+          {pwMsg && <div style={msgStyle(pwMsg.ok)}>{pwMsg.text}</div>}
         </Section>
       </Card>
 

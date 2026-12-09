@@ -160,7 +160,7 @@ export function AuthPage({ initialMode = 'login', onBack }: Props) {
                     <div className="au-input-wrap">
                       <FieldIcon name="user" />
                       <input id="au-name" className="field" type="text" autoComplete="name" value={fullName}
-                        onChange={(e) => setFullName(e.target.value)} placeholder="Alex Johnson" required />
+                        onChange={(e) => setFullName(e.target.value)} placeholder="Enter your full name" required />
                     </div>
                   </div>
                 )}
@@ -169,7 +169,7 @@ export function AuthPage({ initialMode = 'login', onBack }: Props) {
                   <div className="au-input-wrap">
                     <FieldIcon name="mail" />
                     <input id="au-email" className="field" type="email" autoComplete="email" value={email}
-                      onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
+                      onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email" required />
                   </div>
                 </div>
                 <div>
@@ -179,7 +179,7 @@ export function AuthPage({ initialMode = 'login', onBack }: Props) {
                     <input id="au-pass" className="field" type="password" value={password}
                       autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder={mode === 'login' ? 'Your password' : 'At least 6 characters'} required />
+                      placeholder={mode === 'login' ? 'Enter your password' : 'Create a password'} required />
                   </div>
                 </div>
                 {mode === 'signup' && (
@@ -188,7 +188,7 @@ export function AuthPage({ initialMode = 'login', onBack }: Props) {
                     <div className="au-input-wrap">
                       <FieldIcon name="lock" />
                       <input id="au-confirm" className="field" type="password" autoComplete="new-password" value={confirm}
-                        onChange={(e) => setConfirm(e.target.value)} placeholder="Repeat your password" required />
+                        onChange={(e) => setConfirm(e.target.value)} placeholder="Confirm your password" required />
                     </div>
                   </div>
                 )}

@@ -268,3 +268,39 @@ select.field option { background: var(--card); color: var(--text); }
 /* Sortable table headers */
 .th-sort { cursor: pointer; user-select: none; }
 .th-sort:hover { color: var(--text-mid) !important; }
+
+/* Segmented control (Statistics tabs and range picker) */
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.2s var(--spring);
+}
+.seg-btn:hover { color: var(--text); }
+.seg-btn:active { transform: scale(0.97); }
+.seg-btn.is-active {
+  background: var(--surface2);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-raised);
+}
+.seg-sm .seg-btn { padding: 6px 12px; font-size: 13px; }
+
+/* Statistics: chart on the left, summary list on the right */
+.stats-split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+.stats-row { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.stats-row:last-child { border-bottom: none; }
+@media (max-width: 1100px) { .stats-split { grid-template-columns: minmax(0, 1fr); } }
