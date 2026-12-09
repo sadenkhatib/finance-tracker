@@ -95,13 +95,15 @@ export function Budgets({ transactions }: BudgetsProps) {
       <div className="stat-grid" style={{ display: 'grid', gap: 16 }}>
         <StatCard label="Total budget"   value={money(totalLimit)}              icon="target" accent={C.blue}  sub="Monthly limit" />
         <StatCard label="Total spent"    value={money(totalSpent)}              icon="card" accent={C.red}   sub={`${overallPct.toFixed(1)}% of budget used`} />
-        <StatCard label="Remaining"      value={money(totalLimit - totalSpent)} icon="check" accent={C.green} sub="Available to spend" />
+        {totalSpent > totalLimit
+          ? <StatCard label="Over budget" value={money(totalSpent - totalLimit)} icon="alert" accent={C.red} sub="Above your total limit" />
+          : <StatCard label="Left to spend" value={money(totalLimit - totalSpent)} icon="check" accent={C.green} sub="Until your total limit" />}
       </div>
 
       {/* Overall health bar */}
       <Card>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <div style={cardTitle}>Overall budget health</div>
+          <div style={cardTitle}>All categories</div>
           <div style={{ fontSize: 14, fontWeight: 600, color: C.textMid }}>
             {overallPct.toFixed(1)}% used
           </div>
@@ -111,7 +113,7 @@ export function Budgets({ transactions }: BudgetsProps) {
             style={{
               height: '100%',
               width: `${Math.min(100, overallPct)}%`,
-              background: `linear-gradient(90deg,${C.brand},${C.gold})`,
+              background: overallPct > 100 ? C.red : overallPct >= 85 ? C.amber : C.brand,
               borderRadius: 99,
             }}
           />
@@ -125,8 +127,9 @@ export function Budgets({ transactions }: BudgetsProps) {
       {/* Category cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: 16 }}>
         {budgets.map((b) => {
-          const pct      = b.limit > 0 ? Math.min(100, (b.spent / b.limit) * 100) : 0;
-          const barColor = pct >= 100 ? C.red : pct >= 85 ? C.amber : C.green;
+          const pct      = b.limit > 0 ? (b.spent / b.limit) * 100 : 0;
+          const isOver   = b.spent > b.limit;
+          const barColor = isOver ? C.red : pct >= 85 ? C.amber : C.green;
           const isWarn   = pct >= 85;
           const isEditingThis = editing === b.category;
 
@@ -183,7 +186,7 @@ export function Budgets({ transactions }: BudgetsProps) {
                 <div
                   style={{
                     height: '100%',
-                    width: `${pct}%`,
+                    width: `${Math.min(100, pct)}%`,
                     background: barColor,
                     borderRadius: 99,
                   }}
@@ -191,14 +194,14 @@ export function Budgets({ transactions }: BudgetsProps) {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ fontSize: 12, color: C.textLight }}>
-                  {money(b.limit - b.spent)} remaining
+                  {isOver ? `${money(b.spent - b.limit)} over` : `${money(b.limit - b.spent)} left`}
                 </div>
                 {isWarn && (
                   <Badge
-                    color={pct >= 100 ? C.red : C.amber}
-                    bg={pct >= 100 ? C.redLight : C.amberLight}
+                    color={isOver ? C.red : C.amber}
+                    bg={isOver ? C.redLight : C.amberLight}
                   >
-                    {pct >= 100 ? 'Over budget' : 'Near limit'}
+                    {isOver ? 'Over budget' : 'Near limit'}
                   </Badge>
                 )}
               </div>
