@@ -15,7 +15,7 @@ from backend.db import UserContext, service_client
 from backend.mapper import derive_merchant, merchant_key
 from backend.models import Budget, Category, NewTransaction, Transaction
 
-_COLUMNS = "id, date, description, merchant, amount, category, corrected"
+_COLUMNS = "id, date, description, merchant, amount, category, corrected, currency"
 _PAGE_SIZE = 1000   # Supabase caps a single select at 1000 rows
 _INSERT_CHUNK = 500
 _CACHE_CHUNK = 200   # keys per merchant_cache lookup, keeps the URL short
@@ -30,6 +30,7 @@ def _to_transaction(row: dict[str, Any]) -> Transaction:
         amount=float(row["amount"]),
         category=str(row["category"]),
         corrected=bool(row["corrected"]),
+        currency=str(row.get("currency") or "USD"),
     )
 
 
@@ -105,6 +106,7 @@ def import_transactions(ctx: UserContext, df: pd.DataFrame) -> tuple[list[Transa
         abs(float(a)) if str(t).lower() == "credit" else -abs(float(a))
         for a, t in zip(df["Amount"], df.get("Transaction Type", pd.Series(["debit"] * len(df))))
     ]
+    currencies = _text_column(df, "Currency") if "Currency" in df.columns else ["USD"] * len(df)
     corrections = load_corrections(ctx.db)
     decisions = categorise_transactions(
         descriptions,
@@ -134,6 +136,7 @@ def import_transactions(ctx: UserContext, df: pd.DataFrame) -> tuple[list[Transa
             "amount": amount,
             "category": decisions[i].category,
             "category_source": decisions[i].source,
+            "currency": currencies[i],
             "corrected": decisions[i].source == "correction",
             "source": "upload",
             "hash": _row_hash(date, desc, amount, occurrence),
@@ -150,6 +153,14 @@ def import_transactions(ctx: UserContext, df: pd.DataFrame) -> tuple[list[Transa
     return [_to_transaction(r) for r in inserted], len(rows) - len(inserted)
 
 
+def _usual_currency(ctx: UserContext) -> str:
+    """Hand-entered transactions default to the currency of the user's latest one."""
+    rows: list[dict[str, Any]] = (
+        ctx.db.table("transactions").select("currency").order("date", desc=True).limit(1).execute().data
+    )
+    return str(rows[0]["currency"]) if rows else "USD"
+
+
 def create_transaction(ctx: UserContext, tx: NewTransaction) -> Transaction:
     row = {
         "user_id": ctx.id,
@@ -158,6 +169,7 @@ def create_transaction(ctx: UserContext, tx: NewTransaction) -> Transaction:
         "merchant": tx.merchant.strip() or derive_merchant(tx.description),
         "amount": round(tx.amount, 2),
         "category": tx.category,
+        "currency": tx.currency or _usual_currency(ctx),
         "category_source": "manual",
         "source": "manual",
         "hash": f"manual-{uuid.uuid4()}",

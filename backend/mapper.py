@@ -124,7 +124,37 @@ COLUMN_ALIASES = {
     "account": ["account name", "account", "account number"],
     "category": ["category", "transaction category"],
     "mcc": ["mcc", "merchant category code", "mcc code"],
+    "currency": ["currency", "currency code", "ccy"],
+    "state": ["state", "status", "transaction status"],
 }
+
+_SYMBOL_CURRENCY = {"£": "GBP", "$": "USD", "€": "EUR", "¥": "JPY"}
+# Header names that only appear in exports from banks in one currency area.
+_HEADER_CURRENCY = {"sort code": "GBP", "iban": "EUR", "bsb": "AUD", "transit number": "CAD"}
+# Rows that never actually moved money.
+_DEAD_STATES = {"reverted", "declined", "failed", "cancelled", "canceled", "voided"}
+
+
+def detect_currency(df: pd.DataFrame, mapping: dict) -> pd.Series:
+    """Currency per row: an explicit column if the bank gives one, otherwise
+    currency symbols in the amounts, otherwise a header only one region uses."""
+    if "currency" in mapping:
+        codes = df[mapping["currency"]].astype(str).str.strip().str.upper()
+        fallback = codes[codes.str.fullmatch(r"[A-Z]{3}")].mode()
+        default = fallback.iloc[0] if not fallback.empty else "USD"
+        return codes.where(codes.str.fullmatch(r"[A-Z]{3}"), default)
+
+    amount_cols = [mapping[k] for k in ("amount", "debit", "credit") if k in mapping]
+    text = " ".join(df[c].astype(str).str.cat(sep=" ") for c in amount_cols)
+    counts = {code: text.count(sym) for sym, code in _SYMBOL_CURRENCY.items()}
+    if any(counts.values()):
+        return pd.Series(max(counts, key=lambda c: counts[c]), index=df.index)
+
+    headers = {c.strip().lower() for c in df.columns}
+    for header, code in _HEADER_CURRENCY.items():
+        if header in headers:
+            return pd.Series(code, index=df.index)
+    return pd.Series("USD", index=df.index)
 
 
 def detect_columns(df: pd.DataFrame) -> dict:
@@ -246,6 +276,11 @@ def map_csv(df: pd.DataFrame) -> tuple[pd.DataFrame, dict, list]:
     if not has_amount:
         warnings.append("Could not detect an amount column — please check your CSV headers.")
 
+    if "state" in mapping:
+        states = df[mapping["state"]].astype(str).str.strip().str.lower()
+        df = df[~states.isin(_DEAD_STATES)]
+    df["Currency"] = detect_currency(df, mapping)
+
     if has_date:
         df = normalise_dates(df, mapping["date"])
     if mapping.keys() & {"description", "account", "category", "mcc"}:
@@ -253,6 +288,6 @@ def map_csv(df: pd.DataFrame) -> tuple[pd.DataFrame, dict, list]:
     if has_amount:
         df = normalise_amounts(df, mapping)
 
-    keep = ["Date", "Description", "Amount", "Transaction Type", "Account Name", "Bank Category", "MCC"]
+    keep = ["Date", "Description", "Amount", "Transaction Type", "Account Name", "Bank Category", "MCC", "Currency"]
     df = df[[col for col in keep if col in df.columns]]
     return df, mapping, warnings

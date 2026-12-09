@@ -19,6 +19,7 @@ class Transaction(BaseModel):
     category: str
     corrected: bool
     merchant: str
+    currency: str = "USD"
 
 
 class NewTransaction(BaseModel):
@@ -28,6 +29,7 @@ class NewTransaction(BaseModel):
     merchant: str
     amount: float
     category: Category
+    currency: str | None = Field(default=None, pattern=r"^[A-Z]{3}$")
 
 
 class CorrectionRequest(BaseModel):
@@ -56,3 +58,58 @@ class Insight(BaseModel):
     id: str
     text: str
     type: InsightType
+
+
+# ── Analytics ─────────────────────────────────────────────────────────────────
+
+Cadence = Literal["weekly", "fortnightly", "monthly", "quarterly", "yearly"]
+
+
+class RecurringPayment(BaseModel):
+    merchant: str
+    category: str
+    cadence: Cadence
+    amount: float            # typical charge, positive
+    annual_cost: float
+    occurrences: int
+    last_date: str
+    next_date: str
+
+
+class Anomaly(BaseModel):
+    transaction_id: str
+    category: str
+    amount: float            # positive
+    typical: float           # median charge in that category
+    times_typical: float
+
+
+class MonthTotal(BaseModel):
+    month: str               # YYYY-MM
+    spending: float
+    income: float
+
+
+class Projection(BaseModel):
+    month: str
+    spent_so_far: float
+    projected: float
+    days_elapsed: int
+    days_in_month: int
+
+
+class PaydayEffect(BaseModel):
+    paydays: int
+    daily_after: float       # avg daily discretionary spend in the 7 days after payday
+    daily_rest: float        # avg daily discretionary spend the rest of the cycle
+    ratio: float
+
+
+class Analytics(BaseModel):
+    currency: str
+    reference_month: str | None   # latest month with data, YYYY-MM
+    recurring: list[RecurringPayment]
+    anomalies: list[Anomaly]
+    monthly: list[MonthTotal]
+    projection: Projection | None
+    payday: PaydayEffect | None
