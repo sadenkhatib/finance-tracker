@@ -3,13 +3,13 @@ import uuid
 from typing import Annotated
 
 import pandas as pd
-from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Response, UploadFile, status
 from starlette.concurrency import run_in_threadpool
 
 from backend import repository
 from backend.db import UserContext, get_user
 from backend.mapper import map_csv
-from backend.models import NewTransaction, Transaction
+from backend.models import ClearResult, NewTransaction, Transaction
 
 router = APIRouter(prefix="/transactions", tags=["transactions"])
 
@@ -49,6 +49,16 @@ async def upload_csv(
 @router.post("", response_model=Transaction, status_code=status.HTTP_201_CREATED)
 def create_transaction(user: CurrentUser, body: NewTransaction) -> Transaction:
     return repository.create_transaction(user, body)
+
+
+@router.delete("", response_model=ClearResult)
+def clear_transactions(
+    user: CurrentUser,
+    include_learning: Annotated[
+        bool, Query(description="Also forget category corrections and budgets")
+    ] = False,
+) -> ClearResult:
+    return ClearResult(removed=repository.clear_data(user, include_learning))
 
 
 @router.delete("/{transaction_id}", status_code=status.HTTP_204_NO_CONTENT)

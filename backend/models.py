@@ -123,3 +123,7 @@ class Analytics(BaseModel):
     monthly: list[MonthTotal]
     projection: Projection | None
     payday: PaydayEffect | None
+
+
+class ClearResult(BaseModel):
+    removed: int

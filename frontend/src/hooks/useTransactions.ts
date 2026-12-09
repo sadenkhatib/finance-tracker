@@ -14,6 +14,7 @@ export interface UseTransactionsReturn {
   correctCategory: (id: string, category: Category) => Promise<void>;
   addTransaction: (tx: NewTransaction) => Promise<void>;
   removeTransaction: (id: string) => Promise<void>;
+  clearAll: (includeLearning: boolean) => Promise<number>;
 }
 
 const message = (e: unknown, fallback: string): string =>
@@ -92,6 +93,13 @@ export function useTransactions(userId: string | null): UseTransactionsReturn {
     }
   };
 
+  /** Empties the account. Errors are left to the caller, which shows them next to the button. */
+  const clearAll = async (includeLearning: boolean): Promise<number> => {
+    const { removed } = await api.clearData(includeLearning);
+    setTransactions([]);
+    return removed;
+  };
+
   return {
     transactions,
     loading,
@@ -104,5 +112,6 @@ export function useTransactions(userId: string | null): UseTransactionsReturn {
     correctCategory,
     addTransaction,
     removeTransaction,
+    clearAll,
   };
 }

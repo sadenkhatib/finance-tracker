@@ -147,6 +147,14 @@ export const demoApi = {
     d.transactions = d.transactions.filter((t) => t.id !== id);
   },
 
+  clearData: async (includeLearning: boolean): Promise<{ removed: number }> => {
+    const d = await data();
+    const removed = d.transactions.length;
+    d.transactions = [];
+    if (includeLearning) d.budgets = [];
+    return { removed };
+  },
+
   postCorrection: async ({ transaction_id, category }: CorrectionPayload): Promise<CorrectionResult> => {
     const d = await data();
     const target = d.transactions.find((t) => t.id === transaction_id);

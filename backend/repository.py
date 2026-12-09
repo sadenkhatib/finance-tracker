@@ -194,6 +194,17 @@ def delete_transaction(ctx: UserContext, transaction_id: str) -> bool:
     return len(deleted) > 0
 
 
+def clear_data(ctx: UserContext, include_learning: bool) -> int:
+    """Delete every transaction the user has; with include_learning, also their category
+    corrections and budgets, so the account is back to how a new user starts.
+    The shared merchant cache is left alone. Returns how many transactions were removed."""
+    removed = rows_of(ctx.db.table("transactions").delete().eq("user_id", ctx.id).execute())
+    if include_learning:
+        ctx.db.table("corrections").delete().eq("user_id", ctx.id).execute()
+        ctx.db.table("budgets").delete().eq("user_id", ctx.id).execute()
+    return len(removed)
+
+
 # ── Corrections ───────────────────────────────────────────────────────────────
 
 

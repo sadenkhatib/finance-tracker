@@ -106,6 +106,7 @@ function AppShell() {
     correctCategory,
     addTransaction,
     removeTransaction,
+    clearAll,
   } = useTransactions(demo ? 'demo' : user?.id ?? null);
   const analytics = useAnalytics(transactions);
 
@@ -206,7 +207,7 @@ function AppShell() {
             )}
             {screen === 'budgets'      && <Budgets transactions={transactions} />}
             {screen === 'analytics'    && <Statistics transactions={transactions} analytics={analytics} />}
-            {screen === 'settings'     && <Settings />}
+            {screen === 'settings'     && <Settings transactionCount={transactions.length} onClearData={clearAll} />}
             </Suspense>
           </>
         )}

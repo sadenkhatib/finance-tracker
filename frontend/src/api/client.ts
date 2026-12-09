@@ -58,6 +58,10 @@ const live = {
   deleteTransaction: (id: string): Promise<void> =>
     request<void>(`/transactions/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
+  /** Deletes all of the user's transactions; with includeLearning, their corrections and budgets too. */
+  clearData: (includeLearning: boolean): Promise<{ removed: number }> =>
+    request<{ removed: number }>(`/transactions?include_learning=${includeLearning}`, { method: 'DELETE' }),
+
   postCorrection: (payload: CorrectionPayload): Promise<CorrectionResult> =>
     request<CorrectionResult>('/corrections', json('POST', payload)),
 
@@ -80,6 +84,7 @@ export const api: typeof live = {
   uploadCSV: (file) => (isDemo() ? demoApi.uploadCSV() : live.uploadCSV(file)),
   createTransaction: (tx) => (isDemo() ? demoApi.createTransaction(tx) : live.createTransaction(tx)),
   deleteTransaction: (id) => (isDemo() ? demoApi.deleteTransaction(id) : live.deleteTransaction(id)),
+  clearData: (includeLearning) => (isDemo() ? demoApi.clearData(includeLearning) : live.clearData(includeLearning)),
   postCorrection: (payload) => (isDemo() ? demoApi.postCorrection(payload) : live.postCorrection(payload)),
   getInsights: () => (isDemo() ? demoApi.getInsights() : live.getInsights()),
   getAnalytics: () => (isDemo() ? demoApi.getAnalytics() : live.getAnalytics()),

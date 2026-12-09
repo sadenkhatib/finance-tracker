@@ -36,8 +36,37 @@ const labelStyle: React.CSSProperties = {
   display: 'block',
 };
 
-export function Settings() {
+interface SettingsProps {
+  transactionCount: number;
+  /** Deletes the user's data and resolves to how many transactions were removed. */
+  onClearData: (includeLearning: boolean) => Promise<number>;
+}
+
+export function Settings({ transactionCount, onClearData }: SettingsProps) {
   const { user, updateProfile, updatePassword, signOut } = useAuth();
+
+  /* Start over */
+  const [confirmingClear, setConfirmingClear] = useState(false);
+  const [forgetLearning, setForgetLearning] = useState(true);
+  const [clearing, setClearing] = useState(false);
+  const [clearMsg, setClearMsg] = useState<{ text: string; ok: boolean } | null>(null);
+
+  const handleClear = async () => {
+    setClearing(true);
+    setClearMsg(null);
+    try {
+      const removed = await onClearData(forgetLearning);
+      setConfirmingClear(false);
+      setClearMsg({
+        text: `Deleted ${removed} transaction${removed === 1 ? '' : 's'}${forgetLearning ? ', your corrections and your budgets' : ''}. You can upload a new CSV now.`,
+        ok: true,
+      });
+    } catch (e) {
+      setClearMsg({ text: e instanceof Error ? e.message : 'Could not delete your data', ok: false });
+    } finally {
+      setClearing(false);
+    }
+  };
 
   const email       = user?.email ?? '';
   const currentName = (user?.user_metadata?.full_name as string | undefined) ?? email.split('@')[0] ?? '';
@@ -203,6 +232,69 @@ export function Settings() {
             {savingPw ? 'Updating…' : 'Update password'}
           </button>
           {pwMsg && <div style={msgStyle(pwMsg.ok)}>{pwMsg.text}</div>}
+        </Section>
+      </Card>
+
+      {/* Your data */}
+      <Card>
+        <Section title="Your data" subtitle="Start again with an empty account">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+            <div>
+              <div style={{ fontSize: 14, fontWeight: 600, color: C.text }}>Start over</div>
+              <div style={{ fontSize: 13, color: C.textMid, marginTop: 2 }}>
+                {transactionCount > 0
+                  ? `Delete all ${transactionCount} transaction${transactionCount === 1 ? '' : 's'} so you can upload a fresh CSV`
+                  : 'There are no transactions in your account'}
+              </div>
+            </div>
+            {!confirmingClear && (
+              <button
+                onClick={() => { setConfirmingClear(true); setClearMsg(null); }}
+                className="btn btn-ghost-danger"
+                style={{ fontSize: 13 }}
+                disabled={transactionCount === 0}
+                aria-disabled={transactionCount === 0}
+              >
+                Delete my data
+              </button>
+            )}
+          </div>
+
+          {confirmingClear && (
+            <div
+              role="alertdialog"
+              aria-label="Confirm deleting your data"
+              style={{ marginTop: 18, padding: 18, borderRadius: 14, background: C.redLight, border: `1px solid ${C.red}33` }}
+            >
+              <div style={{ fontSize: 14, fontWeight: 600, color: C.text }}>
+                Delete all {transactionCount} transaction{transactionCount === 1 ? '' : 's'}?
+              </div>
+              <div style={{ fontSize: 13, color: C.textMid, marginTop: 4, lineHeight: 1.6 }}>
+                This can't be undone. Your account and sign-in stay as they are.
+              </div>
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginTop: 14, fontSize: 13, color: C.text, cursor: 'pointer', lineHeight: 1.5 }}>
+                <input
+                  type="checkbox"
+                  checked={forgetLearning}
+                  onChange={(e) => setForgetLearning(e.target.checked)}
+                  style={{ marginTop: 3, accentColor: C.red }}
+                />
+                <span>
+                  Also forget my category corrections and budgets
+                  <span style={{ display: 'block', color: C.textMid }}>Leave this on to start exactly like a new account.</span>
+                </span>
+              </label>
+              <div style={{ display: 'flex', gap: 8, marginTop: 16, flexWrap: 'wrap' }}>
+                <button onClick={() => void handleClear()} className="btn btn-danger" disabled={clearing} aria-disabled={clearing} style={{ fontSize: 13 }}>
+                  {clearing ? 'Deleting…' : forgetLearning ? 'Delete everything' : 'Delete transactions'}
+                </button>
+                <button onClick={() => setConfirmingClear(false)} className="btn btn-secondary" disabled={clearing} style={{ fontSize: 13 }}>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+          {clearMsg && <div style={msgStyle(clearMsg.ok)}>{clearMsg.text}</div>}
         </Section>
       </Card>
 
