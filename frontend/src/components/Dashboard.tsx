@@ -1,6 +1,7 @@
-import { C, CAT_META } from '../tokens';
+import { C, CAT_META, FONT, ink } from '../tokens';
 import { fmt, fmtDate, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../utils';
 import { Card, Badge, StatCard, EmptyState, UploadButton } from './shared';
+import { pageTitle, cardTitle } from '../textStyles';
 import { BarChart, Donut } from './Charts';
 import { InsightChips } from './InsightChips';
 import { RecurringCard } from './RecurringCard';
@@ -52,9 +53,9 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
   if (all.length === 0) {
     return (
       <div className="fade-up">
-        <div style={{ marginBottom: 24 }}>
-          <div style={{ fontSize: 24, fontWeight: 700, color: C.text }}>{greeting()} 👋</div>
-          <div style={{ fontSize: 14, color: C.textMid, marginTop: 3 }}>
+        <div style={{ marginBottom: 32 }}>
+          <div style={pageTitle}>{greeting()}</div>
+          <div style={{ fontSize: 14, color: C.textMid, marginTop: 6 }}>
             Welcome to Clarity — your personal finance dashboard
           </div>
         </div>
@@ -66,33 +67,22 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }} className="fade-up">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 1320 }} className="fade-up">
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap', paddingBottom: 8 }}>
         <div>
-          <div style={{ fontSize: 24, fontWeight: 700, color: C.text }}>{greeting()} 👋</div>
-          <div style={{ fontSize: 14, color: C.textMid, marginTop: 3 }}>
+          <div style={pageTitle}>{greeting()}</div>
+          <div style={{ fontSize: 14, color: C.textMid, marginTop: 6 }}>
             Here's your financial overview for {monthLabel}
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           <UploadButton onUpload={onUpload} uploading={uploading} />
-          <button
-            onClick={onAdd}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '11px 20px',
-              borderRadius: 12,
-              border: 'none',
-              background: C.brand,
-              color: '#fff',
-              fontSize: 14,
-              fontWeight: 600,
-            }}
-          >
-            <span style={{ fontSize: 18 }}>＋</span> Add Transaction
+          <button onClick={onAdd} className="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Add transaction
           </button>
         </div>
       </div>
@@ -101,7 +91,7 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
       <InsightChips transactions={transactions} />
 
       {/* Stat cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
         <StatCard label="Net Balance"      value={money(balance)} icon="💰" accent={C.blue}   sub="All time" />
         <StatCard label="Monthly Income"   value={money(income)}  icon="📈" accent={C.green}  sub={monthLabel} />
         <StatCard label="Monthly Spending" value={money(expense)} icon="📉" accent={C.red}    sub={monthLabel} />
@@ -111,12 +101,12 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
       {/* Chart + Breakdown */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 16 }}>
         <Card>
-          <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Income vs Spending</div>
+          <div style={{ ...cardTitle, marginBottom: 4 }}>Income vs spending</div>
           <div style={{ fontSize: 13, color: C.textLight, marginBottom: 20 }}>Last 7 months</div>
           <BarChart data={monthlyData} currency={currency} />
         </Card>
         <Card>
-          <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Spending by Category</div>
+          <div style={{ ...cardTitle, marginBottom: 4 }}>Spending by category</div>
           <div style={{ fontSize: 13, color: C.textLight, marginBottom: 20 }}>{monthLabel}</div>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20 }}>
             <Donut segments={donutSegs} size={140} currency={currency} />
@@ -152,27 +142,16 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
       <Card style={{ padding: 0 }}>
         <div
           style={{
-            padding: '20px 24px 16px',
+            padding: '20px 24px 14px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             borderBottom: `1px solid ${C.border}`,
           }}
         >
-          <div style={{ fontSize: 16, fontWeight: 700 }}>Recent Transactions</div>
-          <button
-            onClick={onViewAll}
-            style={{
-              background: 'none',
-              border: 'none',
-              color: C.blue,
-              fontSize: 13,
-              fontWeight: 600,
-              cursor: 'pointer',
-              padding: 0,
-            }}
-          >
-            View all →
+          <div style={cardTitle}>Recent transactions</div>
+          <button onClick={onViewAll} className="text-btn">
+            View all
           </button>
         </div>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -185,10 +164,8 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
                     padding: '10px 20px',
                     textAlign: 'left',
                     fontSize: 12,
-                    fontWeight: 600,
+                    fontWeight: 500,
                     color: C.textLight,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.6,
                     borderBottom: `1px solid ${C.border}`,
                   }}
                 >
@@ -204,12 +181,10 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
               return (
                 <tr
                   key={tx.id}
+                  className="row-hover"
                   style={{
                     borderBottom: i < recent.length - 1 ? `1px solid ${C.border}` : 'none',
-                    transition: 'background 0.12s',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = '#f8fafc')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                 >
                   <td style={{ padding: '14px 20px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -218,7 +193,7 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
                           width: 38,
                           height: 38,
                           borderRadius: 11,
-                          background: meta.color + '18',
+                          background: meta.color + '1f',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -234,7 +209,7 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
                     </div>
                   </td>
                   <td style={{ padding: '14px 20px' }}>
-                    <Badge color={meta.color} bg={meta.color + '18'}>
+                    <Badge color={meta.color} bg={meta.color + '1f'}>
                       {tx.category}
                     </Badge>
                   </td>
@@ -244,9 +219,11 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
                   <td
                     style={{
                       padding: '14px 20px',
-                      fontSize: 15,
-                      fontWeight: 700,
-                      color: isPos ? C.green : C.text,
+                      fontFamily: FONT.display,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: ink(isPos ? C.green : C.text),
+                      whiteSpace: 'nowrap',
                     }}
                   >
                     {isPos ? '+' : ''}{fmt(Math.abs(tx.amount), tx.currency ?? currency)}

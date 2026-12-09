@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { C, CAT_META, CATEGORIES } from '../tokens';
+import { C, CAT_META, CATEGORIES, FONT, SHADOW, ink } from '../tokens';
 import type { Transaction, Category } from '../types';
 
 interface AddModalProps {
@@ -44,8 +44,8 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(11,22,40,0.5)',
-        backdropFilter: 'blur(4px)',
+        background: 'rgba(5,6,6,0.68)',
+        backdropFilter: 'blur(6px)',
         zIndex: 200,
         display: 'flex',
         alignItems: 'center',
@@ -58,48 +58,42 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
         className="fade-up"
         style={{
           background: C.card,
-          borderRadius: 24,
-          padding: 32,
+          borderRadius: 22,
+          padding: 28,
           width: 480,
-          boxShadow: '0 24px 64px rgba(0,0,0,0.2)',
+          maxWidth: 'calc(100vw - 32px)',
+          boxShadow: SHADOW.float,
         }}
       >
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-          <div style={{ fontSize: 20, fontWeight: 700 }}>Add Transaction</div>
+          <div style={{ fontFamily: FONT.display, fontSize: 20, fontWeight: 600, letterSpacing: '-0.03em', color: C.text }}>Add transaction</div>
           <button
             onClick={onClose}
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: 10,
-              background: C.bg,
-              border: 'none',
-              fontSize: 18,
-              color: C.textMid,
-            }}
+            aria-label="Close"
+            className="btn btn-secondary"
+            style={{ width: 34, height: 34, padding: 0, justifyContent: 'center', borderRadius: 10, color: C.textMid }}
           >
-            ✕
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
           </button>
         </div>
 
         {/* Type toggle */}
-        <div style={{ display: 'flex', background: C.bg, borderRadius: 12, padding: 4, marginBottom: 24, gap: 4 }}>
+        <div style={{ display: 'flex', background: C.bg, border: `1px solid ${C.border}`, borderRadius: 12, padding: 4, marginBottom: 24, gap: 4 }}>
           {(['expense', 'income'] as TxType[]).map((t) => (
             <button
               key={t}
               onClick={() => handleTypeChange(t)}
+              className={`nav-item${type === t ? ' is-active' : ''}`}
               style={{
                 flex: 1,
+                justifyContent: 'center',
                 padding: 10,
                 borderRadius: 9,
-                border: 'none',
-                fontSize: 14,
                 fontWeight: 600,
-                background: type === t ? C.card : 'transparent',
-                color: type === t ? (t === 'expense' ? C.red : C.green) : C.textMid,
-                boxShadow: type === t ? '0 1px 4px rgba(0,0,0,0.08)' : 'none',
-                transition: 'background 0.15s, color 0.15s, box-shadow 0.15s',
+                color: type === t ? ink(t === 'expense' ? C.red : C.green) : C.textMid,
               }}
             >
               {t === 'expense' ? '— Expense' : '+ Income'}
@@ -109,7 +103,7 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
 
         {/* Amount */}
         <div style={{ marginBottom: 16 }}>
-          <label style={{ fontSize: 12, fontWeight: 600, color: C.textLight, textTransform: 'uppercase', letterSpacing: 0.8, display: 'block', marginBottom: 6 }}>
+          <label style={{ fontSize: 13, fontWeight: 500, color: C.textMid, display: 'block', marginBottom: 6 }}>
             Amount
           </label>
           <div style={{ position: 'relative' }}>
@@ -121,19 +115,12 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
               onChange={(e) => setAmt(e.target.value)}
               type="number"
               placeholder="0.00"
-              onFocus={(e) => (e.target.style.borderColor = C.brand)}
-              onBlur={(e) => (e.target.style.borderColor = C.border)}
+              className="field"
               style={{
-                width: '100%',
                 padding: '13px 16px 13px 32px',
-                borderRadius: 12,
-                border: `1.5px solid ${C.border}`,
+                fontFamily: FONT.display,
                 fontSize: 20,
-                fontWeight: 700,
-                color: C.text,
-                outline: 'none',
-                background: C.bg,
-                transition: 'border 0.15s',
+                fontWeight: 600,
               }}
             />
           </div>
@@ -141,53 +128,35 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
 
         {/* Description */}
         <div style={{ marginBottom: 16 }}>
-          <label style={{ fontSize: 12, fontWeight: 600, color: C.textLight, textTransform: 'uppercase', letterSpacing: 0.8, display: 'block', marginBottom: 6 }}>
+          <label style={{ fontSize: 13, fontWeight: 500, color: C.textMid, display: 'block', marginBottom: 6 }}>
             Description
           </label>
           <input
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="e.g. Starbucks"
-            onFocus={(e) => (e.target.style.borderColor = C.brand)}
-            onBlur={(e) => (e.target.style.borderColor = C.border)}
-            style={{
-              width: '100%',
-              padding: '12px 14px',
-              borderRadius: 12,
-              border: `1.5px solid ${C.border}`,
-              fontSize: 15,
-              color: C.text,
-              outline: 'none',
-              background: C.bg,
-            }}
+            className="field"
+            style={{ padding: '12px 14px', fontSize: 15 }}
           />
         </div>
 
         {/* Date */}
         <div style={{ marginBottom: 20 }}>
-          <label style={{ fontSize: 12, fontWeight: 600, color: C.textLight, textTransform: 'uppercase', letterSpacing: 0.8, display: 'block', marginBottom: 6 }}>
+          <label style={{ fontSize: 13, fontWeight: 500, color: C.textMid, display: 'block', marginBottom: 6 }}>
             Date
           </label>
           <input
             value={date}
             onChange={(e) => setDate(e.target.value)}
             type="date"
-            style={{
-              width: '100%',
-              padding: '12px 14px',
-              borderRadius: 12,
-              border: `1.5px solid ${C.border}`,
-              fontSize: 15,
-              color: C.text,
-              outline: 'none',
-              background: C.bg,
-            }}
+            className="field"
+            style={{ padding: '12px 14px', fontSize: 15 }}
           />
         </div>
 
         {/* Category */}
         <div style={{ marginBottom: 28 }}>
-          <label style={{ fontSize: 12, fontWeight: 600, color: C.textLight, textTransform: 'uppercase', letterSpacing: 0.8, display: 'block', marginBottom: 8 }}>
+          <label style={{ fontSize: 13, fontWeight: 500, color: C.textMid, display: 'block', marginBottom: 8 }}>
             Category
           </label>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -195,18 +164,17 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
               <button
                 key={c}
                 onClick={() => setCat(c)}
+                className="btn"
+                aria-pressed={cat === c}
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
                   gap: 6,
                   padding: '7px 12px',
                   borderRadius: 99,
-                  border: 'none',
                   fontSize: 13,
                   fontWeight: 500,
-                  background: cat === c ? C.brand : C.bg,
-                  color: cat === c ? '#fff' : C.textMid,
-                  transition: 'background 0.15s, color 0.15s',
+                  background: cat === c ? C.brandLight : C.bg,
+                  color: cat === c ? ink(C.brand) : C.textMid,
+                  boxShadow: `inset 0 0 0 1px ${cat === c ? `${C.brand}66` : C.border}`,
                 }}
               >
                 <span>{CAT_META[c].icon}</span>
@@ -219,20 +187,11 @@ export function AddModal({ onSave, onClose }: AddModalProps) {
         <button
           onClick={save}
           disabled={!valid}
-          style={{
-            width: '100%',
-            padding: 14,
-            borderRadius: 14,
-            border: 'none',
-            fontSize: 16,
-            fontWeight: 700,
-            background: valid ? C.brand : '#cbd5e1',
-            color: '#fff',
-            cursor: valid ? 'pointer' : 'not-allowed',
-            transition: 'background 0.2s, opacity 0.2s',
-          }}
+          className="btn btn-primary"
+          aria-disabled={!valid}
+          style={{ width: '100%', justifyContent: 'center', padding: 15, fontSize: 15 }}
         >
-          Save Transaction
+          Save transaction
         </button>
       </div>
     </div>

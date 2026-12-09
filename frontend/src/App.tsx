@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AuthPage } from './components/AuthPage';
+import type { Mode } from './components/AuthPage';
+import { Landing } from './components/landing/Landing';
 import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
 import { TransactionTable } from './components/TransactionTable';
@@ -11,15 +13,18 @@ import { AddModal } from './components/AddModal';
 import { useTransactions } from './hooks/useTransactions';
 import { useAnalytics } from './hooks/useAnalytics';
 import { C } from './tokens';
+import { LogoMark } from './components/Logo';
 import type { NewTransaction } from './types';
 
 export type Screen = 'dashboard' | 'transactions' | 'budgets' | 'analytics' | 'settings';
 
 function LoadingScreen() {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', flexDirection: 'column', gap: 16 }}>
-      <div style={{ fontSize: 32 }}>💎</div>
-      <div style={{ fontSize: 15, color: C.textMid }}>Loading your finances…</div>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', minHeight: '60vh', flexDirection: 'column', gap: 16 }}>
+      <div style={{ color: C.text, animation: 'pulse 1.4s ease-in-out infinite' }}>
+        <LogoMark size={40} />
+      </div>
+      <div style={{ fontSize: 14, color: C.textMid }}>Loading your finances…</div>
     </div>
   );
 }
@@ -40,11 +45,11 @@ function Banner({
       style={{
         background: bg,
         border: `1px solid ${color}33`,
-        borderRadius: 12,
-        padding: '12px 18px',
+        borderRadius: 14,
+        padding: '12px 16px',
         fontSize: 14,
         color,
-        marginBottom: 20,
+        marginBottom: 24,
         display: 'flex',
         alignItems: 'center',
         gap: 8,
@@ -54,15 +59,14 @@ function Banner({
       {onRetry && (
         <button
           onClick={onRetry}
+          className="btn"
           style={{
             background: 'transparent',
-            border: `1px solid ${color}66`,
+            boxShadow: `inset 0 0 0 1px ${color}66`,
             borderRadius: 8,
             color,
             fontSize: 13,
-            fontWeight: 600,
-            padding: '4px 12px',
-            cursor: 'pointer',
+            padding: '6px 12px',
             flexShrink: 0,
           }}
         >
@@ -81,6 +85,8 @@ function AppShell() {
     return (saved as Screen | null) ?? 'dashboard';
   });
   const [showAdd, setShowAdd] = useState(false);
+  // Signed-out view: the landing page, or the sign-in screen in a given mode.
+  const [publicView, setPublicView] = useState<'landing' | Mode>('landing');
 
   const {
     transactions,
@@ -108,12 +114,16 @@ function AppShell() {
   };
 
   if (loading) return <LoadingScreen />;
-  if (!user)   return <AuthPage />;
+  if (!user) {
+    return publicView === 'landing'
+      ? <Landing onSignIn={() => setPublicView('login')} onSignUp={() => setPublicView('signup')} />
+      : <AuthPage key={publicView} initialMode={publicView} onBack={() => setPublicView('landing')} />;
+  }
 
   return (
-    <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
+    <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', background: C.bg }}>
       <Sidebar active={screen} onNav={navigate} />
-      <main style={{ flex: 1, overflow: 'auto', padding: '32px 36px' }}>
+      <main style={{ flex: 1, overflow: 'auto', padding: '32px 40px 48px' }}>
         {txLoading ? (
           <LoadingScreen />
         ) : (

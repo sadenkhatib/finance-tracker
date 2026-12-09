@@ -1,5 +1,6 @@
 import { CSSProperties, ReactNode } from 'react';
-import { C } from '../tokens';
+import { C, FONT, RADIUS, SHADOW, ink } from '../tokens';
+import { LogoMark } from './Logo';
 
 // ── Card ──────────────────────────────────────────────────────────
 
@@ -15,9 +16,9 @@ export function Card({ children, style, className }: CardProps) {
       className={className}
       style={{
         background: C.card,
-        borderRadius: 16,
+        borderRadius: RADIUS.card,
         border: `1px solid ${C.border}`,
-        boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(14,43,39,0.06)',
+        boxShadow: SHADOW.card,
         padding: 24,
         ...style,
       }}
@@ -41,12 +42,13 @@ export function Badge({ color, bg, children }: BadgeProps) {
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        padding: '3px 10px',
-        borderRadius: 99,
+        padding: '4px 10px',
+        borderRadius: RADIUS.pill,
         fontSize: 12,
         fontWeight: 600,
-        color,
+        color: ink(color),
         background: bg,
+        whiteSpace: 'nowrap',
       }}
     >
       {children}
@@ -67,46 +69,50 @@ interface StatCardProps {
 
 export function StatCard({ label, value, sub, accent, icon, trend }: StatCardProps) {
   return (
-    <Card style={{ padding: '20px 24px' }}>
+    <Card style={{ padding: '20px 22px 22px' }}>
       <div
         style={{
           display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          marginBottom: 16,
+          alignItems: 'center',
+          gap: 10,
+          marginBottom: 18,
         }}
       >
         <div
           style={{
-            fontSize: 13,
-            fontWeight: 500,
-            color: C.textMid,
-            textTransform: 'uppercase',
-            letterSpacing: 0.6,
-          }}
-        >
-          {label}
-        </div>
-        <div
-          style={{
-            width: 38,
-            height: 38,
-            borderRadius: 11,
-            background: accent + '18',
+            width: 32,
+            height: 32,
+            borderRadius: 10,
+            background: accent + '1f',
+            boxShadow: `inset 0 0 0 1px ${accent}26`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: 18,
+            fontSize: 15,
+            flexShrink: 0,
           }}
         >
           {icon}
         </div>
+        <div style={{ fontSize: 13, fontWeight: 500, color: C.textMid }}>{label}</div>
       </div>
-      <div style={{ fontSize: 28, fontWeight: 700, color: C.text, letterSpacing: -0.5 }}>
+      <div
+        style={{
+          fontFamily: FONT.display,
+          fontSize: 28,
+          fontWeight: 600,
+          color: C.text,
+          letterSpacing: '-0.03em',
+          lineHeight: 1.1,
+        }}
+      >
         {value}
       </div>
       {sub && (
-        <div style={{ fontSize: 12, color: C.textLight, marginTop: 6 }}>{sub}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: C.textLight, marginTop: 8 }}>
+          <span style={{ width: 6, height: 6, borderRadius: 2, background: accent, flexShrink: 0 }} />
+          {sub}
+        </div>
       )}
       {trend !== undefined && (
         <div
@@ -117,7 +123,7 @@ export function StatCard({ label, value, sub, accent, icon, trend }: StatCardPro
             gap: 4,
             fontSize: 13,
             fontWeight: 600,
-            color: trend >= 0 ? C.green : C.red,
+            color: ink(trend >= 0 ? C.green : C.red),
           }}
         >
           {trend >= 0 ? '↑' : '↓'} {Math.abs(trend)}% vs last month
@@ -135,6 +141,13 @@ interface UploadButtonProps {
   uploading?: boolean;
 }
 
+const UploadIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 16V4M6 10l6-6 6 6" />
+    <path d="M4 20h16" />
+  </svg>
+);
+
 export function UploadButton({ onUpload, label = 'Upload CSV', uploading = false }: UploadButtonProps) {
   const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -144,24 +157,19 @@ export function UploadButton({ onUpload, label = 'Upload CSV', uploading = false
 
   return (
     <label
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 8,
-        padding: '11px 20px',
-        borderRadius: 12,
-        background: uploading ? C.brandMid : C.brand,
-        color: '#fff',
-        fontSize: 14,
-        fontWeight: 600,
-        cursor: uploading ? 'wait' : 'pointer',
-        transition: 'background 0.2s',
-        pointerEvents: uploading ? 'none' : 'auto',
-      }}
+      className="btn btn-primary"
+      aria-disabled={uploading}
+      style={{ cursor: uploading ? 'wait' : 'pointer' }}
     >
-      <span style={{ fontSize: 16 }}>{uploading ? '⏳' : '⬆'}</span>
+      <UploadIcon />
       {uploading ? 'Processing…' : label}
-      <input type="file" accept=".csv" style={{ display: 'none' }} onChange={handleChange} disabled={uploading} />
+      <input
+        type="file"
+        accept=".csv"
+        style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
+        onChange={handleChange}
+        disabled={uploading}
+      />
     </label>
   );
 }
@@ -186,9 +194,13 @@ export function EmptyState({ onUpload, uploading }: EmptyStateProps) {
         textAlign: 'center',
       }}
     >
-      <div style={{ fontSize: 48 }}>📂</div>
-      <div style={{ fontSize: 18, fontWeight: 700, color: C.text }}>No transactions yet</div>
-      <div style={{ fontSize: 14, color: C.textLight, maxWidth: 320 }}>
+      <div style={{ color: C.textLight }}>
+        <LogoMark size={52} />
+      </div>
+      <div style={{ fontFamily: FONT.display, fontSize: 20, fontWeight: 600, color: C.text, letterSpacing: '-0.02em' }}>
+        No transactions yet
+      </div>
+      <div style={{ fontSize: 14, color: C.textMid, maxWidth: 340, lineHeight: 1.7 }}>
         Upload a CSV export from any bank to get started. Clarity supports Barclays, Chase, Revolut,
         Bank of America, and more.
       </div>

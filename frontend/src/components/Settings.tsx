@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { C } from '../tokens';
+import { C, FONT, ink } from '../tokens';
 import { Card } from './shared';
+import { pageTitle, pageSub, cardTitle } from '../textStyles';
 
 function Section({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
   return (
     <div>
       <div style={{ marginBottom: 16 }}>
-        <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>{title}</div>
+        <div style={cardTitle}>{title}</div>
         {subtitle && <div style={{ fontSize: 13, color: C.textMid, marginTop: 3 }}>{subtitle}</div>}
       </div>
       {children}
@@ -18,18 +19,18 @@ function Section({ title, subtitle, children }: { title: string; subtitle?: stri
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '11px 14px',
-  borderRadius: 10,
-  border: `1.5px solid ${C.border}`,
+  borderRadius: 12,
+  border: `1px solid ${C.border}`,
   fontSize: 14,
   color: C.text,
-  background: '#fff',
+  background: C.bg,
   outline: 'none',
   boxSizing: 'border-box',
 };
 
 const labelStyle: React.CSSProperties = {
   fontSize: 13,
-  fontWeight: 600,
+  fontWeight: 500,
   color: C.textMid,
   marginBottom: 6,
   display: 'block',
@@ -84,16 +85,16 @@ export function Settings() {
 
   const msgStyle = (ok: boolean): React.CSSProperties => ({
     fontSize: 13,
-    color: ok ? C.green : C.red,
+    color: ink(ok ? C.green : C.red),
     marginTop: 10,
     fontWeight: 500,
   });
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 32, maxWidth: 560 }} className="fade-up">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 600 }} className="fade-up">
       <div>
-        <div style={{ fontSize: 24, fontWeight: 700 }}>Settings</div>
-        <div style={{ fontSize: 14, color: C.textMid, marginTop: 3 }}>Manage your account and preferences</div>
+        <div style={pageTitle}>Settings</div>
+        <div style={pageSub}>Manage your account and preferences</div>
       </div>
 
       {/* Profile */}
@@ -105,12 +106,13 @@ export function Settings() {
                 width: 56,
                 height: 56,
                 borderRadius: '50%',
-                background: 'linear-gradient(135deg,#3b82f6,#8b5cf6)',
+                background: `linear-gradient(135deg,${C.brandMid},${C.gold})`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: '#fff',
-                fontWeight: 700,
+                fontFamily: FONT.display,
+                fontWeight: 600,
                 fontSize: 22,
                 flexShrink: 0,
               }}
@@ -131,7 +133,7 @@ export function Settings() {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
                 style={inputStyle}
-                onFocus={(e) => (e.currentTarget.style.borderColor = C.blue)}
+                onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
                 onBlur={(e) => (e.currentTarget.style.borderColor = C.border)}
               />
             </div>
@@ -151,17 +153,9 @@ export function Settings() {
           <button
             onClick={handleSaveName}
             disabled={savingProfile || !name.trim()}
-            style={{
-              marginTop: 18,
-              padding: '11px 22px',
-              borderRadius: 10,
-              border: 'none',
-              background: savingProfile ? C.textLight : C.navy,
-              color: '#fff',
-              fontSize: 14,
-              fontWeight: 600,
-              cursor: savingProfile ? 'not-allowed' : 'pointer',
-            }}
+            className="btn btn-primary"
+            aria-disabled={savingProfile || !name.trim()}
+            style={{ marginTop: 20 }}
           >
             {savingProfile ? 'Saving…' : 'Save changes'}
           </button>
@@ -181,7 +175,7 @@ export function Settings() {
                 onChange={(e) => setNewPw(e.target.value)}
                 placeholder="••••••••"
                 style={inputStyle}
-                onFocus={(e) => (e.currentTarget.style.borderColor = C.blue)}
+                onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
                 onBlur={(e) => (e.currentTarget.style.borderColor = C.border)}
               />
             </div>
@@ -193,7 +187,7 @@ export function Settings() {
                 onChange={(e) => setConfirmPw(e.target.value)}
                 placeholder="••••••••"
                 style={inputStyle}
-                onFocus={(e) => (e.currentTarget.style.borderColor = C.blue)}
+                onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--border-strong)')}
                 onBlur={(e) => (e.currentTarget.style.borderColor = C.border)}
               />
             </div>
@@ -202,17 +196,9 @@ export function Settings() {
           <button
             onClick={handleChangePassword}
             disabled={savingPw || !newPw}
-            style={{
-              marginTop: 18,
-              padding: '11px 22px',
-              borderRadius: 10,
-              border: 'none',
-              background: savingPw ? C.textLight : C.navy,
-              color: '#fff',
-              fontSize: 14,
-              fontWeight: 600,
-              cursor: savingPw ? 'not-allowed' : 'pointer',
-            }}
+            className="btn btn-primary"
+            aria-disabled={savingPw || !newPw}
+            style={{ marginTop: 20 }}
           >
             {savingPw ? 'Updating…' : 'Update password'}
           </button>
@@ -230,16 +216,8 @@ export function Settings() {
             </div>
             <button
               onClick={() => void signOut()}
-              style={{
-                padding: '10px 18px',
-                borderRadius: 10,
-                border: `1.5px solid ${C.red}44`,
-                background: C.redLight,
-                color: C.red,
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: 'pointer',
-              }}
+              className="btn btn-ghost-danger"
+              style={{ fontSize: 13 }}
             >
               Sign out
             </button>

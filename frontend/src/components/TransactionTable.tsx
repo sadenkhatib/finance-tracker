@@ -1,7 +1,8 @@
 import { useState, useMemo } from 'react';
-import { C, CAT_META, CATEGORIES } from '../tokens';
+import { C, CAT_META, CATEGORIES, FONT, SHADOW, ink } from '../tokens';
 import { fmt, fmtDate, mainCurrency } from '../utils';
 import { Card, Badge, UploadButton, EmptyState } from './shared';
+import { pageTitle, pageSub } from '../textStyles';
 import type { AnalyticsData, Transaction, Category } from '../types';
 
 type SortKey = 'date' | 'amount' | 'description';
@@ -76,80 +77,67 @@ export function TransactionTable({
   );
 
   const thStyle = (col?: SortKey): React.CSSProperties => ({
-    padding: '11px 20px',
+    padding: '12px 20px',
     textAlign: 'left',
     fontSize: 12,
-    fontWeight: 600,
-    color: C.textLight,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-    cursor: col ? 'pointer' : 'default',
-    userSelect: 'none',
+    fontWeight: 500,
+    color: sortKey === col ? C.textMid : C.textLight,
+    whiteSpace: 'nowrap',
   });
 
   if (transactions.length === 0) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }} className="fade-up">
-        <div style={{ fontSize: 24, fontWeight: 700 }}>Transactions</div>
+        <div style={pageTitle}>Transactions</div>
         <Card><EmptyState onUpload={onUpload} uploading={uploading} /></Card>
       </div>
     );
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }} className="fade-up">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 1320 }} className="fade-up">
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, flexWrap: 'wrap', paddingBottom: 8 }}>
         <div>
-          <div style={{ fontSize: 24, fontWeight: 700 }}>Transactions</div>
-          <div style={{ fontSize: 14, color: C.textMid, marginTop: 3 }}>
+          <div style={pageTitle}>Transactions</div>
+          <div style={pageSub}>
             {filtered.length} transaction{filtered.length !== 1 ? 's' : ''} found
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           <UploadButton onUpload={onUpload} uploading={uploading} />
-          <button
-            onClick={onAdd}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '11px 20px',
-              borderRadius: 12,
-              border: 'none',
-              background: C.navy,
-              color: '#fff',
-              fontSize: 14,
-              fontWeight: 600,
-            }}
-          >
-            <span style={{ fontSize: 18 }}>＋</span> Add Transaction
+          <button onClick={onAdd} className="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Add transaction
           </button>
         </div>
       </div>
 
       {/* Summary pills */}
-      <div style={{ display: 'flex', gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 220px))', gap: 16 }}>
         {[
-          { label: 'Money In',  val: fmt(totalIn, currency),  color: C.green,            bg: C.greenLight },
-          { label: 'Money Out', val: fmt(totalOut, currency), color: C.red,              bg: C.redLight   },
+          { label: 'Money in',  val: fmt(totalIn, currency),  color: C.green,            bg: C.greenLight },
+          { label: 'Money out', val: fmt(totalOut, currency), color: C.red,              bg: C.redLight   },
           { label: 'Net',       val: fmt(net, currency),      color: net >= 0 ? C.green : C.red,
                                                     bg: net >= 0 ? C.greenLight : C.redLight    },
         ].map((p) => (
           <div
             key={p.label}
             style={{
-              background: p.bg,
-              border: `1px solid ${p.color}22`,
-              borderRadius: 12,
-              padding: '12px 18px',
-              minWidth: 140,
+              background: C.card,
+              border: `1px solid ${C.border}`,
+              boxShadow: SHADOW.card,
+              borderRadius: 16,
+              padding: '14px 18px 16px',
             }}
           >
-            <div style={{ fontSize: 12, fontWeight: 600, color: p.color, marginBottom: 4 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 500, color: C.textMid, marginBottom: 8 }}>
+              <span style={{ width: 7, height: 7, borderRadius: 2, background: p.color }} />
               {p.label}
             </div>
-            <div style={{ fontSize: 18, fontWeight: 700, color: p.color }}>{p.val}</div>
+            <div style={{ fontFamily: FONT.display, fontSize: 22, fontWeight: 600, letterSpacing: '-0.03em', color: ink(p.label === 'Net' ? p.color : C.text) }}>{p.val}</div>
           </div>
         ))}
       </div>
@@ -160,7 +148,7 @@ export function TransactionTable({
           style={{
             padding: '16px 20px',
             display: 'flex',
-            gap: 12,
+            gap: 10,
             alignItems: 'center',
             borderBottom: `1px solid ${C.border}`,
             flexWrap: 'wrap',
@@ -170,45 +158,31 @@ export function TransactionTable({
             <span
               style={{
                 position: 'absolute',
-                left: 12,
+                left: 13,
                 top: '50%',
                 transform: 'translateY(-50%)',
-                fontSize: 15,
-                opacity: 0.4,
+                display: 'flex',
+                color: C.textLight,
+                pointerEvents: 'none',
               }}
             >
-              🔍
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             </span>
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search..."
-              style={{
-                width: '100%',
-                padding: '9px 14px 9px 36px',
-                borderRadius: 10,
-                border: `1.5px solid ${C.border}`,
-                fontSize: 14,
-                color: C.text,
-                outline: 'none',
-                background: C.bg,
-              }}
+              placeholder="Search transactions"
+              className="field"
+              style={{ paddingLeft: 38 }}
             />
           </div>
           <select
             value={catFilter}
             onChange={(e) => setCatFilter(e.target.value as Category | 'All')}
-            style={{
-              padding: '9px 12px',
-              borderRadius: 10,
-              border: `1.5px solid ${C.border}`,
-              fontSize: 13,
-              color: C.text,
-              background: C.bg,
-              outline: 'none',
-            }}
+            className="field"
+            style={{ width: 'auto', fontSize: 13 }}
           >
-            <option value="All">All Categories</option>
+            <option value="All">All categories</option>
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
@@ -216,15 +190,8 @@ export function TransactionTable({
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as 'All' | 'Income' | 'Expense')}
-            style={{
-              padding: '9px 12px',
-              borderRadius: 10,
-              border: `1.5px solid ${C.border}`,
-              fontSize: 13,
-              color: C.text,
-              background: C.bg,
-              outline: 'none',
-            }}
+            className="field"
+            style={{ width: 'auto', fontSize: 13 }}
           >
             {['All', 'Income', 'Expense'].map((t) => (
               <option key={t}>{t}</option>
@@ -235,15 +202,15 @@ export function TransactionTable({
         {/* Table */}
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
-            <tr style={{ background: '#f8fafc' }}>
-              <th style={thStyle('description')} onClick={() => toggleSort('description')}>
+            <tr style={{ borderBottom: `1px solid ${C.border}` }}>
+              <th className="th-sort" style={thStyle('description')} onClick={() => toggleSort('description')}>
                 Description <SortIcon col="description" />
               </th>
               <th style={thStyle()}>Category</th>
-              <th style={thStyle('date')} onClick={() => toggleSort('date')}>
+              <th className="th-sort" style={thStyle('date')} onClick={() => toggleSort('date')}>
                 Date <SortIcon col="date" />
               </th>
-              <th style={thStyle('amount')} onClick={() => toggleSort('amount')}>
+              <th className="th-sort" style={thStyle('amount')} onClick={() => toggleSort('amount')}>
                 Amount <SortIcon col="amount" />
               </th>
               <th style={thStyle()}>Type</th>
@@ -258,9 +225,8 @@ export function TransactionTable({
               return (
                 <tr
                   key={tx.id}
-                  style={{ borderTop: `1px solid ${C.border}`, transition: 'background 0.12s' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = '#f8fafc')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+                  className="row-hover"
+                  style={{ borderTop: `1px solid ${C.border}` }}
                 >
                   <td style={{ padding: '14px 20px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -269,7 +235,7 @@ export function TransactionTable({
                           width: 38,
                           height: 38,
                           borderRadius: 11,
-                          background: meta.color + '18',
+                          background: meta.color + '1f',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -284,11 +250,11 @@ export function TransactionTable({
                           {tx.description}
                         </div>
                         {tx.corrected && (
-                          <div style={{ fontSize: 11, color: C.teal, marginTop: 2 }}>✓ corrected</div>
+                          <div style={{ fontSize: 11, color: ink(C.brand), marginTop: 2 }}>✓ corrected</div>
                         )}
                         {unusual && (
                           <div
-                            style={{ fontSize: 11, fontWeight: 600, color: C.amber, marginTop: 2 }}
+                            style={{ fontSize: 11, fontWeight: 600, color: ink(C.amber), marginTop: 2 }}
                             title={`Typical ${unusual.category} charge: ${fmt(unusual.typical, tx.currency ?? currency)}`}
                           >
                             ▲ {unusual.times_typical >= 10 ? Math.round(unusual.times_typical) : unusual.times_typical}× your usual {unusual.category}
@@ -307,22 +273,15 @@ export function TransactionTable({
                           setCorrecting(null);
                         }}
                         onBlur={() => setCorrecting(null)}
-                        style={{
-                          padding: '4px 8px',
-                          borderRadius: 8,
-                          border: `1.5px solid ${C.blue}`,
-                          fontSize: 13,
-                          color: C.text,
-                          background: C.card,
-                          outline: 'none',
-                        }}
+                        className="field"
+                        style={{ width: 'auto', padding: '5px 30px 5px 10px', borderRadius: 9, fontSize: 13 }}
                       >
                         {CATEGORIES.map((c) => (
                           <option key={c} value={c}>{c}</option>
                         ))}
                       </select>
                     ) : (
-                      <Badge color={meta.color} bg={meta.color + '18'}>
+                      <Badge color={meta.color} bg={meta.color + '1f'}>
                         <button
                           onClick={() => setCorrecting(tx.id)}
                           title="Click to correct category"
@@ -347,9 +306,11 @@ export function TransactionTable({
                   <td
                     style={{
                       padding: '14px 20px',
-                      fontSize: 15,
-                      fontWeight: 700,
-                      color: isPos ? C.green : C.text,
+                      fontFamily: FONT.display,
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: ink(isPos ? C.green : C.text),
+                      whiteSpace: 'nowrap',
                     }}
                   >
                     {isPos ? '+' : ''}{fmt(Math.abs(tx.amount), tx.currency ?? currency)}
@@ -367,20 +328,13 @@ export function TransactionTable({
                       <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                         <button
                           onClick={() => { onDelete(tx.id); setConfirmDelete(null); }}
-                          style={{
-                            padding: '5px 10px', borderRadius: 8, border: 'none',
-                            background: C.red, color: '#fff', fontSize: 12, fontWeight: 600,
-                          }}
+                          className="btn btn-sm btn-danger"
                         >
                           Delete
                         </button>
                         <button
                           onClick={() => setConfirmDelete(null)}
-                          style={{
-                            padding: '5px 10px', borderRadius: 8,
-                            border: `1px solid ${C.border}`,
-                            background: C.bg, color: C.textMid, fontSize: 12, fontWeight: 600,
-                          }}
+                          className="btn btn-sm btn-secondary"
                         >
                           Cancel
                         </button>
@@ -388,15 +342,7 @@ export function TransactionTable({
                     ) : (
                       <button
                         onClick={() => setConfirmDelete(tx.id)}
-                        style={{
-                          padding: '5px 10px',
-                          borderRadius: 8,
-                          border: `1px solid ${C.border}`,
-                          background: C.bg,
-                          color: C.red,
-                          fontSize: 12,
-                          fontWeight: 600,
-                        }}
+                        className="btn btn-sm btn-ghost-danger"
                       >
                         Delete
                       </button>

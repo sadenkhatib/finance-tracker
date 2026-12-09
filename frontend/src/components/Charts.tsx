@@ -11,7 +11,17 @@ import {
   Pie,
   Cell,
 } from 'recharts';
-import { C } from '../tokens';
+import { C, SHADOW } from '../tokens';
+
+const tooltipStyle = {
+  background: C.surface2,
+  border: 'none',
+  borderRadius: 10,
+  boxShadow: SHADOW.float,
+  color: C.text,
+  fontSize: 13,
+  padding: '8px 12px',
+} as const;
 import { fmt } from '../utils';
 import type { MonthlyDataPoint } from '../types';
 
@@ -26,7 +36,7 @@ export function BarChart({ data, currency = 'USD' }: BarChartProps) {
   return (
     <ResponsiveContainer width="100%" height={220}>
       <RechartsBarChart data={data} barGap={4} barCategoryGap="30%">
-        <CartesianGrid vertical={false} stroke={C.border} strokeDasharray="4 3" />
+        <CartesianGrid vertical={false} stroke="var(--grid)" strokeDasharray="4 4" />
         <XAxis
           dataKey="month"
           tick={{ fontSize: 12, fill: C.textLight }}
@@ -42,16 +52,19 @@ export function BarChart({ data, currency = 'USD' }: BarChartProps) {
         />
         <Tooltip
           formatter={(value: number) => [fmt(value, currency), undefined]}
-          contentStyle={{
-            borderRadius: 10,
-            border: `1px solid ${C.border}`,
-            fontSize: 13,
-            boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
-          }}
+          contentStyle={tooltipStyle}
+          labelStyle={{ color: C.textMid, marginBottom: 4 }}
+          itemStyle={{ color: C.text }}
+          cursor={{ fill: 'var(--overlay)' }}
         />
-        <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8, color: C.textMid }} />
-        <Bar dataKey="income" name="Income" fill={C.blue} radius={[5, 5, 0, 0]} />
-        <Bar dataKey="expense" name="Spending" fill={C.red} radius={[5, 5, 0, 0]} />
+        <Legend
+          iconType="circle"
+          iconSize={8}
+          wrapperStyle={{ fontSize: 12, paddingTop: 12 }}
+          formatter={(value: string) => <span style={{ color: C.textMid }}>{value}</span>}
+        />
+        <Bar dataKey="income" name="Income" fill={C.blue} radius={[6, 6, 2, 2]} maxBarSize={28} />
+        <Bar dataKey="expense" name="Spending" fill={C.red} radius={[6, 6, 2, 2]} maxBarSize={28} />
       </RechartsBarChart>
     </ResponsiveContainer>
   );
@@ -108,11 +121,8 @@ export function Donut({ segments, size = 140, currency = 'USD' }: DonutProps) {
       </Pie>
       <Tooltip
         formatter={(v: number) => [fmt(v, currency)]}
-        contentStyle={{
-          borderRadius: 8,
-          border: `1px solid ${C.border}`,
-          fontSize: 12,
-        }}
+        contentStyle={tooltipStyle}
+        itemStyle={{ color: C.text }}
       />
     </PieChart>
   );

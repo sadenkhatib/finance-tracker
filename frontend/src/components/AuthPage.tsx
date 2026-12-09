@@ -1,50 +1,57 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
-import { Waves } from './Waves';
+import { Logo } from './Logo';
+import { ThemeToggle } from './ThemeToggle';
+import { C, FONT, ink } from '../tokens';
+import './landing/landing.css';
 
-type Mode = 'login' | 'signup';
+export type Mode = 'login' | 'signup';
 
-const FEATURES = [
-  {
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-      </svg>
-    ),
-    label: 'AI spending insights',
-    sub: 'Non-obvious patterns, not averages',
-  },
-  {
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" />
-        <rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" />
-      </svg>
-    ),
-    label: 'Any bank, any CSV',
-    sub: 'Auto-detects columns and formats',
-  },
-  {
-    icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-      </svg>
-    ),
-    label: 'Budget tracking',
-    sub: 'Every category, every month',
-  },
-];
+interface Props {
+  initialMode?: Mode;
+  onBack: () => void;
+}
 
-export function AuthPage() {
-  const { signIn, signUp } = useAuth();
+const icons = {
+  user: <path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" />,
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
+  lock: <><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></>,
+};
 
-  const [mode, setMode]         = useState<Mode>('login');
+function FieldIcon({ name }: { name: keyof typeof icons }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {icons[name]}
+    </svg>
+  );
+}
+
+function GoogleMark() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
+      <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
+    </svg>
+  );
+}
+
+const labelStyle: React.CSSProperties = {
+  fontSize: 13, fontWeight: 500, color: C.textMid, marginBottom: 7, display: 'block',
+};
+
+export function AuthPage({ initialMode = 'login', onBack }: Props) {
+  const { signIn, signUp, signInWithGoogle } = useAuth();
+
+  const [mode, setMode]         = useState<Mode>(initialMode);
   const [fullName, setFullName] = useState('');
   const [email, setEmail]       = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm]   = useState('');
   const [loading, setLoading]   = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError]       = useState<string | null>(null);
   const [done, setDone]         = useState(false);
 
@@ -69,244 +76,150 @@ export function AuthPage() {
     } finally { setLoading(false); }
   };
 
-  const inputStyle: React.CSSProperties = {
-    width: '100%', padding: '11px 14px', borderRadius: 10,
-    border: '1.5px solid rgba(255,255,255,0.1)', fontSize: 14, color: '#f0f2f5',
-    background: 'rgba(255,255,255,0.05)', outline: 'none', boxSizing: 'border-box',
-    transition: 'border-color 0.15s, box-shadow 0.15s',
+  const handleGoogle = async () => {
+    setError(null);
+    setGoogleLoading(true);
+    try {
+      await signInWithGoogle(); // navigates away on success
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-in failed');
+      setGoogleLoading(false);
+    }
   };
-  const labelStyle: React.CSSProperties = {
-    fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.45)', marginBottom: 6,
-    display: 'block', letterSpacing: '0.05em', textTransform: 'uppercase',
-  };
-  const focusIn  = (e: React.FocusEvent<HTMLInputElement>) => {
-    e.currentTarget.style.borderColor = 'rgba(6,182,212,0.55)';
-    e.currentTarget.style.boxShadow   = '0 0 0 3px rgba(6,182,212,0.1)';
-  };
-  const focusOut = (e: React.FocusEvent<HTMLInputElement>) => {
-    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
-    e.currentTarget.style.boxShadow   = 'none';
-  };
+
+  const busy = loading || googleLoading;
 
   return (
-    <div style={{ height: '100vh', overflow: 'hidden', display: 'flex', fontFamily: "'DM Sans', sans-serif", position: 'relative' }}>
+    <div className="au">
+      <div className="au-top">
+        <button type="button" onClick={onBack} className="nav-item" style={{ width: 'auto', padding: '8px 12px', gap: 8 }}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+          Home
+        </button>
+        <ThemeToggle />
+      </div>
 
-      {/* ── Waves fill the whole screen ── */}
-      <Waves backgroundColor="#020617" strokeColor="rgba(6,182,212,0.15)" pointerSize={0.4} />
-
-      {/* ── LEFT — brand panel ── */}
-      <div
-        style={{
-          position: 'relative', zIndex: 10,
-          width: '55%', flexShrink: 0,
-          display: 'flex', flexDirection: 'column', justifyContent: 'center',
-          padding: '0 72px',
-        }}
-      >
-        {/* Radial glow behind content */}
-        <div style={{
-          position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none',
-          background: 'radial-gradient(ellipse 60% 60% at 40% 55%, rgba(6,182,212,0.07) 0%, transparent 70%)',
-        }} />
-
+      <main className="au-main">
         <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2, duration: 0.7, ease: 'easeOut' }}
-          style={{ position: 'relative', zIndex: 1 }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="lp-surface au-card"
+          style={{ boxShadow: 'var(--shadow-float)' }}
         >
-          {/* Logo — vivid color, not white */}
-          <img
-            src="/logo.png"
-            alt="Clarity Finance Tracker"
-            style={{
-              width: 220, height: 'auto', marginBottom: 28,
-              filter: 'drop-shadow(0 0 18px rgba(6,182,212,0.45)) saturate(2.2) brightness(1.55)',
-            }}
-          />
-
-          {/* Headline */}
-          <div style={{
-            fontSize: 40, fontWeight: 800, lineHeight: 1.12,
-            letterSpacing: '-0.035em', color: '#fff', marginBottom: 18,
-          }}>
-            Your finances,<br />
-            <span style={{
-              backgroundImage: 'linear-gradient(90deg, #22d3ee 0%, #a5f3fc 60%, #c9a84c 100%)',
-              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}>
-              finally clear.
-            </span>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 26, color: C.text }}>
+            <Logo size={32} fontSize={22} />
           </div>
 
-          <p style={{
-            fontSize: 15, color: 'rgba(255,255,255,0.45)', lineHeight: 1.75,
-            maxWidth: 360, marginBottom: 36,
-          }}>
-            Upload any bank export and get instant categorisation, budget tracking,
-            and AI insights — without the spreadsheet grind.
-          </p>
+          {done ? (
+            <div style={{ textAlign: 'center' }}>
+              <div style={{
+                width: 52, height: 52, borderRadius: 16, margin: '0 auto 18px', background: C.brandLight, color: C.brand,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons.mail}</svg>
+              </div>
+              <h1 style={{ fontFamily: FONT.display, fontSize: 22, fontWeight: 600, color: C.text, marginBottom: 10, letterSpacing: '-0.03em' }}>Check your email</h1>
+              <p style={{ fontSize: 14, color: C.textMid, lineHeight: 1.7, marginBottom: 28 }}>
+                We sent a link to <strong style={{ color: C.text }}>{email}</strong>.
+                Open it to activate your account, then sign in.
+              </p>
+              <button onClick={() => switchMode('login')} className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', padding: '13px 0' }}>
+                Back to sign in
+              </button>
+            </div>
+          ) : (
+            <>
+              <div style={{ textAlign: 'center', marginBottom: 26 }}>
+                <h1 style={{ fontFamily: FONT.display, fontSize: 26, fontWeight: 600, color: C.text, letterSpacing: '-0.035em', lineHeight: 1.15 }}>
+                  {mode === 'login' ? 'Welcome back' : 'Create your account'}
+                </h1>
+                <p style={{ fontSize: 14, color: C.textMid, marginTop: 8 }}>
+                  {mode === 'login' ? 'Sign in to see your dashboard.' : 'Free, and no bank login needed.'}
+                </p>
+              </div>
 
-          {/* Feature list */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {FEATURES.map((f, i) => (
-              <motion.div
-                key={f.label}
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.4 + i * 0.1, duration: 0.5, ease: 'easeOut' }}
-                style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}
+              <button
+                type="button"
+                onClick={handleGoogle}
+                disabled={busy}
+                aria-disabled={busy}
+                className="btn btn-secondary"
+                style={{ width: '100%', justifyContent: 'center', padding: '13px 0', fontSize: 15, gap: 10 }}
               >
-                <div style={{
-                  width: 34, height: 34, borderRadius: 9, flexShrink: 0,
-                  background: 'rgba(6,182,212,0.1)',
-                  border: '1px solid rgba(6,182,212,0.2)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: '#22d3ee',
-                }}>
-                  {f.icon}
+                <GoogleMark />
+                {googleLoading ? 'Opening Google…' : 'Continue with Google'}
+              </button>
+
+              <div className="au-divider">or with email</div>
+
+              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                {mode === 'signup' && (
+                  <div>
+                    <label htmlFor="au-name" style={labelStyle}>Full name</label>
+                    <div className="au-input-wrap">
+                      <FieldIcon name="user" />
+                      <input id="au-name" className="field" type="text" autoComplete="name" value={fullName}
+                        onChange={(e) => setFullName(e.target.value)} placeholder="Alex Johnson" required />
+                    </div>
+                  </div>
+                )}
+                <div>
+                  <label htmlFor="au-email" style={labelStyle}>Email</label>
+                  <div className="au-input-wrap">
+                    <FieldIcon name="mail" />
+                    <input id="au-email" className="field" type="email" autoComplete="email" value={email}
+                      onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required />
+                  </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 2 }}>{f.label}</div>
-                  <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.38)' }}>{f.sub}</div>
+                  <label htmlFor="au-pass" style={labelStyle}>Password</label>
+                  <div className="au-input-wrap">
+                    <FieldIcon name="lock" />
+                    <input id="au-pass" className="field" type="password" value={password}
+                      autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder={mode === 'login' ? 'Your password' : 'At least 6 characters'} required />
+                  </div>
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
+                {mode === 'signup' && (
+                  <div>
+                    <label htmlFor="au-confirm" style={labelStyle}>Confirm password</label>
+                    <div className="au-input-wrap">
+                      <FieldIcon name="lock" />
+                      <input id="au-confirm" className="field" type="password" autoComplete="new-password" value={confirm}
+                        onChange={(e) => setConfirm(e.target.value)} placeholder="Repeat your password" required />
+                    </div>
+                  </div>
+                )}
 
-      {/* Vertical divider */}
-      <div style={{
-        position: 'relative', zIndex: 10, width: 1, flexShrink: 0, alignSelf: 'stretch',
-        background: 'linear-gradient(to bottom, transparent 5%, rgba(6,182,212,0.18) 30%, rgba(6,182,212,0.18) 70%, transparent 95%)',
-      }} />
+                {error && (
+                  <div role="alert" style={{
+                    background: C.redLight, border: `1px solid ${C.red}40`,
+                    borderRadius: 10, padding: '10px 14px', fontSize: 13, color: ink(C.red), lineHeight: 1.5,
+                  }}>{error}</div>
+                )}
 
-      {/* ── RIGHT — auth panel ── */}
-      <div
-        style={{
-          position: 'relative', zIndex: 10, flex: 1,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: '32px 48px',
-          background: 'rgba(2,6,23,0.45)',
-          backdropFilter: 'blur(2px)',
-        }}
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.65, ease: 'easeOut' }}
-          style={{ width: '100%', maxWidth: 400 }}
-        >
-          <div style={{
-            background: 'rgba(2,6,23,0.82)',
-            backdropFilter: 'blur(28px)', WebkitBackdropFilter: 'blur(28px)',
-            borderRadius: 22, padding: '40px 38px',
-            border: '1px solid rgba(6,182,212,0.13)',
-            boxShadow: '0 8px 40px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.04) inset',
-          }}>
+                <button
+                  type="submit" disabled={busy}
+                  className="btn btn-primary"
+                  aria-disabled={busy}
+                  style={{ justifyContent: 'center', padding: '14px 0', marginTop: 6, fontSize: 15 }}
+                >
+                  {loading ? (mode === 'login' ? 'Signing in…' : 'Creating account…') : mode === 'login' ? 'Sign in' : 'Create account'}
+                </button>
+              </form>
 
-            {done ? (
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: 44, marginBottom: 18 }}>📬</div>
-                <div style={{ fontSize: 21, fontWeight: 700, color: '#fff', marginBottom: 10 }}>Check your email</div>
-                <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.5)', lineHeight: 1.7, marginBottom: 28 }}>
-                  We sent a link to <strong style={{ color: 'rgba(255,255,255,0.8)' }}>{email}</strong>.
-                  Click it to activate, then sign in.
-                </div>
-                <button onClick={() => switchMode('login')} style={{
-                  padding: '12px 28px', borderRadius: 12, border: 'none',
-                  background: 'linear-gradient(135deg, #06b6d4, #0891b2)',
-                  color: '#fff', fontSize: 14, fontWeight: 600, cursor: 'pointer',
-                }}>Back to sign in</button>
+              <div className="au-switch">
+                {mode === 'login' ? "Don't have an account?" : 'Already have an account?'}{' '}
+                <button type="button" onClick={() => switchMode(mode === 'login' ? 'signup' : 'login')}>
+                  {mode === 'login' ? 'Sign up' : 'Sign in'}
+                </button>
               </div>
-            ) : (
-              <>
-                <div style={{ marginBottom: 28 }}>
-                  <div style={{ fontSize: 23, fontWeight: 700, color: '#fff', marginBottom: 4, letterSpacing: '-0.02em' }}>
-                    {mode === 'login' ? 'Welcome back' : 'Create your account'}
-                  </div>
-                  <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,0.4)' }}>
-                    {mode === 'login' ? 'Sign in to your dashboard' : 'Start tracking for free'}
-                  </div>
-                </div>
-
-                {/* Toggle */}
-                <div style={{
-                  display: 'flex', background: 'rgba(255,255,255,0.04)', borderRadius: 10,
-                  padding: 4, marginBottom: 26, border: '1px solid rgba(255,255,255,0.07)',
-                }}>
-                  {(['login', 'signup'] as Mode[]).map((m) => (
-                    <button key={m} onClick={() => switchMode(m)} style={{
-                      flex: 1, padding: '9px 0', borderRadius: 7, border: 'none',
-                      background: mode === m ? 'rgba(6,182,212,0.14)' : 'transparent',
-                      color: mode === m ? '#22d3ee' : 'rgba(255,255,255,0.38)',
-                      fontSize: 13, fontWeight: mode === m ? 600 : 500, cursor: 'pointer',
-                      transition: 'background 0.15s, color 0.15s',
-                    }}>
-                      {m === 'login' ? 'Sign in' : 'Sign up'}
-                    </button>
-                  ))}
-                </div>
-
-                <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 15 }}>
-                  {mode === 'signup' && (
-                    <div>
-                      <label style={labelStyle}>Full name</label>
-                      <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)}
-                        placeholder="Alex Johnson" required style={inputStyle} onFocus={focusIn} onBlur={focusOut} />
-                    </div>
-                  )}
-                  <div>
-                    <label style={labelStyle}>Email</label>
-                    <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com" required style={inputStyle} onFocus={focusIn} onBlur={focusOut} />
-                  </div>
-                  <div>
-                    <label style={labelStyle}>Password</label>
-                    <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••" required style={inputStyle} onFocus={focusIn} onBlur={focusOut} />
-                  </div>
-                  {mode === 'signup' && (
-                    <div>
-                      <label style={labelStyle}>Confirm password</label>
-                      <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)}
-                        placeholder="••••••••" required style={inputStyle} onFocus={focusIn} onBlur={focusOut} />
-                    </div>
-                  )}
-
-                  {error && (
-                    <div style={{
-                      background: 'rgba(220,38,38,0.12)', border: '1px solid rgba(220,38,38,0.25)',
-                      borderRadius: 10, padding: '10px 14px', fontSize: 13, color: '#fca5a5',
-                    }}>{error}</div>
-                  )}
-
-                  <button
-                    type="submit" disabled={loading}
-                    style={{
-                      padding: '13px 0', borderRadius: 12, border: 'none', marginTop: 6,
-                      background: loading ? 'rgba(255,255,255,0.07)' : 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)',
-                      color: loading ? 'rgba(255,255,255,0.3)' : '#fff',
-                      fontSize: 15, fontWeight: 600, letterSpacing: '-0.01em',
-                      cursor: loading ? 'not-allowed' : 'pointer',
-                      transition: 'opacity 0.15s, transform 0.1s',
-                      boxShadow: loading ? 'none' : '0 4px 22px rgba(6,182,212,0.32)',
-                    }}
-                    onMouseEnter={(e) => { if (!loading) e.currentTarget.style.opacity = '0.87'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}
-                    onMouseDown={(e)  => { if (!loading) e.currentTarget.style.transform = 'scale(0.985)'; }}
-                    onMouseUp={(e)    => { e.currentTarget.style.transform = 'scale(1)'; }}
-                  >
-                    {loading ? '…' : mode === 'login' ? 'Sign in' : 'Create account'}
-                  </button>
-                </form>
-              </>
-            )}
-          </div>
+            </>
+          )}
         </motion.div>
-      </div>
+      </main>
     </div>
   );
 }

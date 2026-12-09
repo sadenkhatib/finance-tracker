@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api/client';
-import { C, CAT_META } from '../tokens';
+import { C, CAT_META, FONT, ink } from '../tokens';
 import { fmt, isInMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../utils';
 import { Card, StatCard, Badge } from './shared';
+import { pageTitle, pageSub, cardTitle } from '../textStyles';
 import type { Transaction, Category, Budget } from '../types';
 
 type BudgetConfig = Budget;
@@ -81,25 +82,25 @@ export function Budgets({ transactions }: BudgetsProps) {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }} className="fade-up">
-      <div>
-        <div style={{ fontSize: 24, fontWeight: 700 }}>Budgets</div>
-        <div style={{ fontSize: 14, color: C.textMid, marginTop: 3 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 1320 }} className="fade-up">
+      <div style={{ paddingBottom: 8 }}>
+        <div style={pageTitle}>Budgets</div>
+        <div style={pageSub}>
           {monthLabel} · {budgets.length} categories
         </div>
       </div>
 
       {/* Overview cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 16 }}>
-        <StatCard label="Total Budget"   value={money(totalLimit)}              icon="🎯" accent={C.blue}  sub="Monthly limit" />
-        <StatCard label="Total Spent"    value={money(totalSpent)}              icon="💳" accent={C.red}   sub={`${overallPct.toFixed(1)}% of budget used`} />
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
+        <StatCard label="Total budget"   value={money(totalLimit)}              icon="🎯" accent={C.blue}  sub="Monthly limit" />
+        <StatCard label="Total spent"    value={money(totalSpent)}              icon="💳" accent={C.red}   sub={`${overallPct.toFixed(1)}% of budget used`} />
         <StatCard label="Remaining"      value={money(totalLimit - totalSpent)} icon="✅" accent={C.green} sub="Available to spend" />
       </div>
 
       {/* Overall health bar */}
       <Card>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <div style={{ fontSize: 16, fontWeight: 700 }}>Overall Budget Health</div>
+          <div style={cardTitle}>Overall budget health</div>
           <div style={{ fontSize: 14, fontWeight: 600, color: C.textMid }}>
             {overallPct.toFixed(1)}% used
           </div>
@@ -111,7 +112,6 @@ export function Budgets({ transactions }: BudgetsProps) {
               width: `${Math.min(100, overallPct)}%`,
               background: `linear-gradient(90deg,${C.brand},${C.gold})`,
               borderRadius: 99,
-              transition: 'width 0.6s',
             }}
           />
         </div>
@@ -122,7 +122,7 @@ export function Budgets({ transactions }: BudgetsProps) {
       </Card>
 
       {/* Category cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 16 }}>
         {budgets.map((b) => {
           const pct      = b.limit > 0 ? Math.min(100, (b.spent / b.limit) * 100) : 0;
           const barColor = pct >= 100 ? C.red : pct >= 85 ? C.amber : C.green;
@@ -134,15 +134,16 @@ export function Budgets({ transactions }: BudgetsProps) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 16 }}>
                 <div
                   style={{
-                    width: 46, height: 46, borderRadius: 14,
-                    background: b.meta.color + '18',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22,
+                    width: 42, height: 42, borderRadius: 13,
+                    background: b.meta.color + '1f',
+                    boxShadow: `inset 0 0 0 1px ${b.meta.color}26`,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19,
                   }}
                 >
                   {b.meta.icon}
                 </div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>{b.category}</div>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: C.text }}>{b.category}</div>
                   <div style={{ fontSize: 13, color: C.textLight, marginTop: 2 }}>
                     {money(b.spent)} of{' '}
                     {isEditingThis ? (
@@ -155,12 +156,8 @@ export function Budgets({ transactions }: BudgetsProps) {
                           if (e.key === 'Escape') setEditing(null);
                         }}
                         onBlur={() => saveEdit(b.category)}
-                        style={{
-                          width: 70, padding: '2px 6px', borderRadius: 6,
-                          border: `1.5px solid ${C.blue}`,
-                          fontSize: 13, color: C.text, outline: 'none',
-                          background: '#fff',
-                        }}
+                        className="field"
+                        style={{ width: 80, padding: '3px 8px', borderRadius: 7, fontSize: 13, display: 'inline-block' }}
                       />
                     ) : (
                       <button
@@ -168,8 +165,8 @@ export function Budgets({ transactions }: BudgetsProps) {
                         title="Click to edit limit"
                         style={{
                           background: 'none', border: 'none', padding: 0,
-                          fontSize: 13, color: C.textLight, cursor: 'pointer',
-                          textDecoration: 'underline dotted',
+                          fontSize: 13, color: C.textMid, cursor: 'pointer',
+                          textDecoration: 'underline dotted', textUnderlineOffset: 3,
                         }}
                       >
                         {money(b.limit)}
@@ -177,7 +174,7 @@ export function Budgets({ transactions }: BudgetsProps) {
                     )}
                   </div>
                 </div>
-                <div style={{ fontSize: 16, fontWeight: 700, color: barColor }}>
+                <div style={{ fontFamily: FONT.display, fontSize: 18, fontWeight: 600, letterSpacing: '-0.02em', color: ink(barColor) }}>
                   {pct.toFixed(0)}%
                 </div>
               </div>
@@ -188,7 +185,6 @@ export function Budgets({ transactions }: BudgetsProps) {
                     width: `${pct}%`,
                     background: barColor,
                     borderRadius: 99,
-                    transition: 'width 0.6s ease',
                   }}
                 />
               </div>

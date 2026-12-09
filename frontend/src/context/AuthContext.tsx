@@ -7,6 +7,8 @@ interface AuthContextValue {
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string, fullName: string) => Promise<void>;
+  /** Redirects to Google; throws if the provider isn't enabled in Supabase. */
+  signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
   updateProfile: (fullName: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
@@ -45,6 +47,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (error) throw new Error(error.message);
   };
 
+  const signInWithGoogle = async () => {
+    // Supabase sends disabled providers to a raw JSON error page, so check first.
+    const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/auth/v1/settings`, {
+      headers: { apikey: import.meta.env.VITE_SUPABASE_ANON_KEY },
+    });
+    const settings: { external?: Record<string, boolean> } = res.ok ? await res.json() : {};
+    if (!settings.external?.google) {
+      throw new Error("Google sign-in isn't set up yet. Use email for now.");
+    }
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin },
+    });
+    if (error) throw new Error(error.message);
+  };
+
   const signOut = async () => {
     await supabase.auth.signOut();
   };
@@ -60,7 +78,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, updateProfile, updatePassword }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, signInWithGoogle, signOut, updateProfile, updatePassword }}>
       {children}
     </AuthContext.Provider>
   );

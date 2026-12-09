@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { api } from '../api/client';
 import type { Insight, Transaction } from '../types';
-import { C } from '../tokens';
+import { C, SHADOW } from '../tokens';
 
 function chipTheme(type: Insight['type']): { color: string; bg: string; icon: string } {
   if (type === 'positive') return { color: C.green,  bg: C.greenLight,  icon: '✨' };
@@ -37,8 +37,8 @@ export function InsightChips({ transactions }: InsightChipsProps) {
               height: 36,
               width: w,
               borderRadius: 99,
-              background: C.border,
-              opacity: 0.6,
+              background: C.card,
+              opacity: 0.8,
               animation: 'pulse 1.4s ease-in-out infinite',
             }}
           />
@@ -52,25 +52,37 @@ export function InsightChips({ transactions }: InsightChipsProps) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
       {insights.map((insight) => {
-        const { color, bg, icon } = chipTheme(insight.type);
+        const { color } = chipTheme(insight.type);
         return (
           <div
             key={insight.id}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 8,
-              padding: '8px 16px',
+              gap: 10,
+              padding: '9px 16px 9px 14px',
               borderRadius: 99,
-              background: bg,
-              border: `1px solid ${color}33`,
+              background: C.card,
+              border: `1px solid ${C.border}`,
+              boxShadow: SHADOW.card,
               fontSize: 13,
               fontWeight: 500,
-              color,
-              maxWidth: 480,
+              color: C.text,
+              maxWidth: 520,
+              lineHeight: 1.4,
             }}
           >
-            <span style={{ fontSize: 15 }}>{icon}</span>
+            <span
+              aria-hidden="true"
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: '50%',
+                background: color,
+                boxShadow: `0 0 0 3px ${color}29`,
+                flexShrink: 0,
+              }}
+            />
             {insight.text}
           </div>
         );

@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { C, CAT_META } from '../tokens';
+import { C, CAT_META, FONT, ink } from '../tokens';
 import { fmt, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../utils';
 import { Card } from './shared';
+import { pageTitle, pageSub, cardTitle } from '../textStyles';
 import { BarChart, Donut } from './Charts';
 import type { AnalyticsData, PaydayEffect, Projection, Transaction } from '../types';
 
@@ -50,16 +51,16 @@ export function Analytics({ transactions: all, analytics }: AnalyticsProps) {
   }, [analytics]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }} className="fade-up">
-      <div>
-        <div style={{ fontSize: 24, fontWeight: 700 }}>Analytics</div>
-        <div style={{ fontSize: 14, color: C.textMid, marginTop: 3 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 1320 }} className="fade-up">
+      <div style={{ paddingBottom: 8 }}>
+        <div style={pageTitle}>Analytics</div>
+        <div style={pageSub}>
           Spending insights for {monthLabel}
         </div>
       </div>
 
       {analytics && (analytics.projection || analytics.payday) && (
-        <div style={{ display: 'grid', gridTemplateColumns: analytics.payday ? '1fr 1fr' : '1fr', gap: 20 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: analytics.payday ? '1fr 1fr' : '1fr', gap: 16 }}>
           {analytics.projection && (
             <ForecastCard projection={analytics.projection} usual={usual} money={money} />
           )}
@@ -68,15 +69,15 @@ export function Analytics({ transactions: all, analytics }: AnalyticsProps) {
       )}
 
       {/* Trend + Donut */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 16 }}>
         <Card>
-          <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>7-Month Trend</div>
-          <div style={{ fontSize: 13, color: C.textLight, marginBottom: 20 }}>Income vs Spending</div>
+          <div style={{ ...cardTitle, marginBottom: 4 }}>7-month trend</div>
+          <div style={{ fontSize: 13, color: C.textLight, marginBottom: 20 }}>Income vs spending</div>
           <BarChart data={monthlyData} currency={currency} />
         </Card>
 
         <Card>
-          <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Spending Mix</div>
+          <div style={{ ...cardTitle, marginBottom: 4 }}>Spending mix</div>
           <div style={{ fontSize: 13, color: C.textLight, marginBottom: 16 }}>By category</div>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20 }}>
             <Donut segments={donutSegs} size={150} currency={currency} />
@@ -101,7 +102,7 @@ export function Analytics({ transactions: all, analytics }: AnalyticsProps) {
                   }}
                 />
                 <span style={{ fontSize: 13, color: C.textMid, flex: 1 }}>{cat}</span>
-                <span style={{ fontSize: 13, fontWeight: 700 }}>{money(val)}</span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: C.text }}>{money(val)}</span>
                 <span style={{ fontSize: 12, color: C.textLight, width: 34, textAlign: 'right' }}>
                   {total > 0 ? ((val / total) * 100).toFixed(0) : 0}%
                 </span>
@@ -113,7 +114,7 @@ export function Analytics({ transactions: all, analytics }: AnalyticsProps) {
 
       {/* Horizontal bar breakdown */}
       <Card>
-        <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 20 }}>Spending by Category</div>
+        <div style={{ ...cardTitle, marginBottom: 20 }}>Spending by category</div>
         {breakdown.length === 0 ? (
           <div style={{ textAlign: 'center', fontSize: 14, color: C.textLight, padding: '32px 0' }}>
             No spending recorded this month
@@ -133,7 +134,7 @@ export function Analytics({ transactions: all, analytics }: AnalyticsProps) {
                       <span style={{ fontSize: 13, color: C.textLight }}>
                         {total > 0 ? ((val / total) * 100).toFixed(1) : 0}%
                       </span>
-                      <span style={{ fontSize: 14, fontWeight: 700, color: C.text, width: 80, textAlign: 'right' }}>
+                      <span style={{ fontSize: 14, fontWeight: 600, color: C.text, width: 90, textAlign: 'right' }}>
                         {money(val)}
                       </span>
                     </div>
@@ -145,7 +146,6 @@ export function Analytics({ transactions: all, analytics }: AnalyticsProps) {
                         width: `${(val / maxBar) * 100}%`,
                         background: meta?.color ?? C.textLight,
                         borderRadius: 99,
-                        transition: 'width 0.7s ease',
                       }}
                     />
                   </div>
@@ -176,7 +176,7 @@ function ForecastCard({ projection, usual, money }: {
 
   return (
     <Card>
-      <div style={{ fontSize: 16, fontWeight: 700 }}>
+      <div style={cardTitle}>
         {complete ? `${name} spending` : `${name} forecast`}
       </div>
       <div style={{ fontSize: 13, color: C.textLight, marginTop: 4 }}>
@@ -186,11 +186,11 @@ function ForecastCard({ projection, usual, money }: {
       </div>
 
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 18 }}>
-        <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.03em', color: C.text }}>
+        <div style={{ fontFamily: FONT.display, fontSize: 32, fontWeight: 600, letterSpacing: '-0.03em', color: C.text }}>
           {money(total)}
         </div>
         {diff !== null && Math.abs(diff) >= 1 && (
-          <div style={{ fontSize: 13, fontWeight: 600, color: over ? C.red : C.green }}>
+          <div style={{ fontSize: 13, fontWeight: 600, color: ink(over ? C.red : C.green) }}>
             {over ? '▲' : '▼'} {Math.abs(diff)}% vs your usual {money(usual!)}
           </div>
         )}
@@ -246,13 +246,13 @@ function PaydayCard({ effect, money }: { effect: PaydayEffect; money: (n: number
   const max = Math.max(effect.daily_after, effect.daily_rest) || 1;
   const pct = Math.round((effect.ratio - 1) * 100);
   const rows = [
-    { label: 'First week after payday', value: effect.daily_after, color: C.gold },
+    { label: 'First week after payday', value: effect.daily_after, color: ink(C.gold) },
     { label: 'Rest of the pay cycle', value: effect.daily_rest, color: C.textLight },
   ];
 
   return (
     <Card>
-      <div style={{ fontSize: 16, fontWeight: 700 }}>Payday effect</div>
+      <div style={cardTitle}>Payday effect</div>
       <div style={{ fontSize: 13, color: C.textLight, marginTop: 4 }}>
         Everyday spending per day, across {effect.paydays} paydays (bills and subscriptions left out)
       </div>
@@ -268,7 +268,7 @@ function PaydayCard({ effect, money }: { effect: PaydayEffect; money: (n: number
           <div key={r.label}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 6 }}>
               <span style={{ color: C.textMid }}>{r.label}</span>
-              <span style={{ fontWeight: 700, color: C.text }}>{money(r.value)} a day</span>
+              <span style={{ fontWeight: 600, color: C.text }}>{money(r.value)} a day</span>
             </div>
             <div style={{ height: 8, background: C.border, borderRadius: 99, overflow: 'hidden' }}>
               <div style={{ height: '100%', width: `${(r.value / max) * 100}%`, background: r.color, borderRadius: 99 }} />

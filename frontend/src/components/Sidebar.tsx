@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
-import { C } from '../tokens';
+import { C, FONT, SHADOW } from '../tokens';
+import { Logo } from './Logo';
+import { ThemeToggle } from './ThemeToggle';
 import { useAuth } from '../context/AuthContext';
 import type { Screen } from '../App';
 
@@ -50,6 +52,13 @@ const NAV_ITEMS: { id: Screen; label: string; icon: React.ReactNode }[] = [
   },
 ];
 
+const NAV_COLOR: Record<string, string> = {
+  dashboard: C.brand,
+  transactions: C.blue,
+  budgets: C.gold,
+  analytics: C.purple,
+};
+
 interface SidebarProps {
   active: Screen;
   onNav: (screen: Screen) => void;
@@ -85,66 +94,39 @@ export function Sidebar({ active, onNav }: SidebarProps) {
   return (
     <div
       style={{
-        width: 220,
+        width: 232,
         background: C.sidebar,
+        borderRight: `1px solid ${C.border}`,
         height: '100vh',
         display: 'flex',
         flexDirection: 'column',
-        padding: '28px 0',
+        padding: '24px 0 20px',
         flexShrink: 0,
         position: 'sticky',
         top: 0,
       }}
     >
       {/* Logo */}
-      <div style={{ padding: '0 20px 32px' }}>
-        <img src="/logo.png" alt="Clarity Finance Tracker" style={{ width: 148, height: 'auto', display: 'block' }} />
+      <div style={{ padding: '0 14px 28px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Logo size={30} fontSize={21} />
+        <ThemeToggle size={32} />
       </div>
 
       {/* Nav */}
-      <nav style={{ flex: 1, padding: '0 12px', display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <nav style={{ flex: 1, padding: '0 12px', display: 'flex', flexDirection: 'column', gap: 4 }}>
         {NAV_ITEMS.map((item) => {
           const isActive = active === item.id;
           return (
             <button
               key={item.id}
               onClick={() => onNav(item.id)}
-              onMouseEnter={(e) => {
-                if (!isActive) e.currentTarget.style.background = 'rgba(255,255,255,0.06)';
-              }}
-              onMouseLeave={(e) => {
-                if (!isActive) e.currentTarget.style.background = 'transparent';
-              }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 11,
-                padding: '11px 14px',
-                borderRadius: 11,
-                border: 'none',
-                background: isActive ? 'rgba(255,255,255,0.12)' : 'transparent',
-                color: isActive ? '#fff' : 'rgba(255,255,255,0.5)',
-                fontSize: 14,
-                fontWeight: isActive ? 600 : 500,
-                transition: 'background 0.15s, color 0.15s',
-                textAlign: 'left',
-                width: '100%',
-                cursor: 'pointer',
-              }}
+              className={`nav-item${isActive ? ' is-active' : ''}`}
+              aria-current={isActive ? 'page' : undefined}
             >
-              {item.icon}
+              <span style={{ display: 'flex', color: NAV_COLOR[item.id], opacity: isActive ? 1 : 0.8 }}>
+                {item.icon}
+              </span>
               {item.label}
-              {isActive && (
-                <div
-                  style={{
-                    marginLeft: 'auto',
-                    width: 6,
-                    height: 6,
-                    borderRadius: '50%',
-                    background: C.gold,
-                  }}
-                />
-              )}
             </button>
           );
         })}
@@ -158,50 +140,31 @@ export function Sidebar({ active, onNav }: SidebarProps) {
             style={{
               position: 'absolute',
               bottom: 'calc(100% + 8px)',
-              left: 0,
-              right: 0,
-              background: '#1a2d45',
-              borderRadius: 12,
-              padding: 8,
-              border: '1px solid rgba(255,255,255,0.12)',
-              boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
+              left: 12,
+              right: 12,
+              background: C.surface2,
+              borderRadius: 14,
+              padding: 6,
+              boxShadow: SHADOW.float,
               zIndex: 100,
             }}
           >
-            <div style={{ padding: '8px 12px', marginBottom: 4 }}>
-              <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: 11, marginBottom: 2 }}>Signed in as</div>
-              <div style={{ color: '#fff', fontSize: 12, fontWeight: 600, wordBreak: 'break-all' }}>{email}</div>
+            <div style={{ padding: '8px 12px 10px' }}>
+              <div style={{ color: C.textLight, fontSize: 11, marginBottom: 2 }}>Signed in as</div>
+              <div style={{ color: C.text, fontSize: 12, fontWeight: 600, wordBreak: 'break-all' }}>{email}</div>
             </div>
             <button
               onClick={() => { onNav('settings'); setShowMenu(false); }}
-              style={{
-                width: '100%', padding: '9px 12px', borderRadius: 8, border: 'none',
-                background: isSettings ? 'rgba(255,255,255,0.12)' : 'transparent',
-                color: 'rgba(255,255,255,0.8)', fontSize: 13, fontWeight: 500,
-                cursor: 'pointer', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 8,
-                marginBottom: 2,
-              }}
+              className="menu-item"
+              style={{ marginBottom: 2, background: isSettings ? 'var(--overlay-strong)' : undefined }}
             >
               <SettingsIcon />
               Settings
             </button>
             <button
               onClick={() => { void signOut(); setShowMenu(false); }}
-              style={{
-                width: '100%',
-                padding: '9px 12px',
-                borderRadius: 8,
-                border: 'none',
-                background: 'rgba(220,38,38,0.15)',
-                color: '#f87171',
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: 'pointer',
-                textAlign: 'left',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-              }}
+              className="menu-item is-danger"
+              style={{ fontWeight: 600 }}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -215,33 +178,22 @@ export function Sidebar({ active, onNav }: SidebarProps) {
 
         <button
           onClick={() => setShowMenu((v) => !v)}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 10,
-            padding: '12px 14px',
-            borderRadius: 11,
-            background: showMenu ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.06)',
-            border: 'none',
-            width: '100%',
-            cursor: 'pointer',
-            transition: 'background 0.15s',
-            textAlign: 'left',
-          }}
-          onMouseEnter={(e) => { if (!showMenu) e.currentTarget.style.background = 'rgba(255,255,255,0.1)'; }}
-          onMouseLeave={(e) => { if (!showMenu) e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; }}
+          className={`nav-item${showMenu ? ' is-active' : ''}`}
+          aria-expanded={showMenu}
+          style={{ padding: '10px 12px', gap: 10 }}
         >
           <div
             style={{
               width: 34,
               height: 34,
               borderRadius: '50%',
-              background: `linear-gradient(135deg,${C.brand},${C.gold})`,
+              background: `linear-gradient(135deg,${C.brandMid},${C.gold})`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: '#fff',
-              fontWeight: 700,
+              fontFamily: FONT.display,
+              fontWeight: 600,
               fontSize: 14,
               flexShrink: 0,
             }}
@@ -249,10 +201,10 @@ export function Sidebar({ active, onNav }: SidebarProps) {
             {initial}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ color: '#fff', fontSize: 13, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div style={{ color: C.text, fontSize: 13, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {displayName}
             </div>
-            <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: 11, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div style={{ color: C.textLight, fontSize: 11, fontWeight: 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {email}
             </div>
           </div>

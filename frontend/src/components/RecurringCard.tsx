@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { C, CAT_META } from '../tokens';
+import { C, CAT_META, FONT, ink } from '../tokens';
 import { fmt, fmtDate } from '../utils';
 import { Card } from './shared';
 import type { Cadence, RecurringPayment } from '../types';
@@ -37,13 +37,14 @@ export function RecurringCard({ recurring, currency }: RecurringCardProps) {
   return (
     <Card style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: 32, alignItems: 'start' }}>
       <div>
-        <div style={{ fontSize: 16, fontWeight: 700, color: C.text }}>Recurring payments</div>
+        <div style={{ fontFamily: FONT.display, fontSize: 16, fontWeight: 600, color: C.text, letterSpacing: '-0.02em' }}>Recurring payments</div>
         <div
           style={{
+            fontFamily: FONT.display,
             fontSize: 36,
             fontWeight: 700,
             letterSpacing: '-0.03em',
-            color: C.brand,
+            color: ink(C.brand),
             marginTop: 14,
             lineHeight: 1.1,
           }}
