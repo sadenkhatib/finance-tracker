@@ -66,6 +66,7 @@ BANK_CATEGORY_MAP: dict[str, str] = {
     "transportation": "Transport",
     "transport": "Transport",
     "auto & transport": "Transport",
+    "automotive": "Transport",
     "parking": "Transport",
     "public transportation": "Transport",
     "ride share": "Transport",
@@ -90,6 +91,7 @@ BANK_CATEGORY_MAP: dict[str, str] = {
     # Health
     "health & beauty": "Health",
     "health & fitness": "Health",
+    "health & wellness": "Health",
     "health": "Health",
     "haircut": "Health",
     "personal care": "Health",
@@ -359,6 +361,17 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
     ],
 }
 
+# Money moving between accounts or people: card repayments, transfers and
+# person-to-person payments. Not spending or income in any category, and checked
+# before the other keywords so "PAYMENT THANK YOU-MOBILE" isn't read as a phone bill.
+# Catching these here also means names of people paid never reach the LLM.
+_TRANSFER = re.compile(
+    r"\b(?:payment\s*-?\s*thank\s*you|thank\s*you\s*for\s*(?:your\s*)?payment|payment\s+received|"
+    r"automatic\s+payment\s*-\s*thank|credit\s+card\s+payment|card\s+ending\s+in|"
+    r"online\s+transfer|transfer\s+(?:to|from)|zelle|venmo|cash\s*app|atm\s+withdrawal)\b",
+    re.IGNORECASE,
+)
+
 _PATTERNS: dict[str, re.Pattern[str]] = {
     category: re.compile(r"\b(?:" + "|".join(re.escape(w) for w in words) + r")\b", re.IGNORECASE)
     for category, words in CATEGORY_KEYWORDS.items()
@@ -366,6 +379,8 @@ _PATTERNS: dict[str, re.Pattern[str]] = {
 
 
 def _keyword_match(description: str) -> str | None:
+    if _TRANSFER.search(description):
+        return "Other"
     for category, pattern in _PATTERNS.items():
         if pattern.search(description):
             return category

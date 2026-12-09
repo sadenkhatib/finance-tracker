@@ -36,6 +36,7 @@ def no_gemini(monkeypatch: pytest.MonkeyPatch) -> None:
         ("CVS/PHARMACY #04471", "CVS Pharmacy"),
         ("WHOLEFDS MKT #10234", "Wholefds Market"),
         ("AMAZON MKTPL*2K4L19", "Amazon Marketplace"),
+        ("WWW COSTCO COM", "Costco"),
     ],
 )
 def test_normalise_merchant(raw: str, expected: str) -> None:
@@ -47,7 +48,7 @@ def test_same_merchant_shares_a_key() -> None:
 
 
 def test_layers_run_in_order() -> None:
-    descriptions = ["CORNER PHARMACY", "CORNER PHARMACY", "MYSTERY CO", "ACME PAYROLL", "VENMO"]
+    descriptions = ["CORNER PHARMACY", "CORNER PHARMACY", "MYSTERY CO", "ACME PAYROLL", "QWERTY LABS"]
     decisions = categorise_transactions(
         descriptions,
         amounts=[-10, -10, -5, 2000, 50],
@@ -129,3 +130,32 @@ def test_llm_is_skipped_when_switched_off(monkeypatch: pytest.MonkeyPatch) -> No
     on = categorise_transactions(["ZXQV HOLDINGS 4471"], amounts=[-12.0])
     assert len(calls) == 1
     assert on[0].category == "Dining"
+
+
+@pytest.mark.parametrize(
+    "description",
+    [
+        "Payment Thank You-Mobile",
+        "AUTOMATIC PAYMENT - THANK",
+        "Zelle payment to JOHN SMITH JPM99abc12",
+        "ONLINE TRANSFER TO CHK ...1234",
+        "Payment to Chase card ending in 1234 11/02",
+        "VENMO PAYMENT 1023456789",
+    ],
+)
+def test_transfers_and_card_payments_are_other(description: str) -> None:
+    decision = categorise_transactions([description], amounts=[100.0], use_llm=False)[0]
+    assert (decision.category, decision.source) == ("Other", "keyword")
+
+
+def test_bills_are_still_utilities() -> None:
+    for d in ["SPECTRUM INTERNET AUTOPAY", "VERIZON WIRELESS AUTOPAY"]:
+        decision = categorise_transactions([d], amounts=[-80.0], use_llm=False)[0]
+        assert decision.category == "Utilities"
+
+
+def test_chase_health_and_wellness_label() -> None:
+    decision = categorise_transactions(
+        ["WALGREENS #1234"], bank_categories=["Health & Wellness"], use_llm=False
+    )[0]
+    assert decision.category == "Health"
