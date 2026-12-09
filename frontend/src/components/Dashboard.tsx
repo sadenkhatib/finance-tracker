@@ -1,6 +1,6 @@
 import { C, CAT_META, FONT, ink } from '../tokens';
 import { Icon } from './Icon';
-import { fmt, fmtDate, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../utils';
+import { fmt, fmtDate, isIncome, isInMonth, isSpending, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../utils';
 import { Card, Badge, StatCard, EmptyState, UploadButton } from './shared';
 import { pageTitle, cardTitle } from '../textStyles';
 import { BarChart, Donut } from './Charts';
@@ -31,13 +31,13 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
   const month = latestMonth(transactions);
   const money = (n: number) => fmt(n, currency);
   const monthlyTxs = transactions.filter((t) => isInMonth(t.date, month));
-  const income  = monthlyTxs.filter((t) => t.amount > 0).reduce((s, t) => s + t.amount, 0);
-  const expense = monthlyTxs.filter((t) => t.amount < 0).reduce((s, t) => s + Math.abs(t.amount), 0);
+  const income  = monthlyTxs.filter(isIncome).reduce((s, t) => s + t.amount, 0);
+  const expense = monthlyTxs.filter(isSpending).reduce((s, t) => s + Math.abs(t.amount), 0);
   const balance = transactions.reduce((s, t) => s + t.amount, 0);
   const savings = income - expense;
 
   const byCat: Record<string, number> = {};
-  monthlyTxs.filter((t) => t.amount < 0).forEach((t) => {
+  monthlyTxs.filter(isSpending).forEach((t) => {
     byCat[t.category] = (byCat[t.category] ?? 0) + Math.abs(t.amount);
   });
   const catBreakdown = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5);

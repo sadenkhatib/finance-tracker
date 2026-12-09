@@ -1,4 +1,10 @@
-import type { Transaction, MonthlyDataPoint } from './types';
+import type { Category, Transaction, MonthlyDataPoint } from './types';
+
+/* Same rules as the backend (analytics.py): transfers and fees ("Other") aren't spending,
+   and only money tagged Income counts as income, so refunds don't inflate it. */
+const NON_SPENDING: ReadonlySet<Category> = new Set<Category>(['Income', 'Other']);
+export const isSpending = (t: Transaction): boolean => t.amount < 0 && !NON_SPENDING.has(t.category);
+export const isIncome = (t: Transaction): boolean => t.amount > 0 && t.category === 'Income';
 
 export const fmt = (n: number, currency = 'USD') =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(n);
@@ -65,8 +71,8 @@ export function groupByMonth(transactions: Transaction[], anchor: string): Month
   transactions.forEach((tx) => {
     const entry = monthMap[monthKey(tx.date)];
     if (!entry) return;
-    if (tx.amount > 0) entry.income += tx.amount;
-    else entry.expense += Math.abs(tx.amount);
+    if (isIncome(tx)) entry.income += tx.amount;
+    else if (isSpending(tx)) entry.expense += Math.abs(tx.amount);
   });
 
   return Object.entries(monthMap)

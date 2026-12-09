@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Icon } from '../Icon';
 import { C, CAT_META, FONT, ink } from '../../tokens';
-import { fmt, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../../utils';
+import { fmt, isInMonth, isSpending, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../../utils';
 import { Card } from '../shared';
 import { cardTitle } from '../../textStyles';
 import { BarChart, Donut } from '../Charts';
@@ -26,7 +26,7 @@ export function Overview({ transactions: all, analytics }: OverviewProps) {
   const { breakdown, total } = useMemo(() => {
     const byCat: Record<string, number> = {};
     transactions
-      .filter((t) => isInMonth(t.date, month) && t.amount < 0)
+      .filter((t) => isInMonth(t.date, month) && isSpending(t))
       .forEach((t) => {
         byCat[t.category] = (byCat[t.category] ?? 0) + Math.abs(t.amount);
       });

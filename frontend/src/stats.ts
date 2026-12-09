@@ -1,5 +1,5 @@
 import type { Category, MonthTotal, Transaction } from './types';
-import { monthKey } from './utils';
+import { isSpending, monthKey } from './utils';
 
 /** Time windows offered on the Statistics tabs. */
 export type Range = '3m' | '6m' | '1y' | 'all';
@@ -12,8 +12,7 @@ export const RANGES: { id: Range; label: string; months: number | null }[] = [
 
 /** Same rule as backend/analytics.py `_NON_SPENDING`: income and
  *  transfers/fees ("Other") don't count as spending. */
-const NON_SPENDING: ReadonlySet<Category> = new Set<Category>(['Income', 'Other']);
-export const isSpending = (t: Transaction) => t.amount < 0 && !NON_SPENDING.has(t.category);
+export { isIncome, isSpending } from './utils';
 
 /** "YYYY-MM" keys ending at `anchor`. `months` null = from `first` onwards. */
 export function monthKeys(anchor: string, months: number | null, first: string): string[] {
