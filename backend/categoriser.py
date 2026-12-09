@@ -2,7 +2,7 @@ import json
 import os
 import re
 
-from backend.corrections import load_corrections
+from backend.mapper import merchant_key
 
 # Categories match CLAUDE.md exactly.
 # Patterns use fragments, never full merchant names.
@@ -127,16 +127,19 @@ def categorise_batch(
     descriptions: list[str],
     corrections: dict[str, str] | None = None,
 ) -> list[str]:
-    """3-layer pipeline: corrections → keyword regex → Gemini batch (≤20 at a time)."""
-    if corrections is None:
-        corrections = load_corrections()
+    """3-layer pipeline: corrections → keyword regex → Gemini batch (≤20 at a time).
+
+    `corrections` maps merchant_key(description) → category for the current user.
+    """
+    corrections = corrections or {}
 
     results: dict[str, str] = {}
     unmatched: list[str] = []
 
     for desc in descriptions:
-        if desc.lower() in corrections:
-            results[desc] = corrections[desc.lower()]
+        key = merchant_key(desc)
+        if key in corrections:
+            results[desc] = corrections[key]
         elif (match := _keyword_match(desc)) is not None:
             results[desc] = match
         elif desc not in results:

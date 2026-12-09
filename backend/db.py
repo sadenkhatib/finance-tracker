@@ -1,0 +1,77 @@
+"""Supabase access and request authentication.
+
+Every data route depends on `get_user`, which verifies the caller's Supabase
+access token and returns a client that acts as that user, so Postgres
+row-level security limits every query to the caller's own rows.
+"""
+
+import os
+from dataclasses import dataclass
+from functools import lru_cache
+
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from supabase import Client, ClientOptions, create_client
+
+_bearer = HTTPBearer(auto_error=False)
+
+
+def _env(name: str, fallback: str) -> str:
+    value = os.environ.get(name) or os.environ.get(fallback)
+    if not value:
+        raise RuntimeError(f"Missing environment variable {name} (or {fallback})")
+    return value
+
+
+def supabase_url() -> str:
+    return _env("SUPABASE_URL", "VITE_SUPABASE_URL")
+
+
+def supabase_anon_key() -> str:
+    return _env("SUPABASE_ANON_KEY", "VITE_SUPABASE_ANON_KEY")
+
+
+@lru_cache(maxsize=1)
+def _auth_client() -> Client:
+    return create_client(supabase_url(), supabase_anon_key())
+
+
+@dataclass(frozen=True)
+class UserContext:
+    id: str
+    db: Client
+
+
+def _unauthorised(detail: str) -> HTTPException:
+    return HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail=detail,
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+
+
+def get_user(
+    creds: HTTPAuthorizationCredentials | None = Depends(_bearer),
+) -> UserContext:
+    if creds is None or not creds.credentials:
+        raise _unauthorised("Not signed in.")
+
+    token = creds.credentials
+    try:
+        response = _auth_client().auth.get_user(token)
+    except Exception as exc:
+        raise _unauthorised("Session expired or invalid. Please sign in again.") from exc
+
+    if response is None or response.user is None:
+        raise _unauthorised("Session expired or invalid. Please sign in again.")
+
+    db = create_client(
+        supabase_url(),
+        supabase_anon_key(),
+        options=ClientOptions(
+            headers={"Authorization": f"Bearer {token}"},
+            auto_refresh_token=False,
+            persist_session=False,
+        ),
+    )
+    return UserContext(id=response.user.id, db=db)

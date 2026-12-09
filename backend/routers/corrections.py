@@ -1,40 +1,26 @@
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
+from typing import Annotated
 
-from backend.corrections import save_correction, VALID_CATEGORIES
-from backend.routers.transactions import _store
+from fastapi import APIRouter, Depends, HTTPException
+
+from backend import repository
+from backend.corrections import VALID_CATEGORIES
+from backend.db import UserContext, get_user
+from backend.models import CorrectionRequest, CorrectionResult
 
 router = APIRouter(prefix="/corrections", tags=["corrections"])
 
-CATEGORIES = list(VALID_CATEGORIES)
 
-
-class CorrectionRequest(BaseModel):
-    transaction_id: str
-    category: str
-
-
-@router.post("")
-def post_correction(body: CorrectionRequest) -> dict[str, str]:
-    if body.category not in VALID_CATEGORIES:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Invalid category '{body.category}'. Valid: {sorted(VALID_CATEGORIES)}",
-        )
-
-    tx = _store.get(body.transaction_id)
-    if tx is None:
+@router.post("", response_model=CorrectionResult)
+def post_correction(
+    user: Annotated[UserContext, Depends(get_user)],
+    body: CorrectionRequest,
+) -> CorrectionResult:
+    updated_ids = repository.apply_correction(user, body.transaction_id, body.category)
+    if updated_ids is None:
         raise HTTPException(status_code=404, detail="Transaction not found.")
-
-    save_correction(tx.description, body.category)
-
-    tx.category = body.category
-    tx.corrected = True
-    _store[body.transaction_id] = tx
-
-    return {"status": "ok", "transaction_id": body.transaction_id, "category": body.category}
+    return CorrectionResult(category=body.category, updated_ids=updated_ids)
 
 
 @router.get("/categories")
 def get_categories() -> list[str]:
-    return sorted(CATEGORIES)
+    return sorted(VALID_CATEGORIES)

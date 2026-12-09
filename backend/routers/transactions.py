@@ -1,65 +1,31 @@
 import io
-import re
 import uuid
 from typing import Annotated
 
 import pandas as pd
-from fastapi import APIRouter, HTTPException, UploadFile, File
+from fastapi import APIRouter, Depends, File, HTTPException, Response, UploadFile, status
+from starlette.concurrency import run_in_threadpool
 
+from backend import repository
+from backend.db import UserContext, get_user
 from backend.mapper import map_csv
-from backend.categoriser import categorise_batch
-from backend.corrections import load_corrections
-from backend.models import Transaction
+from backend.models import NewTransaction, Transaction
 
 router = APIRouter(prefix="/transactions", tags=["transactions"])
 
-# In-memory store — keyed by transaction id
-_store: dict[str, Transaction] = {}
+CurrentUser = Annotated[UserContext, Depends(get_user)]
 
 
-def _derive_merchant(description: str) -> str:
-    """Extract a clean merchant name from a raw transaction description."""
-    cleaned = re.sub(r"\b\d{4,}\b", "", description)
-    cleaned = re.sub(r"[*#/\\|]", " ", cleaned)
-    cleaned = re.sub(r"\s+", " ", cleaned).strip()
-    parts = cleaned.split()
-    return " ".join(parts[:4]).title() if parts else description[:40].title()
-
-
-def _df_to_transactions(df: pd.DataFrame, corrections: dict[str, str]) -> list[Transaction]:
-    descriptions = df["Description"].fillna("").tolist()
-    categories = categorise_batch(descriptions, corrections)
-
-    transactions: list[Transaction] = []
-    for idx, (_, row) in enumerate(df.iterrows()):
-        desc = str(row.get("Description", "") or "")
-        amount_raw: float = float(row.get("Amount", 0.0))
-        tx_type: str = str(row.get("Transaction Type", "debit")).lower()
-        amount = amount_raw if tx_type == "credit" else -abs(amount_raw)
-
-        date_val = row.get("Date")
-        date_str = (
-            date_val.strftime("%Y-%m-%d")
-            if pd.notna(date_val) and hasattr(date_val, "strftime")
-            else str(date_val)
-        )
-
-        transactions.append(
-            Transaction(
-                id=str(uuid.uuid4()),
-                date=date_str,
-                description=desc,
-                amount=amount,
-                category=categories[idx],
-                corrected=desc.lower() in corrections,
-                merchant=_derive_merchant(desc),
-            )
-        )
-    return transactions
+@router.get("", response_model=list[Transaction])
+def get_transactions(user: CurrentUser) -> list[Transaction]:
+    return repository.list_transactions(user)
 
 
 @router.post("/upload", response_model=list[Transaction])
-async def upload_csv(file: Annotated[UploadFile, File(description="Bank CSV export")]) -> list[Transaction]:
+async def upload_csv(
+    user: CurrentUser,
+    file: Annotated[UploadFile, File(description="Bank CSV export")],
+) -> list[Transaction]:
     if not file.filename or not file.filename.lower().endswith(".csv"):
         raise HTTPException(status_code=400, detail="Only CSV files are accepted.")
 
@@ -70,23 +36,23 @@ async def upload_csv(file: Annotated[UploadFile, File(description="Bank CSV expo
         raise HTTPException(status_code=422, detail=f"Could not parse CSV: {exc}") from exc
 
     df, _mapping, warnings = map_csv(df)
-
-    if "Description" not in df.columns or "Amount" not in df.columns:
+    if not {"Date", "Description", "Amount"}.issubset(df.columns):
         raise HTTPException(
             status_code=422,
-            detail=f"CSV is missing required columns. Warnings: {warnings}",
+            detail=f"CSV is missing required columns. {' '.join(warnings)}",
         )
 
-    corrections = load_corrections()
-    transactions = _df_to_transactions(df.reset_index(drop=True), corrections)
-
-    _store.clear()
-    for tx in transactions:
-        _store[tx.id] = tx
-
-    return transactions
+    added, _skipped = await run_in_threadpool(repository.import_transactions, user, df)
+    return added
 
 
-@router.get("", response_model=list[Transaction])
-def get_transactions() -> list[Transaction]:
-    return list(_store.values())
+@router.post("", response_model=Transaction, status_code=status.HTTP_201_CREATED)
+def create_transaction(user: CurrentUser, body: NewTransaction) -> Transaction:
+    return repository.create_transaction(user, body)
+
+
+@router.delete("/{transaction_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_transaction(user: CurrentUser, transaction_id: uuid.UUID) -> Response:
+    if not repository.delete_transaction(user, str(transaction_id)):
+        raise HTTPException(status_code=404, detail="Transaction not found.")
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

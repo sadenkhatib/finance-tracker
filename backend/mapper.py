@@ -1,6 +1,20 @@
 import re
 import pandas as pd
 
+
+def derive_merchant(description: str) -> str:
+    """Extract a readable merchant name from a raw transaction description."""
+    cleaned = re.sub(r"\b\d{4,}\b", "", description)
+    cleaned = re.sub(r"[*#/\\|]", " ", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    parts = cleaned.split()
+    return " ".join(parts[:4]).title() if parts else description[:40].title()
+
+
+def merchant_key(description: str) -> str:
+    """Stable lookup key for corrections and the merchant cache."""
+    return derive_merchant(description).lower()
+
 COLUMN_ALIASES = {
     "date": [
         "date", "transaction date", "posting date", "trans date", "value date",
