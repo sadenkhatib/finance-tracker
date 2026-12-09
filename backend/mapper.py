@@ -122,6 +122,9 @@ def _clean_tokens(description: str) -> list[str]:
     text = _LEADING_NOISE.sub("", description.strip())
     text = _PROCESSOR_PREFIX.sub("", text)
     text = text.replace("*", " * ").replace("/", " / ").replace("#", " #")
+    # Web addresses written with spaces instead of dots: "WWW COSTCO COM" → "COSTCO"
+    text = re.sub(r"^WWW\s+", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s+(?:COM|NET|ORG)\b", "", text, flags=re.IGNORECASE)
 
     kept: list[str] = []
     after_star = False
