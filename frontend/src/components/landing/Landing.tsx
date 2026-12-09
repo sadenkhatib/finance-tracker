@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Logo } from '../Logo';
-import { Icon } from '../Icon';
 import { ThemeToggle } from '../ThemeToggle';
+import { useTheme } from '../../theme';
 import { CAT_META, C, FONT, ink } from '../../tokens';
 import type { Category } from '../../types';
 import './landing.css';
@@ -11,6 +11,8 @@ const REPO_URL = 'https://github.com/sadenkhatib/finance-tracker';
 interface Props {
   onSignIn: () => void;
   onSignUp: () => void;
+  /** Opens the app on sample data, no account needed. */
+  onDemo: () => void;
 }
 
 /* ── Static content ───────────────────────────────────────────── */
@@ -70,78 +72,34 @@ const Plus = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
 );
 
-/** A static, theme-aware rendering of the real dashboard, used as the hero visual. */
+/** Real screenshots of the demo, in a laptop and a phone, swapped with the theme. */
 function HeroPreview() {
-  const bars = [
-    { m: 'Oct', i: 62, s: 48 }, { m: 'Nov', i: 60, s: 55 }, { m: 'Dec', i: 66, s: 74 },
-    { m: 'Jan', i: 61, s: 51 }, { m: 'Feb', i: 63, s: 44 }, { m: 'Mar', i: 64, s: 58 },
-  ];
-  const rows: { m: string; cat: Category; amt: string }[] = [
-    { m: 'Whole Foods', cat: 'Groceries', amt: '−$84.32' },
-    { m: 'Uber', cat: 'Transport', amt: '−$18.40' },
-    { m: 'Payroll', cat: 'Income', amt: '+$2,875.00' },
-  ];
+  const [theme] = useTheme();
   return (
-    <div style={{ position: 'relative' }} aria-hidden="true">
-      <div className="lp-surface" style={{ padding: 22, borderRadius: 22, boxShadow: 'var(--shadow-float)' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0,1fr))', gap: 12 }}>
-          {[
-            { l: 'Net balance', v: '$6,328', d: C.brand },
-            { l: 'Spent in March', v: '$1,598', d: C.red },
-            { l: 'Saved', v: '$1,426', d: C.gold },
-          ].map((s) => (
-            <div key={s.l} style={{ background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 14, padding: '14px 14px 12px' }}>
-              <div style={{ fontSize: 11, color: 'var(--text-light)', display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span style={{ width: 6, height: 6, borderRadius: 99, background: s.d }} />{s.l}
-              </div>
-              <div style={{ fontFamily: FONT.display, fontSize: 21, fontWeight: 600, letterSpacing: '-0.03em', marginTop: 6 }}>{s.v}</div>
-            </div>
-          ))}
+    <div className="dv" aria-label="Clarity on a laptop and a phone, showing the dashboard with sample data" role="img">
+      <div className="dv-stage">
+      <div className="dv-laptop">
+        <div className="dv-lid">
+          <img
+            src={`/previews/laptop-${theme}.webp`}
+            width={1440}
+            height={900}
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+          />
         </div>
-
-        <div style={{ marginTop: 12, background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 14, padding: '16px 16px 12px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--text-mid)' }}>
-            <span style={{ fontWeight: 600, color: 'var(--text)' }}>Income vs spending</span>
-            <span>6 months</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', height: 96, marginTop: 14, gap: 10 }}>
-            {bars.map((b) => (
-              <div key={b.m} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-                <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 80 }}>
-                  <span style={{ width: 9, height: `${b.i}px`, borderRadius: 4, background: C.blue }} />
-                  <span style={{ width: 9, height: `${b.s}px`, borderRadius: 4, background: C.red, opacity: 0.85 }} />
-                </div>
-                <span style={{ fontSize: 10, color: 'var(--text-light)' }}>{b.m}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div style={{ marginTop: 12, background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 14, padding: '6px 16px' }}>
-          {rows.map((r, i) => (
-            <div key={r.m} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderTop: i ? '1px solid var(--border)' : 'none' }}>
-              <span style={{ width: 28, height: 28, borderRadius: 9, background: `${CAT_META[r.cat].color}1f`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Icon name={CAT_META[r.cat].icon} size={15} color={ink(CAT_META[r.cat].color)} />
-              </span>
-              <span style={{ fontSize: 13, fontWeight: 600, flex: 1 }}>{r.m}</span>
-              <CatPill cat={r.cat} />
-              <span style={{ fontFamily: FONT.display, fontSize: 13, fontWeight: 600, width: 84, textAlign: 'right', color: r.amt.startsWith('+') ? C.green : 'var(--text)' }}>{r.amt}</span>
-            </div>
-          ))}
-        </div>
+        <div className="dv-base" />
+      </div>
+      <div className="dv-phone">
+        <img src={`/previews/phone-${theme}.webp`} width={390} height={844} alt="" loading="lazy" decoding="async" />
+      </div>
       </div>
 
-      {/* Floating insight chip, layered above the card */}
-      <div
-        className="lp-surface"
-        style={{
-          position: 'absolute', left: -28, bottom: -26, padding: '12px 16px', borderRadius: 14,
-          display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, fontWeight: 500,
-          boxShadow: 'var(--shadow-float)', maxWidth: 300,
-        }}
-      >
+      {/* Floating insight chip, layered above the devices */}
+      <div className="lp-surface dv-chip">
         <span style={{ width: 8, height: 8, borderRadius: 99, background: C.amber, flexShrink: 0 }} />
-        You spend 85% more per day in the week after payday
+        You spend 48% more per day in the week after payday
       </div>
     </div>
   );
@@ -149,7 +107,7 @@ function HeroPreview() {
 
 /* ── Page ─────────────────────────────────────────────────────── */
 
-export function Landing({ onSignIn, onSignUp }: Props) {
+export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
 
@@ -194,7 +152,7 @@ export function Landing({ onSignIn, onSignUp }: Props) {
               </p>
               <div className="lp-ctas">
                 <button type="button" className="btn btn-primary" onClick={onSignUp}>Create a free account</button>
-                <a className="btn btn-secondary" href="#how" style={{ textDecoration: 'none' }}>See how it works</a>
+                <button type="button" className="btn btn-secondary" onClick={onDemo}>Try the demo</button>
               </div>
               <p className="lp-banks">
                 <strong>No bank login needed.</strong> Works with exports from Chase, Monzo, Revolut, Amex,
@@ -380,7 +338,7 @@ export function Landing({ onSignIn, onSignUp }: Props) {
             <p className="lp-sub" style={{ margin: '16px auto 0' }}>Create an account, upload one CSV, and the dashboard fills itself in.</p>
             <div className="lp-ctas" style={{ justifyContent: 'center' }}>
               <button type="button" className="btn btn-primary" onClick={onSignUp}>Create a free account</button>
-              <button type="button" className="btn btn-secondary" onClick={onSignIn}>I already have one</button>
+              <button type="button" className="btn btn-secondary" onClick={onDemo}>Try the demo first</button>
             </div>
           </div>
         </section>
@@ -406,6 +364,7 @@ export function Landing({ onSignIn, onSignUp }: Props) {
               <h4>Account</h4>
               <button type="button" className="lp-foot-link" onClick={onSignIn}>Sign in</button>
               <button type="button" className="lp-foot-link" onClick={onSignUp}>Create an account</button>
+              <button type="button" className="lp-foot-link" onClick={onDemo}>Try the demo</button>
               <a href={REPO_URL} target="_blank" rel="noreferrer">Source on GitHub</a>
             </div>
           </div>
