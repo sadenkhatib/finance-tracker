@@ -1,12 +1,43 @@
-import type { Transaction, Insight, CorrectionPayload } from '../types';
+import { supabase } from '../lib/supabase';
+import type {
+  Transaction,
+  Insight,
+  CorrectionPayload,
+  CorrectionResult,
+  NewTransaction,
+  Budget,
+  Category,
+} from '../types';
 
-const BASE = 'http://localhost:8000';
+const BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, init);
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+async function authHeaders(): Promise<Record<string, string>> {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+async function errorMessage(res: Response): Promise<string> {
+  try {
+    const body = (await res.json()) as { detail?: unknown };
+    if (typeof body.detail === 'string') return body.detail;
+  } catch { /* not JSON */ }
+  return `${res.status} ${res.statusText}`;
+}
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = { ...(await authHeaders()), ...(init.headers as Record<string, string> | undefined) };
+  const res = await fetch(`${BASE}${path}`, { ...init, headers });
+  if (!res.ok) throw new Error(await errorMessage(res));
+  if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
 }
+
+const json = (method: string, body: unknown): RequestInit => ({
+  method,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+});
 
 export const api = {
   getTransactions: (): Promise<Transaction[]> =>
@@ -18,13 +49,21 @@ export const api = {
     return request<Transaction[]>('/transactions/upload', { method: 'POST', body: form });
   },
 
-  postCorrection: (payload: CorrectionPayload): Promise<void> =>
-    request<void>('/corrections', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    }),
+  createTransaction: (tx: NewTransaction): Promise<Transaction> =>
+    request<Transaction>('/transactions', json('POST', tx)),
+
+  deleteTransaction: (id: string): Promise<void> =>
+    request<void>(`/transactions/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+
+  postCorrection: (payload: CorrectionPayload): Promise<CorrectionResult> =>
+    request<CorrectionResult>('/corrections', json('POST', payload)),
 
   getInsights: (): Promise<Insight[]> =>
     request<Insight[]>('/insights'),
+
+  getBudgets: (): Promise<Budget[]> =>
+    request<Budget[]>('/budgets'),
+
+  putBudget: (category: Category, limit: number): Promise<Budget> =>
+    request<Budget>(`/budgets/${encodeURIComponent(category)}`, json('PUT', { limit })),
 };

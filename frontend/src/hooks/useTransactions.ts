@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { api } from '../api/client';
-import type { Transaction, Category } from '../types';
+import type { Transaction, Category, NewTransaction } from '../types';
 
 export interface UseTransactionsReturn {
   transactions: Transaction[];
@@ -8,70 +8,88 @@ export interface UseTransactionsReturn {
   uploading: boolean;
   error: string | null;
   uploadError: string | null;
+  actionError: string | null;
   refresh: () => Promise<void>;
   uploadCSV: (file: File) => Promise<void>;
   correctCategory: (id: string, category: Category) => Promise<void>;
-  addTransaction: (tx: Omit<Transaction, 'id' | 'corrected'>) => void;
-  removeTransaction: (id: string) => void;
+  addTransaction: (tx: NewTransaction) => Promise<void>;
+  removeTransaction: (id: string) => Promise<void>;
 }
 
-export function useTransactions(): UseTransactionsReturn {
+const message = (e: unknown, fallback: string): string =>
+  e instanceof Error ? e.message : fallback;
+
+/** Loads and mutates the signed-in user's transactions. Pass null when signed out. */
+export function useTransactions(userId: string | null): UseTransactionsReturn {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
+    if (!userId) return;
     setLoading(true);
     setError(null);
     try {
-      const data = await api.getTransactions();
-      setTransactions(data);
+      setTransactions(await api.getTransactions());
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Failed to load transactions');
+      setError(message(e, 'Failed to load transactions'));
       setTransactions([]);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [userId]);
 
   useEffect(() => {
-    refresh();
-  }, [refresh]);
+    if (userId) {
+      void refresh();
+    } else {
+      setTransactions([]);
+      setLoading(false);
+    }
+  }, [userId, refresh]);
 
   const uploadCSV = async (file: File): Promise<void> => {
     setUploading(true);
     setUploadError(null);
     try {
-      const newTxs = await api.uploadCSV(file);
-      setTransactions((prev) => {
-        const existingIds = new Set(prev.map((t) => t.id));
-        return [...newTxs.filter((t) => !existingIds.has(t.id)), ...prev];
-      });
+      const added = await api.uploadCSV(file);
+      setTransactions((prev) => [...added, ...prev]);
     } catch (e) {
-      setUploadError(e instanceof Error ? e.message : 'Upload failed');
+      setUploadError(message(e, 'Upload failed'));
     } finally {
       setUploading(false);
     }
   };
 
   const correctCategory = async (id: string, category: Category): Promise<void> => {
-    await api.postCorrection({ transaction_id: id, category });
+    const { updated_ids } = await api.postCorrection({ transaction_id: id, category });
+    const changed = new Set(updated_ids);
     setTransactions((prev) =>
-      prev.map((tx) => (tx.id === id ? { ...tx, category, corrected: true } : tx))
+      prev.map((tx) => (changed.has(tx.id) ? { ...tx, category, corrected: true } : tx))
     );
   };
 
-  const addTransaction = (tx: Omit<Transaction, 'id' | 'corrected'>): void => {
-    setTransactions((prev) => [
-      { ...tx, id: crypto.randomUUID(), corrected: false },
-      ...prev,
-    ]);
+  const addTransaction = async (tx: NewTransaction): Promise<void> => {
+    setActionError(null);
+    try {
+      const created = await api.createTransaction(tx);
+      setTransactions((prev) => [created, ...prev]);
+    } catch (e) {
+      setActionError(message(e, 'Could not save the transaction'));
+    }
   };
 
-  const removeTransaction = (id: string): void => {
-    setTransactions((prev) => prev.filter((tx) => tx.id !== id));
+  const removeTransaction = async (id: string): Promise<void> => {
+    setActionError(null);
+    try {
+      await api.deleteTransaction(id);
+      setTransactions((prev) => prev.filter((tx) => tx.id !== id));
+    } catch (e) {
+      setActionError(message(e, 'Could not delete the transaction'));
+    }
   };
 
   return {
@@ -80,6 +98,7 @@ export function useTransactions(): UseTransactionsReturn {
     uploading,
     error,
     uploadError,
+    actionError,
     refresh,
     uploadCSV,
     correctCategory,

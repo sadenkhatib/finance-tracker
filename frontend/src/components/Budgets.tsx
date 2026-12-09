@@ -1,16 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { api } from '../api/client';
 import { C, CAT_META } from '../tokens';
 import { fmt, isCurrentMonth } from '../utils';
 import { Card, StatCard, Badge } from './shared';
-import type { Transaction, Category } from '../types';
+import type { Transaction, Category, Budget } from '../types';
 
-interface BudgetConfig {
-  category: Category;
-  limit: number;
-}
+type BudgetConfig = Budget;
 
-const STORAGE_KEY = 'clarity_budgets';
-
+// Defaults shown until the user saves their own limit for a category.
 const FALLBACK_BUDGETS: BudgetConfig[] = [
   { category: 'Dining',        limit: 400  },
   { category: 'Entertainment', limit: 150  },
@@ -22,16 +19,9 @@ const FALLBACK_BUDGETS: BudgetConfig[] = [
   { category: 'Subscriptions', limit: 100  },
 ];
 
-function loadBudgets(): BudgetConfig[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as BudgetConfig[];
-  } catch { /* ignore */ }
-  return FALLBACK_BUDGETS;
-}
-
-function saveBudgets(budgets: BudgetConfig[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(budgets));
+function mergeSaved(saved: BudgetConfig[]): BudgetConfig[] {
+  const byCategory = new Map(saved.map((b) => [b.category, b.limit]));
+  return FALLBACK_BUDGETS.map((b) => ({ ...b, limit: byCategory.get(b.category) ?? b.limit }));
 }
 
 interface BudgetsProps {
@@ -39,9 +29,17 @@ interface BudgetsProps {
 }
 
 export function Budgets({ transactions }: BudgetsProps) {
-  const [configs, setConfigs] = useState<BudgetConfig[]>(loadBudgets);
+  const [configs, setConfigs] = useState<BudgetConfig[]>(FALLBACK_BUDGETS);
   const [editing, setEditing] = useState<Category | null>(null);
   const [draft, setDraft] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    api.getBudgets()
+      .then((saved) => { if (active) setConfigs(mergeSaved(saved)); })
+      .catch(() => { /* keep defaults if the API is unreachable */ });
+    return () => { active = false; };
+  }, []);
 
   const budgets = useMemo(() => {
     const monthlyTxs = transactions.filter((t) => isCurrentMonth(t.date) && t.amount < 0);
@@ -71,9 +69,9 @@ export function Budgets({ transactions }: BudgetsProps) {
   const saveEdit = (cat: Category) => {
     const val = parseFloat(draft);
     if (!isNaN(val) && val >= 0) {
-      const updated = configs.map((c) => c.category === cat ? { ...c, limit: val } : c);
-      setConfigs(updated);
-      saveBudgets(updated);
+      const previous = configs;
+      setConfigs(configs.map((c) => c.category === cat ? { ...c, limit: val } : c));
+      api.putBudget(cat, val).catch(() => setConfigs(previous));
     }
     setEditing(null);
   };

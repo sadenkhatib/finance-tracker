@@ -93,7 +93,7 @@ export function Dashboard({ transactions, onAdd, onUpload, uploading, onViewAll 
       </div>
 
       {/* Insight chips */}
-      <InsightChips />
+      <InsightChips transactions={transactions} />
 
       {/* Stat cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16 }}>

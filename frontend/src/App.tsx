@@ -10,7 +10,7 @@ import { Settings } from './components/Settings';
 import { AddModal } from './components/AddModal';
 import { useTransactions } from './hooks/useTransactions';
 import { C } from './tokens';
-import type { Transaction } from './types';
+import type { NewTransaction } from './types';
 
 export type Screen = 'dashboard' | 'transactions' | 'budgets' | 'analytics' | 'settings';
 
@@ -87,20 +87,21 @@ function AppShell() {
     uploading,
     error,
     uploadError,
+    actionError,
     refresh,
     uploadCSV,
     correctCategory,
     addTransaction,
     removeTransaction,
-  } = useTransactions();
+  } = useTransactions(user?.id ?? null);
 
   const navigate = (s: Screen) => {
     setScreen(s);
     localStorage.setItem('clarity_screen', s);
   };
 
-  const handleSave = (tx: Omit<Transaction, 'id' | 'corrected'>) => {
-    addTransaction(tx);
+  const handleSave = async (tx: NewTransaction) => {
+    await addTransaction(tx);
     setShowAdd(false);
   };
 
@@ -127,6 +128,13 @@ function AppShell() {
                 color={C.red}
                 bg={C.redLight}
                 onRetry={refresh}
+              />
+            )}
+            {actionError && (
+              <Banner
+                message={`⚠️ ${actionError}`}
+                color={C.red}
+                bg={C.redLight}
               />
             )}
             {uploadError && (

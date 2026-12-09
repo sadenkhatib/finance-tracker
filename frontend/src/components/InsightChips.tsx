@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { api } from '../api/client';
-import type { Insight } from '../types';
+import type { Insight, Transaction } from '../types';
 import { C } from '../tokens';
 
 function chipTheme(type: Insight['type']): { color: string; bg: string; icon: string } {
@@ -9,16 +9,23 @@ function chipTheme(type: Insight['type']): { color: string; bg: string; icon: st
   return                          { color: C.blue,   bg: C.blueLight,   icon: '💡' };
 }
 
-export function InsightChips() {
+interface InsightChipsProps {
+  /** Insights are re-fetched whenever this list changes (upload, delete, correction). */
+  transactions: Transaction[];
+}
+
+export function InsightChips({ transactions }: InsightChipsProps) {
   const [insights, setInsights] = useState<Insight[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     api.getInsights()
-      .then(setInsights)
-      .catch(() => setInsights([]))
-      .finally(() => setLoading(false));
-  }, []);
+      .then((data) => { if (active) setInsights(data); })
+      .catch(() => { if (active) setInsights([]); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [transactions]);
 
   if (loading) {
     return (

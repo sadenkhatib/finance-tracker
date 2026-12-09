@@ -32,6 +32,18 @@ export interface CorrectionPayload {
   category: Category;
 }
 
+export interface CorrectionResult {
+  category: Category;
+  updated_ids: string[];
+}
+
+export type NewTransaction = Omit<Transaction, 'id' | 'corrected'>;
+
+export interface Budget {
+  category: Category;
+  limit: number;
+}
+
 export interface MonthlyDataPoint {
   month: string;
   income: number;
