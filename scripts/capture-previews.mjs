@@ -12,14 +12,14 @@ mkdirSync(out, { recursive: true });
 
 const home = { clarity_screen: 'dashboard' };
 const shots = [
-  { name: 'laptop', width: 1440, height: 900, scale: 1, mobile: false, store: home, ready: 'Net Balance' },
+  { name: 'laptop', width: 1440, height: 900, scale: 1, mobile: false, store: home, ready: 'Net balance' },
   // 390x830 is the iPhone 14 Pro screen in the device frame; the top 47px is the status bar.
-  { name: 'phone', width: 390, height: 830, scale: 2, mobile: true, store: home, ready: 'Net Balance' },
+  { name: 'phone', width: 390, height: 830, scale: 2, mobile: true, store: home, ready: 'Net balance' },
   // Landing-page Features list: one screenshot per tab.
   ...[
-    { name: 'feature-transactions', store: { clarity_screen: 'transactions' }, ready: 'transactions found' },
+    { name: 'feature-transactions', store: { clarity_screen: 'transactions' }, ready: 'Money out' },
     { name: 'feature-statistics', store: { clarity_screen: 'analytics', clarity_stats_tab: 'overview' }, ready: 'Payday effect' },
-    { name: 'feature-budgets', store: { clarity_screen: 'budgets' }, ready: 'remaining' },
+    { name: 'feature-budgets', store: { clarity_screen: 'budgets' }, ready: 'Total spent' },
     { name: 'feature-cashflow', store: { clarity_screen: 'analytics', clarity_stats_tab: 'cashflow' }, ready: 'Money in' },
   ].map((f) => ({ ...f, width: 1280, height: 800, scale: 1.25, mobile: false })),
 ];
