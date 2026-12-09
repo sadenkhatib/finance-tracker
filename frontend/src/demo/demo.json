@@ -1,0 +1,3769 @@
+{
+ "generated_by": "scripts/build_demo_data.py",
+ "transactions": [
+  {
+   "id": "130056fe-722f-5aee-b007-83e001e9297a",
+   "date": "2026-11-30",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "3d92cc23-5907-5381-92f1-b8ba5c0cbd89",
+   "date": "2026-11-30",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.7,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "912d9f0f-2ee9-5157-ac9b-16482db0ef45",
+   "date": "2026-11-29",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -17.48,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "ac1fbfb7-bc6c-5d4f-827e-58d63daa7a3f",
+   "date": "2026-11-28",
+   "description": "AMC THEATRES 1204",
+   "amount": -23.15,
+   "category": "Entertainment",
+   "corrected": false,
+   "merchant": "Amc Theatres",
+   "currency": "USD"
+  },
+  {
+   "id": "1d9e2026-4569-5dca-89ae-fea84508632b",
+   "date": "2026-11-28",
+   "description": "BEST BUY 00001234",
+   "amount": -349.99,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Best Buy",
+   "currency": "USD"
+  },
+  {
+   "id": "6e5434df-786b-5f9b-ac9e-1b63d091797a",
+   "date": "2026-11-28",
+   "description": "CHIPOTLE 2291",
+   "amount": -13.04,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Chipotle",
+   "currency": "USD"
+  },
+  {
+   "id": "09f87277-5475-5769-b8bf-48cca62698ab",
+   "date": "2026-11-28",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -19.07,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "bd130e27-4ede-5cc8-a95e-ac0b0f60cf50",
+   "date": "2026-11-27",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -16.45,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "88bd8c45-496e-5cb8-a429-3bcb294f8e2d",
+   "date": "2026-11-26",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -4.82,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "310ffa78-6578-5c0f-a820-53e1754909d5",
+   "date": "2026-11-25",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "83ecec5b-5cfa-5626-b744-7e1a605ea083",
+   "date": "2026-11-25",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -52.49,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "f13238a9-cb20-5156-87cb-10d3900387c6",
+   "date": "2026-11-24",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -16.93,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "47a2b0b5-89b9-5d2f-8681-953d7b2c7bc9",
+   "date": "2026-11-22",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -29.24,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "21ab54c6-3522-58bb-844b-ec7aa551bef9",
+   "date": "2026-11-22",
+   "description": "SPECTRUM INTERNET AUTOPAY",
+   "amount": -69.99,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Spectrum Internet Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "dccc1788-004e-55f2-8da6-8793b53232b7",
+   "date": "2026-11-21",
+   "description": "SHAKE SHACK 1042",
+   "amount": -19.82,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "2d2fa5ce-570d-5e0e-ba94-e1b3abfa3049",
+   "date": "2026-11-20",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.85,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "81836eb7-66ee-5916-bad6-4dd79e4d8e55",
+   "date": "2026-11-19",
+   "description": "CHIPOTLE 2291",
+   "amount": -14.05,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Chipotle",
+   "currency": "USD"
+  },
+  {
+   "id": "7ed4f09d-17e0-5ae6-b294-6889d3caf90b",
+   "date": "2026-11-18",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -13.52,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "80877927-20fa-5803-8af0-5815079c7f23",
+   "date": "2026-11-18",
+   "description": "TRADER JOE'S #552",
+   "amount": -92.89,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "eb68a3a5-755b-5bc5-b11a-ab0f54555cfa",
+   "date": "2026-11-18",
+   "description": "VERIZON WIRELESS AUTOPAY",
+   "amount": -85.0,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Verizon Wireless Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "a3ee7b61-bd53-5cf9-9944-acd9179283e3",
+   "date": "2026-11-17",
+   "description": "PLANET FITNESS CLUB FEES",
+   "amount": -24.99,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Planet Fitness Club Fees",
+   "currency": "USD"
+  },
+  {
+   "id": "09785919-8a3a-5220-a718-33e38446ec13",
+   "date": "2026-11-16",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -13.72,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "d3b89e9a-76cd-5c1a-9fe6-dfd1cdf1d0de",
+   "date": "2026-11-16",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -85.51,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "07fc3f5e-2f59-5420-8367-2ec217291aa9",
+   "date": "2026-11-15",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -5.53,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "e202d43c-bd3c-5f42-a908-639498153e7f",
+   "date": "2026-11-15",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -107.58,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "c2cbe23f-fba8-5862-b58f-c14db899fe52",
+   "date": "2026-11-14",
+   "description": "APPLE.COM/BILL ICLOUD",
+   "amount": -2.99,
+   "category": "Subscriptions",
+   "corrected": true,
+   "merchant": "Apple Bill Icloud",
+   "currency": "USD"
+  },
+  {
+   "id": "3628f305-75d6-5422-9939-f1efac00086d",
+   "date": "2026-11-14",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "a75f2448-71c2-5cc5-a2cf-fdc602532755",
+   "date": "2026-11-13",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "25c0464f-b413-5481-9e02-f2d943ea7934",
+   "date": "2026-11-13",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -16.93,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "d2345c9e-3122-5d18-bd12-2a4a8bac826d",
+   "date": "2026-11-12",
+   "description": "CON EDISON BILL PAYMENT",
+   "amount": -69.48,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Con Edison Bill Payment",
+   "currency": "USD"
+  },
+  {
+   "id": "859b9dea-c392-5c48-9d3f-017000fa8bcc",
+   "date": "2026-11-12",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.06,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "593c8ed3-834e-50a2-9540-ee832b9e670a",
+   "date": "2026-11-11",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -20.57,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "da1c7920-f67b-5bac-9e17-2f8840b8fbfc",
+   "date": "2026-11-10",
+   "description": "SHAKE SHACK 1042",
+   "amount": -14.45,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "9b44efed-f2be-5664-8ee4-753b4b690460",
+   "date": "2026-11-09",
+   "description": "SPOTIFY USA 877-778-1161",
+   "amount": -11.99,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Spotify Usa",
+   "currency": "USD"
+  },
+  {
+   "id": "5a66dc0b-9d29-5f86-b6d3-ca1165020e43",
+   "date": "2026-11-09",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -17.14,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "c90d786e-d6d0-5a99-a842-61345fcd3862",
+   "date": "2026-11-08",
+   "description": "SHAKE SHACK 1042",
+   "amount": -20.17,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "cead0155-ebd8-5bc6-968b-2e1c45990f17",
+   "date": "2026-11-08",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -98.12,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "0597506e-5349-5d3b-a9d1-ad0ccd4b8c03",
+   "date": "2026-11-07",
+   "description": "CHIPOTLE 2291",
+   "amount": -11.73,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Chipotle",
+   "currency": "USD"
+  },
+  {
+   "id": "e25ce7be-b486-5ea5-b362-9dacb7f78bd1",
+   "date": "2026-11-07",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "3206f1d1-df54-5773-8310-260cfc79dce9",
+   "date": "2026-11-06",
+   "description": "SHAKE SHACK 1042",
+   "amount": -15.58,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "755f9b38-158f-5c8f-ab80-aa420dec27a0",
+   "date": "2026-11-05",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "50dd7611-6e1a-512e-a978-9fef8c8f1531",
+   "date": "2026-11-05",
+   "description": "NETFLIX.COM 866-579-7172",
+   "amount": -15.49,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Netflix",
+   "currency": "USD"
+  },
+  {
+   "id": "ec589180-08b4-539a-918d-1ac626f6c445",
+   "date": "2026-11-05",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -14.54,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "1594378a-6e32-5d7e-9ab0-9600e5101f48",
+   "date": "2026-11-04",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "81fc748d-d5cf-58ed-b604-779fa8695ba3",
+   "date": "2026-11-04",
+   "description": "TRADER JOE'S #552",
+   "amount": -65.46,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "c6937b55-43d9-53ce-a593-eff068b9070a",
+   "date": "2026-11-03",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -33.84,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "10c87acc-7a46-5dd2-a15c-66e7ef744f7c",
+   "date": "2026-11-03",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -14.76,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "a8a1905b-0e8f-554a-ad70-3c200a12c344",
+   "date": "2026-11-02",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -32.15,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "a3b2f536-669e-5b2e-bb4e-5fc2449e2cfc",
+   "date": "2026-11-01",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -45.74,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "f04a6b80-9f07-5a0f-9031-6c6a4b47a00c",
+   "date": "2026-11-01",
+   "description": "SHAKE SHACK 1042",
+   "amount": -20.93,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "c3ece1d4-a5b6-5ecf-8269-e44aaa43035a",
+   "date": "2026-11-01",
+   "description": "TARGET 00012345",
+   "amount": -42.76,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Target",
+   "currency": "USD"
+  },
+  {
+   "id": "3da707c0-a33b-59fe-9aef-116f150c9ec6",
+   "date": "2026-10-30",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "37f25f48-119c-54aa-8579-9b97deff303d",
+   "date": "2026-10-30",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -25.19,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "afbbff71-7d34-5030-afca-a820fb0b938b",
+   "date": "2026-10-29",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "833729f5-ebb4-5099-b53e-ada5a6a4c595",
+   "date": "2026-10-28",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -42.41,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "4022f48a-fd7f-53e9-9675-69e9a9d54cb2",
+   "date": "2026-10-28",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -23.57,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "08b92a91-5e65-5941-91f0-05da7086797a",
+   "date": "2026-10-28",
+   "description": "TARGET 00012345",
+   "amount": -23.04,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Target",
+   "currency": "USD"
+  },
+  {
+   "id": "28f847fe-b7ff-57e1-bad8-0a80ab833aae",
+   "date": "2026-10-27",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -15.0,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "281e2bc2-e2d6-5c4f-8630-c7338f434be3",
+   "date": "2026-10-26",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -40.16,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "c09c2eff-4b63-5ef6-8b90-739820d1b193",
+   "date": "2026-10-25",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -23.62,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "9807fe3c-1530-5245-89a7-bed3e02fd59a",
+   "date": "2026-10-25",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -15.26,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "2f2adf87-782e-5eeb-83f7-65022d3af770",
+   "date": "2026-10-24",
+   "description": "AMAZON MKTPL*2K4L19",
+   "amount": -52.48,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Amazon Mktpl",
+   "currency": "USD"
+  },
+  {
+   "id": "9a8e312e-1b76-52a6-8fd6-1a0a1b9692c3",
+   "date": "2026-10-24",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -14.68,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "ab6511b2-8755-511c-9058-ea92ffb7fb21",
+   "date": "2026-10-24",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -21.34,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "4e1c79ad-c82b-59a5-bf37-91171722a620",
+   "date": "2026-10-23",
+   "description": "AMAZON MKTPL*2K4L19",
+   "amount": -43.5,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Amazon Mktpl",
+   "currency": "USD"
+  },
+  {
+   "id": "e557f9de-4887-56f7-b2a6-0b5c0e162f36",
+   "date": "2026-10-22",
+   "description": "AMAZON MKTPL*2K4L19",
+   "amount": -46.0,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Amazon Mktpl",
+   "currency": "USD"
+  },
+  {
+   "id": "1c489c58-cf12-5122-b0c9-5b0fb481e01e",
+   "date": "2026-10-22",
+   "description": "SPECTRUM INTERNET AUTOPAY",
+   "amount": -69.99,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Spectrum Internet Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "9ae25eac-47aa-5ab1-a352-1c905bc533c8",
+   "date": "2026-10-21",
+   "description": "TRADER JOE'S #552",
+   "amount": -90.97,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "b9bc5a52-6ab8-5c88-bb6e-c198e155b933",
+   "date": "2026-10-21",
+   "description": "UNIQLO USA 5TH AVE",
+   "amount": -66.65,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Uniqlo Usa 5th Ave",
+   "currency": "USD"
+  },
+  {
+   "id": "07789ac6-2412-558b-93d5-5a84e6511a76",
+   "date": "2026-10-20",
+   "description": "SHAKE SHACK 1042",
+   "amount": -23.28,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "7016658c-df2c-5b4b-ac30-b978b0832514",
+   "date": "2026-10-20",
+   "description": "STEAM PURCHASE 425-889-9642",
+   "amount": -19.99,
+   "category": "Entertainment",
+   "corrected": false,
+   "merchant": "Steam Purchase",
+   "currency": "USD"
+  },
+  {
+   "id": "2e3ad97c-d0de-5ca2-8933-ba2aafbfdc67",
+   "date": "2026-10-19",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -73.64,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "64fc8232-f55d-5ffd-9897-117d18256f4f",
+   "date": "2026-10-18",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -13.98,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "5ef6f48d-5129-58ae-a226-53f8c45b9abc",
+   "date": "2026-10-18",
+   "description": "VERIZON WIRELESS AUTOPAY",
+   "amount": -85.0,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Verizon Wireless Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "d24ca3ed-5358-558d-9948-4d562cabdc7d",
+   "date": "2026-10-18",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -71.47,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "21736bf6-4d71-5efd-a40b-028f43dac093",
+   "date": "2026-10-17",
+   "description": "AMAZON MKTPL*2K4L19",
+   "amount": -69.27,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Amazon Mktpl",
+   "currency": "USD"
+  },
+  {
+   "id": "f9486138-5931-5361-b2aa-7fe85211428e",
+   "date": "2026-10-17",
+   "description": "PLANET FITNESS CLUB FEES",
+   "amount": -24.99,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Planet Fitness Club Fees",
+   "currency": "USD"
+  },
+  {
+   "id": "46275d87-a415-58f3-9d5b-5c2041cdac69",
+   "date": "2026-10-17",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -4.96,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "99668aa4-380e-5910-aa0e-60d5dbd7e9dd",
+   "date": "2026-10-17",
+   "description": "TST* THE GRAND BRASSERIE",
+   "amount": -214.0,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "The Grand Brasserie",
+   "currency": "USD"
+  },
+  {
+   "id": "03e22e4a-c703-54e1-9847-d6f5a3f4aa7c",
+   "date": "2026-10-16",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -13.92,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "2c4f0ea5-2911-5a8d-bfa8-1a61df1c6897",
+   "date": "2026-10-15",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "6f57a985-e962-55bb-94d5-6584c30a5508",
+   "date": "2026-10-14",
+   "description": "APPLE.COM/BILL ICLOUD",
+   "amount": -2.99,
+   "category": "Subscriptions",
+   "corrected": true,
+   "merchant": "Apple Bill Icloud",
+   "currency": "USD"
+  },
+  {
+   "id": "6c6e3afe-711d-5638-91c3-2f5a27ad7d70",
+   "date": "2026-10-14",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -16.05,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "0d0f1848-e6a0-51c8-9144-4f574e028481",
+   "date": "2026-10-14",
+   "description": "TARGET 00012345",
+   "amount": -50.9,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Target",
+   "currency": "USD"
+  },
+  {
+   "id": "2501ad36-5373-5ebb-91a9-5899a3782310",
+   "date": "2026-10-14",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -13.89,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "6e48e237-bbbb-5f13-82f0-bb966ca1228f",
+   "date": "2026-10-13",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -14.06,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "bb698522-2c96-59f0-b419-9ca452b15024",
+   "date": "2026-10-12",
+   "description": "CON EDISON BILL PAYMENT",
+   "amount": -98.82,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Con Edison Bill Payment",
+   "currency": "USD"
+  },
+  {
+   "id": "d3f898de-354e-51ff-bd8b-c554407e83ec",
+   "date": "2026-10-12",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "a08b8037-8db1-595f-9033-25ebd03dc84e",
+   "date": "2026-10-11",
+   "description": "TARGET 00012345",
+   "amount": -56.35,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Target",
+   "currency": "USD"
+  },
+  {
+   "id": "5a7f9f0e-a508-5f1a-9f7b-fb29912026e3",
+   "date": "2026-10-11",
+   "description": "TRADER JOE'S #552",
+   "amount": -39.95,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "87a93612-073c-5726-8259-8f5d1d2e448d",
+   "date": "2026-10-09",
+   "description": "SPOTIFY USA 877-778-1161",
+   "amount": -11.99,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Spotify Usa",
+   "currency": "USD"
+  },
+  {
+   "id": "a9935b93-fb02-5545-be6b-9bcb15ac3976",
+   "date": "2026-10-08",
+   "description": "SHAKE SHACK 1042",
+   "amount": -21.79,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "531d70d6-23e8-53d9-b167-68c85e72cfd7",
+   "date": "2026-10-07",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -34.53,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "64644a11-3b62-5a94-b68f-8b0b5cc3b149",
+   "date": "2026-10-07",
+   "description": "SHAKE SHACK 1042",
+   "amount": -21.96,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "fcd7a7c2-4200-5fc5-9f90-3488604f665c",
+   "date": "2026-10-06",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "2f436ab6-67a0-52ae-86ce-b3763c066c76",
+   "date": "2026-10-06",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -17.38,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "993e237e-7a1d-5ee7-b03b-332c76e250e5",
+   "date": "2026-10-05",
+   "description": "NETFLIX.COM 866-579-7172",
+   "amount": -15.49,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Netflix",
+   "currency": "USD"
+  },
+  {
+   "id": "bba6a102-b89d-50d0-896c-eff07c0c6694",
+   "date": "2026-10-05",
+   "description": "TARGET 00012345",
+   "amount": -68.24,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Target",
+   "currency": "USD"
+  },
+  {
+   "id": "ef73e3d1-759a-5478-bc5f-9982c24bcbb1",
+   "date": "2026-10-05",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -26.26,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "15ebed89-3b3f-57f6-9172-2d0bb11d8e2c",
+   "date": "2026-10-04",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -23.99,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "d0d9fbba-aa6e-54ca-9feb-7e6257904a0a",
+   "date": "2026-10-04",
+   "description": "SHAKE SHACK 1042",
+   "amount": -23.27,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "980ede01-522a-59c2-aba2-f4d09dcf0562",
+   "date": "2026-10-04",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -80.6,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "fc62d742-9e9a-5f64-8eb1-eb330121d446",
+   "date": "2026-10-03",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -5.59,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "7053335f-bec0-5dab-b993-a32817de28d9",
+   "date": "2026-10-03",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -15.66,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "8b4c07fc-f068-570b-8d7e-6e205b948e6b",
+   "date": "2026-10-02",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -65.78,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "6f56d0be-60a4-5d21-b6c8-e17a22aa0fe5",
+   "date": "2026-09-30",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -38.77,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "aba02b46-09a8-5290-a9f7-80bad71e7345",
+   "date": "2026-09-30",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "35e18187-9ab7-5517-afab-d1e2d29b9e02",
+   "date": "2026-09-30",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -71.07,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "6c6f7acb-4985-5cfe-8662-46e88285ed6d",
+   "date": "2026-09-29",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -41.31,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "4e551129-852b-5789-8d5d-f698ac11c40f",
+   "date": "2026-09-29",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -20.74,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "b913dffb-bb32-530b-af37-d30a8fcd7ea5",
+   "date": "2026-09-27",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -36.15,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "5bcfef99-eabf-5617-9013-743a976e1722",
+   "date": "2026-09-27",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -112.48,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "98a3fb50-a07e-5906-933f-5412fde0a9d4",
+   "date": "2026-09-26",
+   "description": "CHIPOTLE 2291",
+   "amount": -12.05,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Chipotle",
+   "currency": "USD"
+  },
+  {
+   "id": "c9bb1307-d65e-515f-89ad-bec2910ab7ee",
+   "date": "2026-09-26",
+   "description": "TICKETMASTER *LIVE NATION",
+   "amount": -128.5,
+   "category": "Entertainment",
+   "corrected": false,
+   "merchant": "Ticketmaster Live Nation",
+   "currency": "USD"
+  },
+  {
+   "id": "3fa8325d-7cec-5ed9-acf5-754ec9df62ae",
+   "date": "2026-09-24",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -57.63,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "3cc995fe-fd64-5db4-8d5c-56c195e23f20",
+   "date": "2026-09-23",
+   "description": "TRADER JOE'S #552",
+   "amount": -53.45,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "d4300d1e-ddee-5352-b95b-2ae8156292e0",
+   "date": "2026-09-22",
+   "description": "SPECTRUM INTERNET AUTOPAY",
+   "amount": -69.99,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Spectrum Internet Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "4b5a7ba6-dc1c-582e-80e7-df1788577792",
+   "date": "2026-09-21",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -14.01,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "ccf5de3b-daf0-555f-8094-439b0782a756",
+   "date": "2026-09-21",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -11.77,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "393e4eea-5885-514e-b915-d35aace461a2",
+   "date": "2026-09-20",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -43.73,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "e7a94f94-d661-57a2-b559-7f0b9b36d748",
+   "date": "2026-09-19",
+   "description": "TARGET 00012345",
+   "amount": -42.05,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Target",
+   "currency": "USD"
+  },
+  {
+   "id": "c2e60692-0910-595d-aa35-43b3bb1d775b",
+   "date": "2026-09-19",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -18.84,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "abea4b0e-57be-530e-b56c-bf997ac3f546",
+   "date": "2026-09-18",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.35,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "e8ad5304-57f0-5faa-99a4-169ff1e891e0",
+   "date": "2026-09-18",
+   "description": "TARGET 00012345",
+   "amount": -34.98,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Target",
+   "currency": "USD"
+  },
+  {
+   "id": "55b936db-beab-5ed8-b19b-a444a4e77863",
+   "date": "2026-09-18",
+   "description": "VERIZON WIRELESS AUTOPAY",
+   "amount": -85.0,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Verizon Wireless Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "7d3f51d7-549a-5f5e-8008-76a89e9e09cd",
+   "date": "2026-09-17",
+   "description": "PLANET FITNESS CLUB FEES",
+   "amount": -24.99,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Planet Fitness Club Fees",
+   "currency": "USD"
+  },
+  {
+   "id": "5517bfe8-e9e3-51bf-b806-0c918c5ef5c5",
+   "date": "2026-09-17",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -74.62,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "c1ce4d25-97d4-59b0-a97c-dd8747306739",
+   "date": "2026-09-16",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.65,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "ecf2e42a-e7c7-56cb-81d0-bbaf1e05447e",
+   "date": "2026-09-16",
+   "description": "TRADER JOE'S #552",
+   "amount": -61.45,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "de320294-e4c3-5d35-84be-771ab980f498",
+   "date": "2026-09-15",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "03bfc422-0c38-527f-bcd4-7bb1bcdd9f16",
+   "date": "2026-09-14",
+   "description": "APPLE.COM/BILL ICLOUD",
+   "amount": -2.99,
+   "category": "Subscriptions",
+   "corrected": true,
+   "merchant": "Apple Bill Icloud",
+   "currency": "USD"
+  },
+  {
+   "id": "b4131b19-e061-5900-ab10-cfc0fcd6fc9c",
+   "date": "2026-09-14",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.84,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "f434ef4f-3d35-5224-9c8f-b40cf1c6698d",
+   "date": "2026-09-12",
+   "description": "CON EDISON BILL PAYMENT",
+   "amount": -101.01,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Con Edison Bill Payment",
+   "currency": "USD"
+  },
+  {
+   "id": "b80b6f46-a258-502c-b7e5-5a0febcd538f",
+   "date": "2026-09-12",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -41.41,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "f233faef-eb64-5078-afe7-d367cb7e1b3a",
+   "date": "2026-09-12",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -21.14,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "3edf4b5f-c7d1-5d78-bce4-77cf86538458",
+   "date": "2026-09-11",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -35.67,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "c3ee407d-f6a0-5d88-9a85-c056668667ab",
+   "date": "2026-09-10",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.52,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "b00d8e3c-47c9-5348-892e-0d3f7f261590",
+   "date": "2026-09-09",
+   "description": "CHIPOTLE 2291",
+   "amount": -12.22,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Chipotle",
+   "currency": "USD"
+  },
+  {
+   "id": "d704ea4f-0b37-54dc-9612-fd1206b335b0",
+   "date": "2026-09-09",
+   "description": "SPOTIFY USA 877-778-1161",
+   "amount": -11.99,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Spotify Usa",
+   "currency": "USD"
+  },
+  {
+   "id": "6d2d8a9f-f609-5577-8b67-e0f7646d74ac",
+   "date": "2026-09-09",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -100.85,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "0636b7d0-fbb4-5286-8cec-c944219478ed",
+   "date": "2026-09-08",
+   "description": "CVS/PHARMACY #04471",
+   "amount": -19.32,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Cvs Pharmacy",
+   "currency": "USD"
+  },
+  {
+   "id": "8328b914-24f8-5fa0-87b2-dcf60fa79863",
+   "date": "2026-09-08",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -40.65,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "a476e672-5e24-5665-bac8-3cdde9fc6333",
+   "date": "2026-09-08",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -14.36,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "f4acc84e-ab74-54cb-8810-61efe6f40fe5",
+   "date": "2026-09-07",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -22.95,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "ee282717-e52d-5045-b053-b0d1433a1dce",
+   "date": "2026-09-06",
+   "description": "AMC THEATRES 1204",
+   "amount": -16.56,
+   "category": "Entertainment",
+   "corrected": false,
+   "merchant": "Amc Theatres",
+   "currency": "USD"
+  },
+  {
+   "id": "b4c07e3d-8309-5b1c-8a33-77b0fa15ffe4",
+   "date": "2026-09-06",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -7.2,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "4cd86b07-770f-57dc-91fa-765d3b8977ab",
+   "date": "2026-09-06",
+   "description": "TRADER JOE'S #552",
+   "amount": -46.76,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "a93741e8-1764-5871-bed5-37c161834910",
+   "date": "2026-09-05",
+   "description": "NETFLIX.COM 866-579-7172",
+   "amount": -15.49,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Netflix",
+   "currency": "USD"
+  },
+  {
+   "id": "7072b0f6-cc74-544a-bd40-dfb5f79caf0c",
+   "date": "2026-09-05",
+   "description": "UNIQLO USA 5TH AVE",
+   "amount": -47.06,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Uniqlo Usa 5th Ave",
+   "currency": "USD"
+  },
+  {
+   "id": "0537022a-475a-5045-b01a-f03ff6f340bf",
+   "date": "2026-09-04",
+   "description": "SHAKE SHACK 1042",
+   "amount": -14.89,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "3e5ab012-8503-50e3-a907-f01b23426c61",
+   "date": "2026-09-03",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -23.2,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "20efb6af-95e7-55c5-8868-bde666e44a3f",
+   "date": "2026-09-03",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -5.07,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "0249cbd9-b1a6-5233-94e5-fcf784062309",
+   "date": "2026-09-02",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.74,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "663abed1-09d7-5b4a-aa5b-8c18d79feeb2",
+   "date": "2026-09-02",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -98.13,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "eb442223-19d3-5be7-a9e7-891380b3df42",
+   "date": "2026-09-01",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.65,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "8976e7ca-9afe-565f-ba71-3b1e264e6f57",
+   "date": "2026-08-31",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -29.88,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "b71131d9-c7a7-5797-86b8-c76118fd1c7e",
+   "date": "2026-08-31",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "1133709f-6e2b-5bbc-87ed-da165be21ae9",
+   "date": "2026-08-30",
+   "description": "CHIPOTLE 2291",
+   "amount": -15.28,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Chipotle",
+   "currency": "USD"
+  },
+  {
+   "id": "adee3edd-e45a-5f51-b00e-94478962a697",
+   "date": "2026-08-30",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -23.08,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "38787be3-4508-5827-a490-107211a6cc2f",
+   "date": "2026-08-29",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -41.16,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "5ab03690-ea21-5c52-ac74-c8b89c6ef264",
+   "date": "2026-08-29",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "0c1001a3-822d-527c-a2b3-c5bb7e8c9899",
+   "date": "2026-08-28",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "a312e27c-d4f6-51d6-af4d-2faff516b03a",
+   "date": "2026-08-26",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -31.59,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "41cdd4b6-e716-5c8b-bab0-b2d95cd260f4",
+   "date": "2026-08-26",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -22.07,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "8caebda3-7fc8-5181-a52f-708cd202fbad",
+   "date": "2026-08-25",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -31.03,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "2204de8d-a8cf-5823-8e7f-d7c356c7c750",
+   "date": "2026-08-24",
+   "description": "SHAKE SHACK 1042",
+   "amount": -17.48,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "39174bd2-4ce8-5337-a1f4-def6b189210e",
+   "date": "2026-08-23",
+   "description": "TRADER JOE'S #552",
+   "amount": -40.54,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "1f3e8e83-9de9-5655-9e5e-578e73b02204",
+   "date": "2026-08-22",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -22.91,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "57593d47-1258-5b40-ad91-abf5bb83156e",
+   "date": "2026-08-22",
+   "description": "SPECTRUM INTERNET AUTOPAY",
+   "amount": -69.99,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Spectrum Internet Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "8f03187b-90d8-5282-b890-42703754ba64",
+   "date": "2026-08-20",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.08,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "ae9b9157-c851-555a-8446-6422558dea20",
+   "date": "2026-08-19",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "ecd1dc97-22b8-5660-b583-41935ce22aec",
+   "date": "2026-08-19",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -76.46,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "37d7fd7d-b5d1-52e3-b8c8-716c8072646d",
+   "date": "2026-08-19",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -94.84,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "9cf0fed7-f73d-5646-b533-6a4c7f154f80",
+   "date": "2026-08-18",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -14.46,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "1214366c-eaef-53db-a550-444cdb8b47c7",
+   "date": "2026-08-18",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -57.08,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "53d28230-1616-5a5a-9167-83636652e996",
+   "date": "2026-08-18",
+   "description": "VERIZON WIRELESS AUTOPAY",
+   "amount": -85.0,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Verizon Wireless Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "50e0aab2-e307-5b80-9428-37d2a95584d4",
+   "date": "2026-08-17",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -23.39,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "458c4cf2-3934-5f97-ba33-44fa5a4ca6b3",
+   "date": "2026-08-17",
+   "description": "PLANET FITNESS CLUB FEES",
+   "amount": -24.99,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Planet Fitness Club Fees",
+   "currency": "USD"
+  },
+  {
+   "id": "ff4f3293-974e-5ec9-8181-e0de984f6a0f",
+   "date": "2026-08-17",
+   "description": "SHAKE SHACK 1042",
+   "amount": -17.12,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "8b4d47b0-0a59-518a-9cb7-659972df77b3",
+   "date": "2026-08-16",
+   "description": "AIRBNB * HM4K2XQ",
+   "amount": -186.0,
+   "category": "Travel",
+   "corrected": false,
+   "merchant": "Airbnb",
+   "currency": "USD"
+  },
+  {
+   "id": "ed833d1e-7da3-56e1-917e-62cdaab7b895",
+   "date": "2026-08-16",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -30.5,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "3021ce79-eca6-5e66-8d37-8a2a49a40cda",
+   "date": "2026-08-14",
+   "description": "APPLE.COM/BILL ICLOUD",
+   "amount": -2.99,
+   "category": "Subscriptions",
+   "corrected": true,
+   "merchant": "Apple Bill Icloud",
+   "currency": "USD"
+  },
+  {
+   "id": "479024db-2951-50ca-b5b1-28e7680acc71",
+   "date": "2026-08-14",
+   "description": "MARRIOTT HOTEL LISBON",
+   "amount": -538.2,
+   "category": "Travel",
+   "corrected": false,
+   "merchant": "Marriott Hotel Lisbon",
+   "currency": "USD"
+  },
+  {
+   "id": "6301d781-d823-50a1-a91a-97010c0f630f",
+   "date": "2026-08-14",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "dc1caf88-bfb7-5b7a-8641-33dce3b54295",
+   "date": "2026-08-14",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "0a29a73a-de14-5586-8042-7d1479de4b2e",
+   "date": "2026-08-13",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -5.83,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "520b4f23-5d56-5c97-b324-6f7dcc6c7960",
+   "date": "2026-08-12",
+   "description": "CON EDISON BILL PAYMENT",
+   "amount": -80.2,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Con Edison Bill Payment",
+   "currency": "USD"
+  },
+  {
+   "id": "9c68c4c7-95d8-5232-87c6-e2d33c133acb",
+   "date": "2026-08-12",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -36.7,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "2c7d6d6e-935b-58dc-a3b0-6c44db742117",
+   "date": "2026-08-12",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.1,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "7fa5a210-fe1e-5e64-9b86-b964c6b91f0c",
+   "date": "2026-08-09",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -39.21,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "5b5f7b8c-3a77-5a43-844c-93ac41dee354",
+   "date": "2026-08-09",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "6c49e7e4-ef9f-53ce-81bc-f61ddbd6469f",
+   "date": "2026-08-09",
+   "description": "SPOTIFY USA 877-778-1161",
+   "amount": -11.99,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Spotify Usa",
+   "currency": "USD"
+  },
+  {
+   "id": "abda1e23-d2e1-53b2-8193-50a27bd23660",
+   "date": "2026-08-09",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -51.87,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "80c6cf11-a0ad-5198-9e32-9dd690c3fbee",
+   "date": "2026-08-08",
+   "description": "AMAZON MKTPL*2K4L19",
+   "amount": -59.28,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Amazon Mktpl",
+   "currency": "USD"
+  },
+  {
+   "id": "141ce0c0-e029-55e0-82ac-e7fa4c296958",
+   "date": "2026-08-08",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -33.4,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "005d9ed6-6ab4-5f60-b41f-3b6d55fef0fa",
+   "date": "2026-08-07",
+   "description": "DELTA AIR LINES 0062391",
+   "amount": -412.6,
+   "category": "Travel",
+   "corrected": false,
+   "merchant": "Delta Air Lines",
+   "currency": "USD"
+  },
+  {
+   "id": "69003a96-a185-56b2-a304-1596e2f9925f",
+   "date": "2026-08-06",
+   "description": "CVS/PHARMACY #04471",
+   "amount": -32.47,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Cvs Pharmacy",
+   "currency": "USD"
+  },
+  {
+   "id": "53f2978e-b2f5-5b6b-b322-ff8559bea7be",
+   "date": "2026-08-06",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "14d550af-f832-547c-a926-c83c716c01aa",
+   "date": "2026-08-06",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -67.25,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "b1f226d0-59af-5ff2-8625-e3aac78dbe33",
+   "date": "2026-08-05",
+   "description": "NETFLIX.COM 866-579-7172",
+   "amount": -15.49,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Netflix",
+   "currency": "USD"
+  },
+  {
+   "id": "a5a27527-1ddc-54d6-95c7-678e9d6734c7",
+   "date": "2026-08-05",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -16.75,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "a615c56a-27b4-5a85-b26c-4de52a3a0d36",
+   "date": "2026-08-05",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -87.56,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "69ba0b0c-a468-589a-b44e-602ce7918577",
+   "date": "2026-08-03",
+   "description": "CVS/PHARMACY #04471",
+   "amount": -15.91,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Cvs Pharmacy",
+   "currency": "USD"
+  },
+  {
+   "id": "58d357f0-de0b-5f90-a0e6-0a76184ed731",
+   "date": "2026-08-03",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -5.96,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "7215077e-1cbe-5b08-a002-fdd2cd42ccdb",
+   "date": "2026-08-02",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -26.04,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "a33d09de-dcd1-5a7b-aee2-9547af7d0a0c",
+   "date": "2026-08-02",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -14.45,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "e95aad2c-95f0-56d6-851d-5a969ec5f28c",
+   "date": "2026-08-02",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -21.51,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "735e7ae6-0dd0-5732-9d51-8247014e8a69",
+   "date": "2026-08-01",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -47.41,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "b40fa01a-52bb-5470-9b71-3236e8ab808b",
+   "date": "2026-07-31",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "518263f1-be85-50f8-be55-d4017e495e48",
+   "date": "2026-07-30",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -16.03,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "6579d252-57fd-57fc-ae33-b232c9552b6c",
+   "date": "2026-07-29",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -35.67,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "64f7316e-3f4e-575a-964e-ef1761ba6185",
+   "date": "2026-07-29",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -21.68,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "ab9c6a82-21ed-579d-ad04-6875d4fb96c8",
+   "date": "2026-07-27",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -73.01,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "528f9d86-c584-5027-876e-c992d7708467",
+   "date": "2026-07-26",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -31.7,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "5f02730e-c59f-5ff9-8d7b-7a46b406f768",
+   "date": "2026-07-26",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -4.85,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "cb32a2fb-eb33-5991-ad4e-8189c1798154",
+   "date": "2026-07-25",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -25.34,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "7fa8877a-a26b-507c-8a3e-052e62067526",
+   "date": "2026-07-24",
+   "description": "CHIPOTLE 2291",
+   "amount": -12.44,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Chipotle",
+   "currency": "USD"
+  },
+  {
+   "id": "36914450-4293-58cc-9992-b666cc19eddc",
+   "date": "2026-07-23",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -12.25,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "a05204a2-5078-53e1-9806-f89e45609365",
+   "date": "2026-07-22",
+   "description": "SPECTRUM INTERNET AUTOPAY",
+   "amount": -69.99,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Spectrum Internet Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "cfed2eac-21ca-535c-9333-f26731abba56",
+   "date": "2026-07-22",
+   "description": "TRADER JOE'S #552",
+   "amount": -84.73,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "742ed8e7-ed63-5001-8a6b-2251817f0fa6",
+   "date": "2026-07-21",
+   "description": "SHAKE SHACK 1042",
+   "amount": -15.8,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "7ef19357-2f43-5e8f-8a97-66f8e668f264",
+   "date": "2026-07-20",
+   "description": "SHAKE SHACK 1042",
+   "amount": -14.43,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "d2c18cf0-40b1-5c48-9cd2-0ce3245f8fbf",
+   "date": "2026-07-20",
+   "description": "STEAM PURCHASE 425-889-9642",
+   "amount": -19.99,
+   "category": "Entertainment",
+   "corrected": false,
+   "merchant": "Steam Purchase",
+   "currency": "USD"
+  },
+  {
+   "id": "d79f09bd-fdf6-5d9f-be0a-c35a3f48018b",
+   "date": "2026-07-19",
+   "description": "CHIPOTLE 2291",
+   "amount": -12.84,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Chipotle",
+   "currency": "USD"
+  },
+  {
+   "id": "d9d8addc-805e-5837-a95d-18e202b18fc1",
+   "date": "2026-07-19",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "e471636e-b270-5b46-8545-7a987038855d",
+   "date": "2026-07-19",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -79.63,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "e79afa15-6849-5d91-b604-99394b869d3e",
+   "date": "2026-07-18",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.32,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "a4eeb36a-e087-59b1-a562-c980432edc6e",
+   "date": "2026-07-18",
+   "description": "VERIZON WIRELESS AUTOPAY",
+   "amount": -85.0,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Verizon Wireless Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "c11cf47f-3d70-5354-a8c8-d60fa31c811c",
+   "date": "2026-07-17",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -33.38,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "4c2cb636-533f-5306-9478-ae1b9131b9a8",
+   "date": "2026-07-17",
+   "description": "PLANET FITNESS CLUB FEES",
+   "amount": -24.99,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Planet Fitness Club Fees",
+   "currency": "USD"
+  },
+  {
+   "id": "43b0189d-7372-5fdd-8658-e2402892de4c",
+   "date": "2026-07-16",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -86.7,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "86da45ea-fcce-541b-9dea-6b702693aef0",
+   "date": "2026-07-15",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "df00bb42-5dc9-59f6-8fe3-1b61f15d0577",
+   "date": "2026-07-15",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "01bf2a80-d661-57ab-82d3-cb7c52609835",
+   "date": "2026-07-15",
+   "description": "TRADER JOE'S #552",
+   "amount": -89.45,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "a93c1481-96bb-51d1-894f-d415cd06f8a7",
+   "date": "2026-07-14",
+   "description": "APPLE.COM/BILL ICLOUD",
+   "amount": -2.99,
+   "category": "Subscriptions",
+   "corrected": true,
+   "merchant": "Apple Bill Icloud",
+   "currency": "USD"
+  },
+  {
+   "id": "deb450c5-5fd6-5ade-8f64-344537237e01",
+   "date": "2026-07-13",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "94c10ff4-3b43-5ce5-8404-13a24279dcef",
+   "date": "2026-07-13",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -15.83,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "6b68c75a-f4bf-5942-8ee9-4839d0d50ad6",
+   "date": "2026-07-12",
+   "description": "CON EDISON BILL PAYMENT",
+   "amount": -80.28,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Con Edison Bill Payment",
+   "currency": "USD"
+  },
+  {
+   "id": "655a3ca4-0263-5581-9cf6-c6a0e6106386",
+   "date": "2026-07-12",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -82.32,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "8a70f175-e68e-5099-80cd-44608ca2b284",
+   "date": "2026-07-11",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "adb038b5-b42f-5c6c-8b26-e435e27c2e95",
+   "date": "2026-07-10",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -6.59,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "677be018-e4fb-5af5-afcf-dba02cb2a755",
+   "date": "2026-07-09",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "d20f5f15-6c21-509b-b45c-875462b9ee5f",
+   "date": "2026-07-09",
+   "description": "SPOTIFY USA 877-778-1161",
+   "amount": -11.99,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Spotify Usa",
+   "currency": "USD"
+  },
+  {
+   "id": "3a12c120-3b2b-5ff2-9e1d-62cd1489b2b8",
+   "date": "2026-07-08",
+   "description": "AMAZON MKTPL*2K4L19",
+   "amount": -52.76,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Amazon Mktpl",
+   "currency": "USD"
+  },
+  {
+   "id": "d35ab8b3-1d17-5645-b4ee-66e9d9f07a2e",
+   "date": "2026-07-08",
+   "description": "TRADER JOE'S #552",
+   "amount": -68.21,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "e25cadb3-c4c5-5adc-b1cb-abc2e263bbf8",
+   "date": "2026-07-07",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "7d6a59b8-9463-57c4-b891-de0a9445c2ee",
+   "date": "2026-07-07",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -4.84,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "8da40012-49a1-5cd0-af46-2a2c2499f150",
+   "date": "2026-07-06",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -15.86,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "b4b19c10-9b51-5fea-b943-8ad95c2aec17",
+   "date": "2026-07-05",
+   "description": "NETFLIX.COM 866-579-7172",
+   "amount": -15.49,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Netflix",
+   "currency": "USD"
+  },
+  {
+   "id": "d7dc6b04-ed08-5141-b5c5-d860cd557786",
+   "date": "2026-07-05",
+   "description": "SHAKE SHACK 1042",
+   "amount": -23.08,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "1974ee13-542e-5a2f-bdf7-881cb6444f3e",
+   "date": "2026-07-05",
+   "description": "TARGET 00012345",
+   "amount": -54.97,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Target",
+   "currency": "USD"
+  },
+  {
+   "id": "757cc422-effb-569f-be22-0a55583616dc",
+   "date": "2026-07-05",
+   "description": "TRADER JOE'S #552",
+   "amount": -85.56,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "c720dd1b-8c9b-5d31-9e94-f53837324169",
+   "date": "2026-07-04",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -79.52,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "4d20e354-8630-50e6-908a-75d0aa58cb3a",
+   "date": "2026-07-03",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -14.38,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "cda626bd-ec44-5df9-a322-e72cbed16602",
+   "date": "2026-07-02",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -30.19,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "62425bc5-ce49-510e-b307-39e1e05755ab",
+   "date": "2026-07-02",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "ee1676cf-8a4f-5c0e-aa33-cc49ed693c14",
+   "date": "2026-07-01",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -27.03,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "cd342c28-40e1-57d8-8d56-3ea99e1b2582",
+   "date": "2026-07-01",
+   "description": "SHAKE SHACK 1042",
+   "amount": -14.0,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "df5d3044-4254-5eb4-972f-e76bf1321a00",
+   "date": "2026-06-30",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "9986dfdd-bec0-5f03-ac22-39d2e9cb1eb3",
+   "date": "2026-06-29",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -5.03,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "c7f997f8-8251-54cc-8d5b-2caa06dd8546",
+   "date": "2026-06-28",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -22.58,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "5eaa7f7a-f660-51f1-b082-0d319f9ff076",
+   "date": "2026-06-25",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -17.04,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "4b401878-0cf0-5929-85cc-4c3458e3cc68",
+   "date": "2026-06-24",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -33.37,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "952be6c3-2420-5384-91fb-8b35571a98c1",
+   "date": "2026-06-24",
+   "description": "UNIQLO USA 5TH AVE",
+   "amount": -37.36,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Uniqlo Usa 5th Ave",
+   "currency": "USD"
+  },
+  {
+   "id": "39edbae3-d96b-5e8b-9105-1df01fbe019b",
+   "date": "2026-06-23",
+   "description": "SHAKE SHACK 1042",
+   "amount": -17.66,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "1a21574e-789e-5cf9-b9b2-6bef6aebb1e7",
+   "date": "2026-06-22",
+   "description": "SPECTRUM INTERNET AUTOPAY",
+   "amount": -69.99,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Spectrum Internet Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "559b70cd-a3fa-53be-9fe5-1b82e7c8bc73",
+   "date": "2026-06-22",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -16.65,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "6dbfca45-66f5-5916-87ac-cf0c911aaa04",
+   "date": "2026-06-21",
+   "description": "SHAKE SHACK 1042",
+   "amount": -21.65,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "02c00951-8e8f-5c51-af1b-9c4e9df3e08c",
+   "date": "2026-06-21",
+   "description": "TRADER JOE'S #552",
+   "amount": -74.2,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "38b4f0a7-7a13-5a49-868c-cdb034c55794",
+   "date": "2026-06-20",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -81.34,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "768ecf26-a129-5083-b424-fa17a6c538a5",
+   "date": "2026-06-20",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -20.75,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "0f13de85-61ef-5828-ac76-797992dfe470",
+   "date": "2026-06-18",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -25.89,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "0a50a787-5116-5a23-9b5e-ec8887216637",
+   "date": "2026-06-18",
+   "description": "VERIZON WIRELESS AUTOPAY",
+   "amount": -85.0,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Verizon Wireless Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "660d089a-5983-562c-aec3-9bd392217822",
+   "date": "2026-06-17",
+   "description": "PLANET FITNESS CLUB FEES",
+   "amount": -24.99,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Planet Fitness Club Fees",
+   "currency": "USD"
+  },
+  {
+   "id": "28676ffb-1794-5b90-a176-d341f0b7a60d",
+   "date": "2026-06-17",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -89.15,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "327f3f42-b79f-5ecc-b11a-bd4841b49780",
+   "date": "2026-06-17",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -15.51,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "25190166-b03f-55d0-9b18-85a382e0dba7",
+   "date": "2026-06-17",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -104.07,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "ba9a99b1-a5a7-5974-8803-34abad77d37b",
+   "date": "2026-06-16",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "4932c166-a419-53bd-8a1b-689a503e603f",
+   "date": "2026-06-16",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -75.02,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "b46f4208-22a8-5139-b838-bd6b8608374a",
+   "date": "2026-06-15",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "15212f44-60a5-5fba-9c5c-8b93d5a868f2",
+   "date": "2026-06-15",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -16.74,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "4aa54428-e8dd-5c1f-9c97-c0bbf1ebc870",
+   "date": "2026-06-14",
+   "description": "APPLE.COM/BILL ICLOUD",
+   "amount": -2.99,
+   "category": "Subscriptions",
+   "corrected": true,
+   "merchant": "Apple Bill Icloud",
+   "currency": "USD"
+  },
+  {
+   "id": "d03f94d4-316e-5a73-b390-d869565322d5",
+   "date": "2026-06-14",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -15.86,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "4650c32b-8e59-5ff0-a1e9-a32ff0380d90",
+   "date": "2026-06-14",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -71.68,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "1bb6e284-1399-5001-8f5e-a61875ef42e8",
+   "date": "2026-06-13",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -29.05,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "d0f6dc2b-63ba-503f-83dd-c2922ca4b29f",
+   "date": "2026-06-12",
+   "description": "CON EDISON BILL PAYMENT",
+   "amount": -82.42,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Con Edison Bill Payment",
+   "currency": "USD"
+  },
+  {
+   "id": "d1b68412-95a8-5041-94e0-c11a1a188589",
+   "date": "2026-06-10",
+   "description": "SHAKE SHACK 1042",
+   "amount": -14.39,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "61b7734c-c947-5e8b-a2e4-cc0efc8754ac",
+   "date": "2026-06-10",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -84.98,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "470888d0-8a69-56d9-a28f-cfaa9353b98e",
+   "date": "2026-06-09",
+   "description": "SPOTIFY USA 877-778-1161",
+   "amount": -11.99,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Spotify Usa",
+   "currency": "USD"
+  },
+  {
+   "id": "35799574-dd02-535b-9dc6-3cd99e3138c1",
+   "date": "2026-06-08",
+   "description": "SHAKE SHACK 1042",
+   "amount": -15.68,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "1b3e5d6b-f763-56ce-a913-dd4ecdf49ac9",
+   "date": "2026-06-07",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -23.31,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "5bd01543-b52d-5ff8-bde1-2019250fe26c",
+   "date": "2026-06-07",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -78.74,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "b8b3d58b-b230-5134-bddb-271ec7b2801e",
+   "date": "2026-06-07",
+   "description": "UNIQLO USA 5TH AVE",
+   "amount": -53.09,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Uniqlo Usa 5th Ave",
+   "currency": "USD"
+  },
+  {
+   "id": "580e1f08-58d7-572d-a4a0-3425dbf0547d",
+   "date": "2026-06-06",
+   "description": "AMC THEATRES 1204",
+   "amount": -26.39,
+   "category": "Entertainment",
+   "corrected": false,
+   "merchant": "Amc Theatres",
+   "currency": "USD"
+  },
+  {
+   "id": "a6614e75-78f9-5a0d-845a-0e951022cb8e",
+   "date": "2026-06-05",
+   "description": "NETFLIX.COM 866-579-7172",
+   "amount": -15.49,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Netflix",
+   "currency": "USD"
+  },
+  {
+   "id": "2f097876-5338-5421-b243-6700538bf429",
+   "date": "2026-06-05",
+   "description": "SHAKE SHACK 1042",
+   "amount": -15.51,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "3f2db702-0a24-5bec-875f-9d93e0ac26b6",
+   "date": "2026-06-04",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -64.19,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "89501545-19f5-56e4-9c79-ffd8307c5187",
+   "date": "2026-06-03",
+   "description": "TRADER JOE'S #552",
+   "amount": -89.29,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "135c7af7-2f7f-5f71-bea1-8519dac88be7",
+   "date": "2026-06-03",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -25.7,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "0861b18f-a0cf-53c2-ac0f-62b202bb8185",
+   "date": "2026-06-02",
+   "description": "CVS/PHARMACY #04471",
+   "amount": -16.17,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Cvs Pharmacy",
+   "currency": "USD"
+  },
+  {
+   "id": "ded101ba-443d-5096-a10a-f28232735175",
+   "date": "2026-06-02",
+   "description": "SHAKE SHACK 1042",
+   "amount": -20.13,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "6c317e8d-3d05-556c-8563-f9120e967e0f",
+   "date": "2026-05-31",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -49.71,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "9caf2226-2076-5ce6-8b21-fd153b052908",
+   "date": "2026-05-29",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "30096dfc-a199-5a03-b4ae-624094119e5d",
+   "date": "2026-05-28",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -14.17,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "9bdf7543-7afd-5dd2-8977-c78c32d1f52c",
+   "date": "2026-05-28",
+   "description": "TST* LUCA TRATTORIA",
+   "amount": -89.17,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Luca Trattoria",
+   "currency": "USD"
+  },
+  {
+   "id": "44d0988d-9cee-5b23-b6dc-a5b9e7b06fba",
+   "date": "2026-05-27",
+   "description": "TRADER JOE'S #552",
+   "amount": -63.81,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "a210bd93-e3da-524f-b2ee-753121578681",
+   "date": "2026-05-26",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -21.4,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "5e5cb8ab-4428-554f-80a2-c08110538bc7",
+   "date": "2026-05-24",
+   "description": "CVS/PHARMACY #04471",
+   "amount": -31.56,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Cvs Pharmacy",
+   "currency": "USD"
+  },
+  {
+   "id": "cf98f3f5-0081-554f-a75c-d92f4ad2afe8",
+   "date": "2026-05-24",
+   "description": "KEY FOOD SUPERMARKET",
+   "amount": -38.69,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Key Food Supermarket",
+   "currency": "USD"
+  },
+  {
+   "id": "eb23e789-eb77-514c-9e55-0465e0d37503",
+   "date": "2026-05-24",
+   "description": "UBER *TRIP HELP.UBER.COM",
+   "amount": -23.05,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Uber Trip",
+   "currency": "USD"
+  },
+  {
+   "id": "deb27208-0c48-5fd8-8f0c-ce9b1c4d3c6b",
+   "date": "2026-05-22",
+   "description": "SPECTRUM INTERNET AUTOPAY",
+   "amount": -69.99,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Spectrum Internet Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "db92bf6b-0d0d-5a4f-9ea6-f02c4e1b42f6",
+   "date": "2026-05-21",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "21073ad3-a59c-5c9c-8e3c-93ac4e5b6cc6",
+   "date": "2026-05-21",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -4.97,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "81318200-8369-50ef-ab40-4f84c64c5a15",
+   "date": "2026-05-20",
+   "description": "SHAKE SHACK 1042",
+   "amount": -18.73,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "1e727ebd-0a4e-5426-8f61-8053457d6433",
+   "date": "2026-05-20",
+   "description": "TRADER JOE'S #552",
+   "amount": -44.48,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "32ca3521-4d73-53b9-96e0-9371e60b132b",
+   "date": "2026-05-19",
+   "description": "AMAZON MKTPL*2K4L19",
+   "amount": -21.51,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Amazon Mktpl",
+   "currency": "USD"
+  },
+  {
+   "id": "bb5beefa-fd08-5805-ad23-af7e49ac6890",
+   "date": "2026-05-19",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -14.68,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "be51abea-a704-595a-87e5-848eba2ccb80",
+   "date": "2026-05-18",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -35.94,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "1e5aa489-d17b-5ccb-8468-97735ace0514",
+   "date": "2026-05-18",
+   "description": "VERIZON WIRELESS AUTOPAY",
+   "amount": -85.0,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Verizon Wireless Autopay",
+   "currency": "USD"
+  },
+  {
+   "id": "469ee0bf-f4f5-5235-b98e-7ec6973387f8",
+   "date": "2026-05-17",
+   "description": "PLANET FITNESS CLUB FEES",
+   "amount": -24.99,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Planet Fitness Club Fees",
+   "currency": "USD"
+  },
+  {
+   "id": "dfec3ca1-68fe-5643-af3e-afa050107820",
+   "date": "2026-05-17",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -15.37,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "740a5f01-43b9-54ad-94a4-71054967ec45",
+   "date": "2026-05-17",
+   "description": "TRADER JOE'S #552",
+   "amount": -49.81,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "1bfdf153-ece4-5136-955e-d83231215962",
+   "date": "2026-05-16",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "a6e56a3e-b70d-52a2-adc8-bbeaabac00b7",
+   "date": "2026-05-15",
+   "description": "PAYROLL DIRECT DEP NORTHWIND LABS",
+   "amount": 2150.0,
+   "category": "Income",
+   "corrected": false,
+   "merchant": "Payroll Direct Dep Northwind",
+   "currency": "USD"
+  },
+  {
+   "id": "13991d7b-4109-5082-8fe1-7d6f77d02483",
+   "date": "2026-05-15",
+   "description": "TARGET 00012345",
+   "amount": -39.93,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Target",
+   "currency": "USD"
+  },
+  {
+   "id": "201c8965-9538-5a94-9887-bfab3c5ff5f8",
+   "date": "2026-05-14",
+   "description": "APPLE.COM/BILL ICLOUD",
+   "amount": -2.99,
+   "category": "Subscriptions",
+   "corrected": true,
+   "merchant": "Apple Bill Icloud",
+   "currency": "USD"
+  },
+  {
+   "id": "46ee6260-a30d-5ab6-ae84-0b83ae00460b",
+   "date": "2026-05-14",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -24.81,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "1a00f777-02a0-53a6-9404-c59e17768807",
+   "date": "2026-05-13",
+   "description": "WHOLEFDS MKT #10234",
+   "amount": -68.4,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Wholefds Mkt",
+   "currency": "USD"
+  },
+  {
+   "id": "492b388f-22fa-59a7-a60d-ee1f4b5a564f",
+   "date": "2026-05-12",
+   "description": "CON EDISON BILL PAYMENT",
+   "amount": -69.93,
+   "category": "Utilities",
+   "corrected": false,
+   "merchant": "Con Edison Bill Payment",
+   "currency": "USD"
+  },
+  {
+   "id": "e44d676b-40a7-596c-98f7-83f9f9208f66",
+   "date": "2026-05-12",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "10af05d0-815d-512d-acd5-bc1a965d0b16",
+   "date": "2026-05-11",
+   "description": "SHAKE SHACK 1042",
+   "amount": -19.56,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "4e415cd4-bcdb-5179-97fe-284b289f4cb7",
+   "date": "2026-05-10",
+   "description": "TRADER JOE'S #552",
+   "amount": -80.7,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "00dd0981-bd40-59e5-a8b2-0022225eab7b",
+   "date": "2026-05-09",
+   "description": "SPOTIFY USA 877-778-1161",
+   "amount": -11.99,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Spotify Usa",
+   "currency": "USD"
+  },
+  {
+   "id": "46bc4db9-35fe-55c7-ad69-eadd35149793",
+   "date": "2026-05-08",
+   "description": "CVS/PHARMACY #04471",
+   "amount": -31.81,
+   "category": "Health",
+   "corrected": false,
+   "merchant": "Cvs Pharmacy",
+   "currency": "USD"
+  },
+  {
+   "id": "cac06d94-c7df-52f4-a848-490345f2c778",
+   "date": "2026-05-08",
+   "description": "MTA*NYCT PAYGO",
+   "amount": -2.9,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Mta Nyct Paygo",
+   "currency": "USD"
+  },
+  {
+   "id": "ed134e52-d7f5-5453-bfd3-e0207adb33f5",
+   "date": "2026-05-08",
+   "description": "UNIQLO USA 5TH AVE",
+   "amount": -44.78,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Uniqlo Usa 5th Ave",
+   "currency": "USD"
+  },
+  {
+   "id": "c8d58ff9-0561-5b82-8a8a-224911fc6aa9",
+   "date": "2026-05-07",
+   "description": "CHIPOTLE 2291",
+   "amount": -15.2,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Chipotle",
+   "currency": "USD"
+  },
+  {
+   "id": "14b703b8-3dc4-524d-9dcd-73c3e17f966d",
+   "date": "2026-05-06",
+   "description": "SWEETGREEN BLEECKER",
+   "amount": -15.56,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Sweetgreen Bleecker",
+   "currency": "USD"
+  },
+  {
+   "id": "6d4b258d-4f1b-58ff-8cad-328f8cf95f2d",
+   "date": "2026-05-06",
+   "description": "TARGET 00012345",
+   "amount": -23.91,
+   "category": "Shopping",
+   "corrected": false,
+   "merchant": "Target",
+   "currency": "USD"
+  },
+  {
+   "id": "0e64bdea-5cab-51f7-8f77-8b3a15fd74d3",
+   "date": "2026-05-06",
+   "description": "TRADER JOE'S #552",
+   "amount": -52.26,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "b7c2b2f0-39ca-57dc-a5c1-c58f2c48e1a7",
+   "date": "2026-05-05",
+   "description": "NETFLIX.COM 866-579-7172",
+   "amount": -15.49,
+   "category": "Subscriptions",
+   "corrected": false,
+   "merchant": "Netflix",
+   "currency": "USD"
+  },
+  {
+   "id": "bf0e83fd-3a6f-5bd0-9e7f-5f45e99aaddf",
+   "date": "2026-05-04",
+   "description": "SHAKE SHACK 1042",
+   "amount": -16.84,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  },
+  {
+   "id": "85d42559-7b87-56d7-834a-94b6b88c0b3a",
+   "date": "2026-05-03",
+   "description": "DOORDASH*THAI BASIL",
+   "amount": -31.8,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Doordash Thai Basil",
+   "currency": "USD"
+  },
+  {
+   "id": "d2f0c624-4ee5-5698-8ac2-676f21594460",
+   "date": "2026-05-03",
+   "description": "TRADER JOE'S #552",
+   "amount": -82.77,
+   "category": "Groceries",
+   "corrected": false,
+   "merchant": "Trader Joe's",
+   "currency": "USD"
+  },
+  {
+   "id": "53dd8168-f3ff-5422-b716-a63af16e0ff2",
+   "date": "2026-05-02",
+   "description": "LYFT *RIDE SAT 8PM",
+   "amount": -24.59,
+   "category": "Transport",
+   "corrected": false,
+   "merchant": "Lyft Ride Sat 8pm",
+   "currency": "USD"
+  },
+  {
+   "id": "55e829ef-48d6-536a-8a3a-1bc0561bd323",
+   "date": "2026-05-02",
+   "description": "SQ *BLUE BOTTLE COFFEE",
+   "amount": -7.27,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Blue Bottle Coffee",
+   "currency": "USD"
+  },
+  {
+   "id": "a361361f-fd7a-5fcd-a7c3-b172261aaa65",
+   "date": "2026-05-01",
+   "description": "SHAKE SHACK 1042",
+   "amount": -17.16,
+   "category": "Dining",
+   "corrected": false,
+   "merchant": "Shake Shack",
+   "currency": "USD"
+  }
+ ],
+ "analytics": {
+  "currency": "USD",
+  "reference_month": "2026-11",
+  "recurring": [
+   {
+    "merchant": "Verizon Wireless Autopay",
+    "category": "Utilities",
+    "cadence": "monthly",
+    "amount": 85.0,
+    "annual_cost": 1020.0,
+    "occurrences": 7,
+    "last_date": "2026-11-18",
+    "next_date": "2026-12-18"
+   },
+   {
+    "merchant": "Spectrum Internet Autopay",
+    "category": "Utilities",
+    "cadence": "monthly",
+    "amount": 69.99,
+    "annual_cost": 839.88,
+    "occurrences": 7,
+    "last_date": "2026-11-22",
+    "next_date": "2026-12-22"
+   },
+   {
+    "merchant": "Planet Fitness Club Fees",
+    "category": "Health",
+    "cadence": "monthly",
+    "amount": 24.99,
+    "annual_cost": 299.88,
+    "occurrences": 7,
+    "last_date": "2026-11-17",
+    "next_date": "2026-12-17"
+   },
+   {
+    "merchant": "Netflix",
+    "category": "Subscriptions",
+    "cadence": "monthly",
+    "amount": 15.49,
+    "annual_cost": 185.88,
+    "occurrences": 7,
+    "last_date": "2026-11-05",
+    "next_date": "2026-12-05"
+   },
+   {
+    "merchant": "Spotify Usa",
+    "category": "Subscriptions",
+    "cadence": "monthly",
+    "amount": 11.99,
+    "annual_cost": 143.88,
+    "occurrences": 7,
+    "last_date": "2026-11-09",
+    "next_date": "2026-12-09"
+   },
+   {
+    "merchant": "Steam Purchase",
+    "category": "Entertainment",
+    "cadence": "quarterly",
+    "amount": 19.99,
+    "annual_cost": 79.96,
+    "occurrences": 2,
+    "last_date": "2026-10-20",
+    "next_date": "2027-01-20"
+   },
+   {
+    "merchant": "Apple Bill Icloud",
+    "category": "Subscriptions",
+    "cadence": "monthly",
+    "amount": 2.99,
+    "annual_cost": 35.88,
+    "occurrences": 7,
+    "last_date": "2026-11-14",
+    "next_date": "2026-12-14"
+   }
+  ],
+  "anomalies": [
+   {
+    "transaction_id": "1d9e2026-4569-5dca-89ae-fea84508632b",
+    "category": "Shopping",
+    "amount": 349.99,
+    "typical": 47.06,
+    "times_typical": 7.4
+   },
+   {
+    "transaction_id": "99668aa4-380e-5910-aa0e-60d5dbd7e9dd",
+    "category": "Dining",
+    "amount": 214.0,
+    "typical": 16.93,
+    "times_typical": 12.6
+   },
+   {
+    "transaction_id": "9bdf7543-7afd-5dd2-8977-c78c32d1f52c",
+    "category": "Dining",
+    "amount": 89.17,
+    "typical": 16.93,
+    "times_typical": 5.3
+   },
+   {
+    "transaction_id": "28676ffb-1794-5b90-a176-d341f0b7a60d",
+    "category": "Dining",
+    "amount": 89.15,
+    "typical": 16.93,
+    "times_typical": 5.3
+   },
+   {
+    "transaction_id": "43b0189d-7372-5fdd-8658-e2402892de4c",
+    "category": "Dining",
+    "amount": 86.7,
+    "typical": 16.93,
+    "times_typical": 5.1
+   },
+   {
+    "transaction_id": "d3b89e9a-76cd-5c1a-9fe6-dfd1cdf1d0de",
+    "category": "Dining",
+    "amount": 85.51,
+    "typical": 16.93,
+    "times_typical": 5.1
+   },
+   {
+    "transaction_id": "38b4f0a7-7a13-5a49-868c-cdb034c55794",
+    "category": "Dining",
+    "amount": 81.34,
+    "typical": 16.93,
+    "times_typical": 4.8
+   },
+   {
+    "transaction_id": "c720dd1b-8c9b-5d31-9e94-f53837324169",
+    "category": "Dining",
+    "amount": 79.52,
+    "typical": 16.93,
+    "times_typical": 4.7
+   },
+   {
+    "transaction_id": "5bd01543-b52d-5ff8-bde1-2019250fe26c",
+    "category": "Dining",
+    "amount": 78.74,
+    "typical": 16.93,
+    "times_typical": 4.7
+   },
+   {
+    "transaction_id": "ecd1dc97-22b8-5660-b583-41935ce22aec",
+    "category": "Dining",
+    "amount": 76.46,
+    "typical": 16.93,
+    "times_typical": 4.5
+   },
+   {
+    "transaction_id": "4932c166-a419-53bd-8a1b-689a503e603f",
+    "category": "Dining",
+    "amount": 75.02,
+    "typical": 16.93,
+    "times_typical": 4.4
+   },
+   {
+    "transaction_id": "5517bfe8-e9e3-51bf-b806-0c918c5ef5c5",
+    "category": "Dining",
+    "amount": 74.62,
+    "typical": 16.93,
+    "times_typical": 4.4
+   },
+   {
+    "transaction_id": "2e3ad97c-d0de-5ca2-8933-ba2aafbfdc67",
+    "category": "Dining",
+    "amount": 73.64,
+    "typical": 16.93,
+    "times_typical": 4.3
+   },
+   {
+    "transaction_id": "ab9c6a82-21ed-579d-ad04-6875d4fb96c8",
+    "category": "Dining",
+    "amount": 73.01,
+    "typical": 16.93,
+    "times_typical": 4.3
+   },
+   {
+    "transaction_id": "35e18187-9ab7-5517-afab-d1e2d29b9e02",
+    "category": "Dining",
+    "amount": 71.07,
+    "typical": 16.93,
+    "times_typical": 4.2
+   }
+  ],
+  "monthly": [
+   {
+    "month": "2026-05",
+    "spending": 1426.38,
+    "income": 4300.0
+   },
+   {
+    "month": "2026-06",
+    "spending": 1613.94,
+    "income": 4300.0
+   },
+   {
+    "month": "2026-07",
+    "spending": 1562.41,
+    "income": 4300.0
+   },
+   {
+    "month": "2026-08",
+    "spending": 2607.5,
+    "income": 4300.0
+   },
+   {
+    "month": "2026-09",
+    "spending": 1792.25,
+    "income": 4300.0
+   },
+   {
+    "month": "2026-10",
+    "spending": 1962.6,
+    "income": 4300.0
+   },
+   {
+    "month": "2026-11",
+    "spending": 1694.19,
+    "income": 4300.0
+   }
+  ],
+  "projection": {
+   "month": "2026-11",
+   "spent_so_far": 1694.19,
+   "projected": 1694.19,
+   "days_elapsed": 30,
+   "days_in_month": 30
+  },
+  "payday": {
+   "paydays": 14,
+   "daily_after": 61.93,
+   "daily_rest": 41.84,
+   "ratio": 1.48
+  }
+ },
+ "insights": [
+  {
+   "id": "36a29230-dc41-4eda-a619-f9da7c64a080",
+   "text": "Best Buy at $350 was 7.4\u00d7 your usual Shopping spend",
+   "type": "negative"
+  },
+  {
+   "id": "69883c28-a4d7-4e04-a74d-d22380b49bdb",
+   "text": "You spend 63% more per day on weekends",
+   "type": "negative"
+  },
+  {
+   "id": "fa1cac16-f8cf-436f-93a5-128384aed318",
+   "text": "You spend 48% more per day in the week after payday",
+   "type": "negative"
+  },
+  {
+   "id": "7f56bde4-dfea-4507-a84b-96fb63c6d83a",
+   "text": "28% of your spending goes to Dining",
+   "type": "neutral"
+  },
+  {
+   "id": "cb0d48ec-445d-4d8c-be72-bc98295a6bef",
+   "text": "Spending was down 14% in November vs October",
+   "type": "positive"
+  }
+ ],
+ "budgets": [
+  {
+   "category": "Dining",
+   "limit": 320.0
+  },
+  {
+   "category": "Groceries",
+   "limit": 450.0
+  },
+  {
+   "category": "Transport",
+   "limit": 140.0
+  },
+  {
+   "category": "Shopping",
+   "limit": 220.0
+  },
+  {
+   "category": "Entertainment",
+   "limit": 90.0
+  },
+  {
+   "category": "Utilities",
+   "limit": 260.0
+  },
+  {
+   "category": "Subscriptions",
+   "limit": 40.0
+  },
+  {
+   "category": "Health",
+   "limit": 80.0
+  }
+ ]
+}

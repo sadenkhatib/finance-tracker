@@ -54,8 +54,8 @@ export function TransactionTable({
     if (typeFilter === 'Expense') list = list.filter((t) => t.amount < 0);
 
     list.sort((a, b) => {
-      if (sortKey === 'date')        return sortDir * b.date.localeCompare(a.date);
-      if (sortKey === 'amount')      return sortDir * (Math.abs(b.amount) - Math.abs(a.amount));
+      if (sortKey === 'date')        return sortDir * a.date.localeCompare(b.date);
+      if (sortKey === 'amount')      return sortDir * (Math.abs(a.amount) - Math.abs(b.amount));
       if (sortKey === 'description') return sortDir * a.description.localeCompare(b.description);
       return 0;
     });
@@ -64,7 +64,7 @@ export function TransactionTable({
 
   const toggleSort = (col: SortKey) => {
     if (sortKey === col) setSortDir((d) => (d === 1 ? -1 : 1));
-    else { setSortKey(col); setSortDir(-1); }
+    else { setSortKey(col); setSortDir(col === 'description' ? 1 : -1); }
   };
 
   const totalIn  = filtered.filter((t) => t.amount > 0).reduce((s, t) => s + t.amount, 0);
@@ -117,7 +117,7 @@ export function TransactionTable({
       </div>
 
       {/* Summary pills */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 220px))', gap: 16 }}>
+      <div className="summary-grid">
         {[
           { label: 'Money in',  val: fmt(totalIn, currency),  color: C.green,            bg: C.greenLight },
           { label: 'Money out', val: fmt(totalOut, currency), color: C.red,              bg: C.redLight   },
@@ -133,12 +133,13 @@ export function TransactionTable({
               borderRadius: 16,
               padding: '14px 18px 16px',
             }}
+            className="summary-tile"
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 500, color: C.textMid, marginBottom: 8 }}>
               <span style={{ width: 7, height: 7, borderRadius: 2, background: p.color }} />
               {p.label}
             </div>
-            <div style={{ fontFamily: FONT.display, fontSize: 22, fontWeight: 600, letterSpacing: '-0.03em', color: ink(p.label === 'Net' ? p.color : C.text) }}>{p.val}</div>
+            <div className="summary-value" style={{ fontFamily: FONT.display, fontSize: 22, fontWeight: 600, letterSpacing: '-0.03em', color: ink(p.label === 'Net' ? p.color : C.text) }}>{p.val}</div>
           </div>
         ))}
       </div>
@@ -155,7 +156,7 @@ export function TransactionTable({
             flexWrap: 'wrap',
           }}
         >
-          <div style={{ position: 'relative', flex: '0 0 220px' }}>
+          <div className="search-wrap" style={{ position: 'relative', flex: '0 0 220px' }}>
             <span
               style={{
                 position: 'absolute',
@@ -201,21 +202,22 @@ export function TransactionTable({
         </div>
 
         {/* Table */}
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <div className="table-scroll">
+        <table className="tx-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ borderBottom: `1px solid ${C.border}` }}>
               <th className="th-sort" style={thStyle('description')} onClick={() => toggleSort('description')}>
                 Description <SortIcon col="description" />
               </th>
               <th style={thStyle()}>Category</th>
-              <th className="th-sort" style={thStyle('date')} onClick={() => toggleSort('date')}>
+              <th className="th-sort hide-sm" style={thStyle('date')} onClick={() => toggleSort('date')}>
                 Date <SortIcon col="date" />
               </th>
               <th className="th-sort" style={thStyle('amount')} onClick={() => toggleSort('amount')}>
                 Amount <SortIcon col="amount" />
               </th>
-              <th style={thStyle()}>Type</th>
-              <th style={{ padding: '11px 20px' }} />
+              <th className="hide-sm" style={thStyle()}>Type</th>
+              <th className="hide-sm" style={{ padding: '11px 20px' }} />
             </tr>
           </thead>
           <tbody>
@@ -232,6 +234,7 @@ export function TransactionTable({
                   <td style={{ padding: '14px 20px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                       <div
+                        className="hide-sm"
                         style={{
                           width: 38,
                           height: 38,
@@ -248,6 +251,9 @@ export function TransactionTable({
                       <div>
                         <div style={{ fontSize: 14, fontWeight: 600, color: C.text }}>
                           {tx.description}
+                        </div>
+                        <div className="show-sm" style={{ fontSize: 12, color: C.textLight, marginTop: 2 }}>
+                          {fmtDate(tx.date)}
                         </div>
                         {tx.corrected && (
                           <div style={{ fontSize: 11, color: ink(C.brand), marginTop: 2 }}>Corrected</div>
@@ -300,7 +306,7 @@ export function TransactionTable({
                       </Badge>
                     )}
                   </td>
-                  <td style={{ padding: '14px 20px', fontSize: 14, color: C.textMid }}>
+                  <td className="hide-sm" style={{ padding: '14px 20px', fontSize: 14, color: C.textMid }}>
                     {fmtDate(tx.date)}
                   </td>
                   <td
@@ -315,7 +321,7 @@ export function TransactionTable({
                   >
                     {isPos ? '+' : ''}{fmt(Math.abs(tx.amount), tx.currency ?? currency)}
                   </td>
-                  <td style={{ padding: '14px 20px' }}>
+                  <td className="hide-sm" style={{ padding: '14px 20px' }}>
                     <Badge
                       color={isPos ? C.green : C.red}
                       bg={isPos ? C.greenLight : C.redLight}
@@ -323,7 +329,7 @@ export function TransactionTable({
                       {isPos ? 'Income' : 'Expense'}
                     </Badge>
                   </td>
-                  <td style={{ padding: '14px 20px' }}>
+                  <td className="hide-sm" style={{ padding: '14px 20px' }}>
                     {confirmDelete === tx.id ? (
                       <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                         <button
@@ -353,6 +359,7 @@ export function TransactionTable({
             })}
           </tbody>
         </table>
+        </div>
 
         {filtered.length === 0 && (
           <div style={{ padding: 48, textAlign: 'center', color: C.textLight, fontSize: 15 }}>

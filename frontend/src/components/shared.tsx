@@ -71,7 +71,7 @@ interface StatCardProps {
 
 export function StatCard({ label, value, sub, accent, icon, trend }: StatCardProps) {
   return (
-    <Card style={{ padding: '20px 22px 22px' }}>
+    <Card className="stat-card" style={{ padding: '20px 22px 22px' }}>
       <div
         style={{
           display: 'flex',
@@ -98,6 +98,7 @@ export function StatCard({ label, value, sub, accent, icon, trend }: StatCardPro
         <div style={{ fontSize: 13, fontWeight: 500, color: C.textMid }}>{label}</div>
       </div>
       <div
+        className="stat-value"
         style={{
           fontFamily: FONT.display,
           fontSize: 28,

@@ -50,7 +50,7 @@ export function InsightChips({ transactions }: InsightChipsProps) {
   if (insights.length === 0) return null;
 
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+    <div className="chip-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
       {insights.map((insight) => {
         const { color } = chipTheme(insight.type);
         return (

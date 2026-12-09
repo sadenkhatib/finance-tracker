@@ -56,7 +56,7 @@ export function Overview({ transactions: all, analytics }: OverviewProps) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
 
       {analytics && (analytics.projection || analytics.payday) && (
-        <div style={{ display: 'grid', gridTemplateColumns: analytics.payday ? '1fr 1fr' : '1fr', gap: 16 }}>
+        <div className={analytics.payday ? 'grid-2' : undefined} style={{ display: 'grid', gap: 16 }}>
           {analytics.projection && (
             <ForecastCard projection={analytics.projection} usual={usual} money={money} />
           )}
@@ -65,7 +65,7 @@ export function Overview({ transactions: all, analytics }: OverviewProps) {
       )}
 
       {/* Trend + Donut */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 16 }}>
+      <div className="grid-main-side" style={{ ['--side' as string]: '340px' }}>
         <Card>
           <div style={{ ...cardTitle, marginBottom: 4 }}>7-month trend</div>
           <div style={{ fontSize: 13, color: C.textLight, marginBottom: 20 }}>Income vs spending</div>

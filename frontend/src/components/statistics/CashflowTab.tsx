@@ -35,7 +35,7 @@ export function CashflowTab({ monthly, keys, currency }: Props) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
+      <div className="stat-grid" style={{ display: 'grid', gap: 16 }}>
         <StatCard label="Money in" value={money(flow.income)} icon="trendUp" accent={C.blue} sub="Income only, transfers left out" />
         <StatCard label="Money out" value={money(flow.spending)} icon="trendDown" accent={C.red} sub="Spending, transfers left out" />
         <StatCard

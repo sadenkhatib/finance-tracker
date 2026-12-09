@@ -92,7 +92,7 @@ export function Budgets({ transactions }: BudgetsProps) {
       </div>
 
       {/* Overview cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
+      <div className="stat-grid" style={{ display: 'grid', gap: 16 }}>
         <StatCard label="Total budget"   value={money(totalLimit)}              icon="target" accent={C.blue}  sub="Monthly limit" />
         <StatCard label="Total spent"    value={money(totalSpent)}              icon="card" accent={C.red}   sub={`${overallPct.toFixed(1)}% of budget used`} />
         <StatCard label="Remaining"      value={money(totalLimit - totalSpent)} icon="check" accent={C.green} sub="Available to spend" />
@@ -123,7 +123,7 @@ export function Budgets({ transactions }: BudgetsProps) {
       </Card>
 
       {/* Category cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', gap: 16 }}>
         {budgets.map((b) => {
           const pct      = b.limit > 0 ? Math.min(100, (b.spent / b.limit) * 100) : 0;
           const barColor = pct >= 100 ? C.red : pct >= 85 ? C.amber : C.green;

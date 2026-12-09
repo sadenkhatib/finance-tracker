@@ -62,6 +62,8 @@ const NAV_COLOR: Record<string, string> = {
 interface SidebarProps {
   active: Screen;
   onNav: (screen: Screen) => void;
+  /** Set in demo mode: the account menu offers sign-up and leaving instead. */
+  onExitDemo?: (to: 'landing' | 'signup') => void;
 }
 
 const SettingsIcon = () => (
@@ -71,7 +73,7 @@ const SettingsIcon = () => (
   </svg>
 );
 
-export function Sidebar({ active, onNav }: SidebarProps) {
+export function Sidebar({ active, onNav, onExitDemo }: SidebarProps) {
   const { user, signOut } = useAuth();
   const [showMenu, setShowMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -87,17 +89,18 @@ export function Sidebar({ active, onNav }: SidebarProps) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [showMenu]);
 
-  const email       = user?.email ?? '';
-  const displayName = (user?.user_metadata?.full_name as string | undefined) || email.split('@')[0] || 'You';
+  const email       = onExitDemo ? 'Sample data' : user?.email ?? '';
+  const displayName = onExitDemo ? 'Demo account' : (user?.user_metadata?.full_name as string | undefined) || email.split('@')[0] || 'You';
   const initial     = displayName.charAt(0).toUpperCase();
 
   return (
     <div
+      className="app-sidebar"
       style={{
         width: 232,
         background: C.sidebar,
         borderRight: `1px solid ${C.border}`,
-        height: '100vh',
+        height: '100%',
         display: 'flex',
         flexDirection: 'column',
         padding: '24px 0 20px',
@@ -149,6 +152,20 @@ export function Sidebar({ active, onNav }: SidebarProps) {
               zIndex: 100,
             }}
           >
+            {onExitDemo ? (
+              <>
+                <div style={{ padding: '8px 12px 10px', color: C.textMid, fontSize: 12, lineHeight: 1.5 }}>
+                  You're exploring sample data. Changes aren't saved.
+                </div>
+                <button onClick={() => onExitDemo('signup')} className="menu-item" style={{ marginBottom: 2, fontWeight: 600 }}>
+                  Create an account
+                </button>
+                <button onClick={() => onExitDemo('landing')} className="menu-item">
+                  Leave the demo
+                </button>
+              </>
+            ) : (
+            <>
             <div style={{ padding: '8px 12px 10px' }}>
               <div style={{ color: C.textLight, fontSize: 11, marginBottom: 2 }}>Signed in as</div>
               <div style={{ color: C.text, fontSize: 12, fontWeight: 600, wordBreak: 'break-all' }}>{email}</div>
@@ -173,6 +190,8 @@ export function Sidebar({ active, onNav }: SidebarProps) {
               </svg>
               Sign out
             </button>
+            </>
+            )}
           </div>
         )}
 

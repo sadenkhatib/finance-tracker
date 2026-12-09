@@ -1,4 +1,6 @@
 import { supabase } from '../lib/supabase';
+import { isDemo } from '../demo/demoMode';
+import { demoApi } from '../demo/demoApi';
 import type {
   Transaction,
   Insight,
@@ -40,7 +42,7 @@ const json = (method: string, body: unknown): RequestInit => ({
   body: JSON.stringify(body),
 });
 
-export const api = {
+const live = {
   getTransactions: (): Promise<Transaction[]> =>
     request<Transaction[]>('/transactions'),
 
@@ -70,4 +72,17 @@ export const api = {
 
   putBudget: (category: Category, limit: number): Promise<Budget> =>
     request<Budget>(`/budgets/${encodeURIComponent(category)}`, json('PUT', { limit })),
+};
+
+/** Every call goes live, or to the in-memory demo data in demo mode. */
+export const api: typeof live = {
+  getTransactions: () => (isDemo() ? demoApi.getTransactions() : live.getTransactions()),
+  uploadCSV: (file) => (isDemo() ? demoApi.uploadCSV() : live.uploadCSV(file)),
+  createTransaction: (tx) => (isDemo() ? demoApi.createTransaction(tx) : live.createTransaction(tx)),
+  deleteTransaction: (id) => (isDemo() ? demoApi.deleteTransaction(id) : live.deleteTransaction(id)),
+  postCorrection: (payload) => (isDemo() ? demoApi.postCorrection(payload) : live.postCorrection(payload)),
+  getInsights: () => (isDemo() ? demoApi.getInsights() : live.getInsights()),
+  getAnalytics: () => (isDemo() ? demoApi.getAnalytics() : live.getAnalytics()),
+  getBudgets: () => (isDemo() ? demoApi.getBudgets() : live.getBudgets()),
+  putBudget: (category, limit) => (isDemo() ? demoApi.putBudget(category, limit) : live.putBudget(category, limit)),
 };

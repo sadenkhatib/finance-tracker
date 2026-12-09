@@ -36,7 +36,7 @@ export function RecurringCard({ recurring, currency }: RecurringCardProps) {
   const money = (n: number) => fmt(n, currency);
 
   return (
-    <Card style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: 32, alignItems: 'start' }}>
+    <Card className="grid-recurring">
       <div>
         <div style={{ fontFamily: FONT.display, fontSize: 16, fontWeight: 600, color: C.text, letterSpacing: '-0.02em' }}>Recurring payments</div>
         <div

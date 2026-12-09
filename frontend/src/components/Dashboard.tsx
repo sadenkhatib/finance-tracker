@@ -92,7 +92,7 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
       <InsightChips transactions={transactions} />
 
       {/* Stat cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
+      <div className="stat-grid" style={{ display: 'grid', gap: 16 }}>
         <StatCard label="Net Balance"      value={money(balance)} icon="wallet" accent={C.blue}   sub="All time" />
         <StatCard label="Monthly Income"   value={money(income)}  icon="trendUp" accent={C.green}  sub={monthLabel} />
         <StatCard label="Monthly Spending" value={money(expense)} icon="trendDown" accent={C.red}    sub={monthLabel} />
@@ -100,7 +100,7 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
       </div>
 
       {/* Chart + Breakdown */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 16 }}>
+      <div className="grid-main-side" style={{ ['--side' as string]: '320px' }}>
         <Card>
           <div style={{ ...cardTitle, marginBottom: 4 }}>Income vs spending</div>
           <div style={{ fontSize: 13, color: C.textLight, marginBottom: 20 }}>Last 7 months</div>
@@ -155,12 +155,14 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
             View all
           </button>
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <div className="table-scroll">
+        <table className="tx-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
               {['Description', 'Category', 'Date', 'Amount', ''].map((h) => (
                 <th
                   key={h}
+                  className={h === 'Date' || h === '' ? 'hide-sm' : undefined}
                   style={{
                     padding: '10px 20px',
                     textAlign: 'left',
@@ -190,6 +192,7 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
                   <td style={{ padding: '14px 20px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                       <div
+                        className="hide-sm"
                         style={{
                           width: 38,
                           height: 38,
@@ -203,8 +206,13 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
                       >
                         <Icon name={meta.icon} size={17} color={ink(meta.color)} />
                       </div>
-                      <span style={{ fontSize: 14, fontWeight: 600, color: C.text }}>
-                        {tx.description}
+                      <span>
+                        <span style={{ display: 'block', fontSize: 14, fontWeight: 600, color: C.text }}>
+                          {tx.description}
+                        </span>
+                        <span className="show-sm" style={{ fontSize: 12, color: C.textLight, marginTop: 2 }}>
+                          {fmtDate(tx.date)}
+                        </span>
                       </span>
                     </div>
                   </td>
@@ -213,7 +221,7 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
                       {tx.category}
                     </Badge>
                   </td>
-                  <td style={{ padding: '14px 20px', fontSize: 14, color: C.textMid }}>
+                  <td className="hide-sm" style={{ padding: '14px 20px', fontSize: 14, color: C.textMid }}>
                     {fmtDate(tx.date)}
                   </td>
                   <td
@@ -228,7 +236,7 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
                   >
                     {isPos ? '+' : ''}{fmt(Math.abs(tx.amount), tx.currency ?? currency)}
                   </td>
-                  <td style={{ padding: '14px 20px' }}>
+                  <td className="hide-sm" style={{ padding: '14px 20px' }}>
                     <Badge
                       color={isPos ? C.green : C.red}
                       bg={isPos ? C.greenLight : C.redLight}
@@ -241,6 +249,7 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
             })}
           </tbody>
         </table>
+        </div>
       </Card>
     </div>
   );

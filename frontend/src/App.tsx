@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { DemoBar } from './components/DemoBar';
+import { enterDemo, leaveDemo, useDemo } from './demo/demoMode';
+import { MobileTabBar, MobileTopBar } from './components/MobileNav';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AuthPage } from './components/AuthPage';
 import type { Mode } from './components/AuthPage';
@@ -79,6 +82,7 @@ function Banner({
 
 function AppShell() {
   const { user, loading } = useAuth();
+  const demo = useDemo();
 
   const [screen, setScreen] = useState<Screen>(() => {
     const saved = localStorage.getItem('clarity_screen');
@@ -100,7 +104,7 @@ function AppShell() {
     correctCategory,
     addTransaction,
     removeTransaction,
-  } = useTransactions(user?.id ?? null);
+  } = useTransactions(demo ? 'demo' : user?.id ?? null);
   const analytics = useAnalytics(transactions);
 
   const navigate = (s: Screen) => {
@@ -114,16 +118,24 @@ function AppShell() {
   };
 
   if (loading) return <LoadingScreen />;
-  if (!user) {
+  const exitDemo = (to: 'landing' | 'signup') => {
+    leaveDemo();
+    setPublicView(to);
+  };
+
+  if (!user && !demo) {
     return publicView === 'landing'
-      ? <Landing onSignIn={() => setPublicView('login')} onSignUp={() => setPublicView('signup')} />
+      ? <Landing onSignIn={() => setPublicView('login')} onSignUp={() => setPublicView('signup')} onDemo={enterDemo} />
       : <AuthPage key={publicView} initialMode={publicView} onBack={() => setPublicView('landing')} />;
   }
 
   return (
-    <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', background: C.bg }}>
-      <Sidebar active={screen} onNav={navigate} />
-      <main style={{ flex: 1, overflow: 'auto', padding: '32px 40px 48px' }}>
+    <div className="app-frame" style={{ background: C.bg }}>
+    {demo && <DemoBar onSignUp={() => exitDemo('signup')} onExit={() => exitDemo('landing')} />}
+    <div className="app-shell">
+      <Sidebar active={screen} onNav={navigate} onExitDemo={demo ? exitDemo : undefined} />
+      <MobileTopBar active={screen} onNav={navigate} onExitDemo={demo ? exitDemo : undefined} />
+      <main className="app-main">
         {txLoading ? (
           <LoadingScreen />
         ) : (
@@ -158,7 +170,7 @@ function AppShell() {
             )}
             {uploading && (
               <Banner
-                message="⏳ Processing your CSV…"
+                message="Processing your CSV…"
                 color={C.blue}
                 bg={C.blueLight}
               />
@@ -192,9 +204,12 @@ function AppShell() {
         )}
       </main>
 
+      <MobileTabBar active={screen} onNav={navigate} />
+
       {showAdd && (
         <AddModal onSave={handleSave} onClose={() => setShowAdd(false)} />
       )}
+    </div>
     </div>
   );
 }
