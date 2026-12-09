@@ -1,19 +1,112 @@
 import re
+
 import pandas as pd
+
+# ── Merchant cleaning ─────────────────────────────────────────────────────────
+# Bank descriptions bury the merchant in noise: card-processor prefixes
+# ("SQ *", "TST*"), store numbers, reference codes, phone numbers, web
+# domains and a trailing "CITY ST". These rules are generic, so they work on
+# merchants we've never seen.
+
+_LEADING_NOISE = re.compile(
+    r"^(?:PENDING\s*-\s*|ACH\s+(?:CREDIT|DEBIT)\s+|(?:DEBIT\s+)?CARD\s+PURCHASE\s+|"
+    r"CHECKCARD\s+|PURCHASE\s+|RECURRING\s+PAYMENT\s+|POS\s+)+",
+    re.IGNORECASE,
+)
+# Payment processors that prefix the real merchant name.
+_PROCESSOR_PREFIX = re.compile(r"^(?:TST|SQ|SP|PP|PY|DD|PAYPAL)\s*\*\s*", re.IGNORECASE)
+_DOMAIN = re.compile(r"\.(?:COM|NET|ORG|IO|CO|UK|DE|FR|EU)\b", re.IGNORECASE)
+_LEGAL_SUFFIXES = {"LTD", "LIMITED", "PLC", "INC", "LLC", "CORP", "CO", "BV", "AB", "SARL", "GMBH"}
+_US_STATES = {
+    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA",
+    "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ",
+    "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT",
+    "VA", "WA", "WV", "WI", "WY", "DC",
+}
+# First words of two-word city names ("SAN FRANCISCO", "NEW YORK").
+_CITY_PREFIXES = {"SAN", "SANTA", "LOS", "LAS", "NEW", "ST", "FORT", "EL", "SALT"}
+_MAX_WORDS = 4
+
+
+def _is_location_or_reference(token: str) -> bool:
+    """Store numbers, phone numbers, dates and long ids all mark the end of the name."""
+    digits = len(re.findall(r"\d", token))
+    return (
+        token.startswith("#")
+        or digits >= 3
+        or (digits > 0 and len(token) >= 5)            # reference codes like "3RZJM"
+        or bool(re.fullmatch(r"\d+/\d+", token))
+    )
+
+
+def _clean_tokens(description: str) -> list[str]:
+    text = _LEADING_NOISE.sub("", description.strip())
+    text = _PROCESSOR_PREFIX.sub("", text)
+    text = text.replace("*", " * ").replace("/", " / ").replace("#", " #")
+
+    kept: list[str] = []
+    after_star = False
+    for raw in text.split():
+        token = raw.strip(",;:-")
+        if not token or token == "/":
+            continue
+        if token == "*":
+            after_star = True
+            continue
+        if after_star and re.search(r"\d", token):     # "UBER *TRIP 5XQFD", "AMAZON.COM*MQ7TB7"
+            after_star = False
+            continue
+        after_star = False
+        if _DOMAIN.search(token):
+            if kept:
+                break                                  # "UBER TRIP HELP.UBER.COM" → stop here
+            kept.append(token[: token.index(".")])     # "NETFLIX.COM" → "NETFLIX"
+            continue
+        if _is_location_or_reference(token):
+            if kept:
+                break
+            continue
+        if token.isdigit():
+            continue
+        kept.append(token)
+
+    while len(kept) > 1 and kept[-1].upper() in _LEGAL_SUFFIXES:
+        kept.pop()
+    if len(kept) > 1 and kept[-1].upper() in _US_STATES:
+        kept.pop()                                     # state
+        if len(kept) > 1:
+            kept.pop()                                 # city
+        while len(kept) > 1 and kept[-1].upper() in _CITY_PREFIXES:
+            kept.pop()
+    return kept[:_MAX_WORDS]
+
+
+def _title(word: str) -> str:
+    if len(word) <= 2 or "&" in word:                  # BP, O2, AT&T
+        return word.upper()
+    return "-".join(part[:1].upper() + part[1:].lower() for part in word.split("-"))
+
+
+def normalise_merchant(description: str) -> str:
+    """Readable merchant name: "SQ *BLUE BOTTLE COFFEE CHICAGO IL" → "Blue Bottle Coffee"."""
+    tokens = _clean_tokens(description)
+    if not tokens:
+        return description.strip()[:40] or "Unknown"
+    name = " ".join(tokens)
+    # Leave names that already have deliberate casing ("DoorDash", "McDonald's") alone.
+    if name.isupper() or name.islower():
+        name = " ".join(_title(w) for w in tokens)
+    return name
 
 
 def derive_merchant(description: str) -> str:
-    """Extract a readable merchant name from a raw transaction description."""
-    cleaned = re.sub(r"\b\d{4,}\b", "", description)
-    cleaned = re.sub(r"[*#/\\|]", " ", cleaned)
-    cleaned = re.sub(r"\s+", " ", cleaned).strip()
-    parts = cleaned.split()
-    return " ".join(parts[:4]).title() if parts else description[:40].title()
+    """Merchant name stored on each transaction."""
+    return normalise_merchant(description)
 
 
 def merchant_key(description: str) -> str:
-    """Stable lookup key for corrections and the merchant cache."""
-    return derive_merchant(description).lower()
+    """Stable lookup key for corrections and the shared merchant cache."""
+    return re.sub(r"[^a-z0-9& ]", "", normalise_merchant(description).lower()).strip()
 
 COLUMN_ALIASES = {
     "date": [
@@ -30,6 +123,7 @@ COLUMN_ALIASES = {
     "transaction_type": ["transaction type", "type", "trans type"],
     "account": ["account name", "account", "account number"],
     "category": ["category", "transaction category"],
+    "mcc": ["mcc", "merchant category code", "mcc code"],
 }
 
 
@@ -121,6 +215,8 @@ def apply_mapping(df: pd.DataFrame, mapping: dict) -> pd.DataFrame:
         rename[mapping["account"]] = "Account Name"
     if "category" in mapping:
         rename[mapping["category"]] = "Bank Category"
+    if "mcc" in mapping:
+        rename[mapping["mcc"]] = "MCC"
     df = df.rename(columns=rename)
     if "Account Name" not in df.columns:
         df["Account Name"] = "Unknown"
@@ -152,11 +248,11 @@ def map_csv(df: pd.DataFrame) -> tuple[pd.DataFrame, dict, list]:
 
     if has_date:
         df = normalise_dates(df, mapping["date"])
-    if "description" in mapping or "account" in mapping or "category" in mapping:
+    if mapping.keys() & {"description", "account", "category", "mcc"}:
         df = apply_mapping(df, mapping)
     if has_amount:
         df = normalise_amounts(df, mapping)
 
-    keep = ["Date", "Description", "Amount", "Transaction Type", "Account Name", "Bank Category"]
+    keep = ["Date", "Description", "Amount", "Transaction Type", "Account Name", "Bank Category", "MCC"]
     df = df[[col for col in keep if col in df.columns]]
     return df, mapping, warnings
