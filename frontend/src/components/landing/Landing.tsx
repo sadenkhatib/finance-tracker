@@ -29,16 +29,16 @@ const FEATURES: {
 }[] = [
   {
     image: 'transactions',
-    title: 'Every transaction, named and sorted',
-    body: 'Upload a CSV from any bank. Clarity works out who each charge was from, files it under a category and flags anything far above your usual. Fix a category once and it sticks for that merchant in every upload after.',
+    title: 'Clean, categorised transactions',
+    body: 'Clarity turns bank shorthand into readable merchant names, puts each transaction in a category and flags charges well above your normal spend. Change a category once and it applies to that merchant from then on.',
     alt: 'The Transactions page, listing categorised transactions with money in, money out and net totals',
     cta: 'Open transactions in the demo',
     screen: 'transactions',
   },
   {
     image: 'statistics',
-    title: 'Patterns, not just totals',
-    body: 'See how this month compares with your usual one, how much more you spend in the week after payday, and where the money goes by category over the last seven months.',
+    title: 'Spending trends',
+    body: 'Compare this month with a typical one, see how your spending changes after payday, and track each category over the last seven months.',
     alt: 'The Statistics overview, with this month against the usual, the payday effect and a seven-month trend',
     cta: 'Open statistics in the demo',
     screen: 'analytics',
@@ -46,16 +46,16 @@ const FEATURES: {
   },
   {
     image: 'budgets',
-    title: 'Budgets that keep up',
-    body: 'Set a monthly limit for each category. Bars fill as you spend, and anything over its limit is called out with how much it went over.',
+    title: 'Monthly budgets',
+    body: 'Set a limit for each category and see how much is left as the month goes on. Categories over their limit show exactly how far over they are.',
     alt: 'The Budgets page, with total budget, spending and a progress bar for each category',
     cta: 'Open budgets in the demo',
     screen: 'budgets',
   },
   {
     image: 'cashflow',
-    title: 'Know what you actually keep',
-    body: "Money in, money out and what's left, month by month, plus how many months of spending your savings would cover.",
+    title: 'Cashflow',
+    body: 'Income, spending and the difference for each month, plus how many months of spending your savings would cover.',
     alt: 'The Cashflow tab, with income and spending bars, the amount kept each month and a monthly breakdown',
     cta: 'Open cashflow in the demo',
     screen: 'analytics',
@@ -66,7 +66,7 @@ const FEATURES: {
 const FAQ: { q: string; a: string }[] = [
   {
     q: 'Which banks does it work with?',
-    a: "Any bank that lets you export a CSV. Clarity reads the header row, the date format and the sign convention, so a Chase export, a Monzo export and a credit-union export all land in the same shape without you mapping columns.",
+    a: "Most banks and card providers that let you export a CSV. Clarity detects the columns, date format and currency automatically, so there's nothing to map by hand. Files that use a comma as the decimal separator, common in parts of Europe, aren't supported yet.",
   },
   {
     q: 'Do I have to connect my bank account?',
@@ -74,15 +74,15 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'How are transactions categorised?',
-    a: "Free rules go first: your own past corrections, then the card's merchant code if the file has one, then keyword patterns. Only what's left over is sent to Gemini in small batches, and each merchant is cached so it's never looked up twice.",
+    a: "In order: your own corrections, then the merchant category code if the file includes one, then keyword rules. Anything still uncategorised is sent to Google's Gemini in batches, and the result is cached so the same merchant is never sent twice.",
   },
   {
     q: 'What happens when it gets a category wrong?',
-    a: 'Change it in the table. Clarity remembers the correction and applies it to that merchant in every future upload, before any other rule runs.',
+    a: 'Click the category in the Transactions table and pick the right one. The change applies to every transaction from that merchant, including future uploads.',
   },
   {
     q: 'Is it free?',
-    a: "Yes. It's an open-source personal project, and the code is on GitHub if you'd rather run it yourself.",
+    a: 'Yes. Clarity is open source, and you can run your own copy from the code on GitHub.',
   },
 ];
 
@@ -198,18 +198,18 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
         <section className="lp-hero">
           <div className="lp-wrap lp-hero-grid">
             <div className="lp-hero-copy">
-              <h1 className="lp-h1">Drop in a bank export. Get your spending, sorted.</h1>
+              <h1 className="lp-h1">See where your money goes.</h1>
               <p className="lp-lead">
-                Clarity reads a CSV from any bank, cleans up merchant names, sorts every transaction into a
-                category and points out the patterns you wouldn't spot in a spreadsheet.
+                Upload the CSV your bank gives you. Clarity names each merchant, sorts every transaction into a
+                category and shows how your spending changes from month to month.
               </p>
               <div className="lp-ctas">
                 <button type="button" className="btn btn-primary" onClick={onSignUp}>Create a free account</button>
                 <button type="button" className="btn btn-secondary" onClick={() => onDemo()}>Try the demo</button>
               </div>
               <p className="lp-banks">
-                <strong>No bank login needed.</strong> Works with the CSV export most banks and card
-                providers offer, with no setup.
+                <strong>No bank login needed.</strong> Download a CSV from your bank or card provider and
+                upload it.
               </p>
             </div>
             <HeroPreview />
@@ -220,7 +220,7 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
         <section className="lp-section" id="features">
           <div className="lp-wrap">
             <h2 className="lp-h2">Features</h2>
-            <p className="lp-sub">Everything below is the real app, running on the sample data from the demo.</p>
+            <p className="lp-sub">Screenshots from the demo account.</p>
             <div className="lp-features">
               {FEATURES.map((f) => (
                 <article className="lp-feature" key={f.image}>
@@ -251,28 +251,28 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
         <section className="lp-section" id="privacy">
           <div className="lp-wrap lp-split">
             <div>
-              <h2 className="lp-h2">Your statements stay yours.</h2>
-              <p className="lp-sub">Clarity was built for one person's own finances first, so it asks for as little as it can.</p>
+              <h2 className="lp-h2">Privacy</h2>
+              <p className="lp-sub">Clarity only works with files you choose to upload.</p>
               <ul className="lp-checks">
-                <li><Check /><span><strong>No bank credentials.</strong> You upload a file; Clarity never logs in to your bank.</span></li>
-                <li><Check /><span><strong>Private by account.</strong> Row-level security means only your account can read your transactions.</span></li>
-                <li><Check /><span><strong>Minimal AI use.</strong> Only unrecognised merchant names are sent to Gemini, never amounts, dates or account numbers.</span></li>
-                <li><Check /><span><strong>Open source.</strong> Every line is public, so you can check all of this yourself.</span></li>
+                <li><Check /><span><strong>No bank credentials.</strong> Clarity never connects to your bank account.</span></li>
+                <li><Check /><span><strong>Private to your account.</strong> Database access rules stop any other account from reading your transactions.</span></li>
+                <li><Check /><span><strong>Limited AI use.</strong> Only merchant names Clarity can't categorise are sent to Gemini. Amounts, dates and account numbers are never sent.</span></li>
+                <li><Check /><span><strong>Open source.</strong> The full code is on GitHub.</span></li>
               </ul>
             </div>
             <div className="lp-surface" style={{ padding: 28 }}>
-              <div style={{ fontSize: 13, color: 'var(--text-light)', marginBottom: 14 }}>What gets sent to Gemini for one upload</div>
+              <div style={{ fontSize: 13, color: 'var(--text-light)', marginBottom: 14 }}>Example: what Gemini receives for one upload</div>
               <pre style={{
                 margin: 0, padding: 18, borderRadius: 14, background: 'var(--bg)', border: '1px solid var(--border)',
                 fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: 13, lineHeight: 1.8,
                 color: 'var(--text-mid)', overflowX: 'auto',
               }}>{`[
-  "SQ *BLUE BOTTLE COFFE",
-  "TST* LOCAL TAQUERIA 22",
-  "PADDLE.NET* SOFTWARE"
+  "Blue Bottle Coffe",
+  "Local Taqueria",
+  "Paddle Software"
 ]`}</pre>
               <div style={{ fontSize: 13, color: 'var(--text-mid)', marginTop: 14, lineHeight: 1.6 }}>
-                Three merchant names out of 95 rows. The rest were named by free rules, and these three are cached for next time.
+                Three merchant names from a 95-row file. The other rows were categorised without AI.
               </div>
             </div>
           </div>
@@ -298,11 +298,11 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
         {/* Final CTA */}
         <section className="lp-wrap" style={{ paddingTop: 24 }}>
           <div className="lp-surface lp-cta">
-            <h2 className="lp-h2" style={{ margin: '0 auto' }}>See last month clearly in about a minute.</h2>
-            <p className="lp-sub" style={{ margin: '16px auto 0' }}>Create an account, upload one CSV, and the dashboard fills itself in.</p>
+            <h2 className="lp-h2" style={{ margin: '0 auto' }}>Try it with your own statement</h2>
+            <p className="lp-sub" style={{ margin: '16px auto 0' }}>Create a free account and upload a CSV, or explore the demo first.</p>
             <div className="lp-ctas" style={{ justifyContent: 'center' }}>
               <button type="button" className="btn btn-primary" onClick={onSignUp}>Create a free account</button>
-              <button type="button" className="btn btn-secondary" onClick={() => onDemo()}>Try the demo first</button>
+              <button type="button" className="btn btn-secondary" onClick={() => onDemo()}>Explore the demo</button>
             </div>
           </div>
         </section>
@@ -314,26 +314,25 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
             <div>
               <Logo size={26} fontSize={18} />
               <p style={{ marginTop: 14, fontSize: 14, lineHeight: 1.7, color: 'var(--text-mid)', maxWidth: 320 }}>
-                A personal finance dashboard for people who'd rather not build the spreadsheet.
+                Spending insights from your bank's CSV export.
               </p>
             </div>
             <div>
               <h4>Product</h4>
-                <a href="#features">Features</a>
+              <a href="#features">Features</a>
               <a href="#privacy">Privacy</a>
               <a href="#faq">FAQ</a>
+              <a href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
             </div>
             <div>
               <h4>Account</h4>
               <button type="button" className="lp-foot-link" onClick={onSignIn}>Sign in</button>
               <button type="button" className="lp-foot-link" onClick={onSignUp}>Create an account</button>
               <button type="button" className="lp-foot-link" onClick={() => onDemo()}>Try the demo</button>
-              <a href={REPO_URL} target="_blank" rel="noreferrer">Source on GitHub</a>
             </div>
           </div>
           <div className="lp-footer-base">
             <span>© {new Date().getFullYear()} Clarity</span>
-            <span>Built with React, FastAPI and Supabase</span>
           </div>
         </div>
       </footer>

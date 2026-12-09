@@ -310,6 +310,7 @@
   .lp-hero-grid, .lp-split { grid-template-columns: 1fr; gap: 48px; }
   .lp-nav-links { display: none; }
   .lp-footer-grid { grid-template-columns: 1fr 1fr; }
+  .lp-footer-grid > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .lp-wrap { padding: 0 18px; }

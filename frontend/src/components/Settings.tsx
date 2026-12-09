@@ -174,7 +174,7 @@ export function Settings({ transactionCount, onClearData }: SettingsProps) {
                 style={{ ...inputStyle, background: C.bg, color: C.textMid, cursor: 'not-allowed' }}
               />
               <div style={{ fontSize: 12, color: C.textLight, marginTop: 6 }}>
-                Email cannot be changed here. Contact support if needed.
+                Your email is the one you signed up with and can't be changed.
               </div>
             </div>
           </div>
