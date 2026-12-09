@@ -15,6 +15,7 @@ interface DashboardProps {
   onUpload: (file: File) => Promise<void>;
   uploading: boolean;
   onViewAll: () => void;
+  onOpenSettings: () => void;
 }
 
 function greeting(): string {
@@ -24,7 +25,7 @@ function greeting(): string {
   return 'Good evening';
 }
 
-export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploading, onViewAll }: DashboardProps) {
+export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploading, onViewAll, onOpenSettings }: DashboardProps) {
   // Report on the latest month in the data, in the user's main currency.
   const currency = mainCurrency(all);
   const transactions = all.filter((t) => (t.currency ?? 'USD') === currency);
@@ -61,7 +62,7 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
           </div>
         </div>
         <Card>
-          <EmptyState onUpload={onUpload} uploading={uploading} />
+          <EmptyState onUpload={onUpload} uploading={uploading} onOpenSettings={onOpenSettings} />
         </Card>
       </div>
     );

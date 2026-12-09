@@ -17,6 +17,7 @@ interface TransactionTableProps {
   onCorrect: (id: string, category: Category) => Promise<void>;
   onUpload: (file: File) => Promise<void>;
   uploading: boolean;
+  onOpenSettings: () => void;
 }
 
 export function TransactionTable({
@@ -27,6 +28,7 @@ export function TransactionTable({
   onCorrect,
   onUpload,
   uploading,
+  onOpenSettings,
 }: TransactionTableProps) {
   const [search, setSearch]         = useState('');
   const [catFilter, setCatFilter]   = useState<Category | 'All'>('All');
@@ -90,7 +92,7 @@ export function TransactionTable({
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }} className="fade-up">
         <div style={pageTitle}>Transactions</div>
-        <Card><EmptyState onUpload={onUpload} uploading={uploading} /></Card>
+        <Card><EmptyState onUpload={onUpload} uploading={uploading} onOpenSettings={onOpenSettings} /></Card>
       </div>
     );
   }

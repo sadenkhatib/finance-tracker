@@ -3,6 +3,7 @@ import { Icon } from './Icon';
 import type { IconName } from './Icon';
 import { C, FONT, RADIUS, SHADOW, ink } from '../tokens';
 import { LogoMark } from './Logo';
+import { useAuth } from '../context/AuthContext';
 
 // ── Card ──────────────────────────────────────────────────────────
 
@@ -181,9 +182,13 @@ export function UploadButton({ onUpload, label = 'Upload CSV', uploading = false
 interface EmptyStateProps {
   onUpload: (file: File) => Promise<void>;
   uploading?: boolean;
+  /** Opens Settings, where the Gemini switch lives. */
+  onOpenSettings: () => void;
 }
 
-export function EmptyState({ onUpload, uploading }: EmptyStateProps) {
+export function EmptyState({ onUpload, uploading, onOpenSettings }: EmptyStateProps) {
+  const { user } = useAuth();
+  const aiEnabled = user?.user_metadata?.ai_categorisation !== false;
   return (
     <div
       style={{
@@ -207,6 +212,15 @@ export function EmptyState({ onUpload, uploading }: EmptyStateProps) {
         currency on its own, so there's nothing to set up.
       </div>
       <UploadButton onUpload={onUpload} label="Upload your first CSV" uploading={uploading} />
+      {/* Said here, before the first upload, so nobody finds out about Gemini only in Settings. */}
+      <div style={{ fontSize: 12.5, color: C.textLight, maxWidth: 380, lineHeight: 1.6, marginTop: 4 }}>
+        {aiEnabled
+          ? "Merchant names Clarity can't categorise on its own are sent to Google's Gemini. Amounts and dates never are."
+          : "Gemini is off, so merchants Clarity can't categorise on its own are filed under Other."}{' '}
+        <button type="button" className="text-link" onClick={onOpenSettings}>
+          {aiEnabled ? 'Turn this off' : 'Change this'}
+        </button>
+      </div>
     </div>
   );
 }

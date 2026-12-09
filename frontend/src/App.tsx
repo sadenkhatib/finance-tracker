@@ -192,6 +192,7 @@ function AppShell() {
                 onUpload={uploadCSV}
                 uploading={uploading}
                 onViewAll={() => navigate('transactions')}
+                onOpenSettings={() => navigate('settings')}
               />
             )}
             {screen === 'transactions' && (
@@ -203,6 +204,7 @@ function AppShell() {
                 onCorrect={correctCategory}
                 onUpload={uploadCSV}
                 uploading={uploading}
+                onOpenSettings={() => navigate('settings')}
               />
             )}
             {screen === 'budgets'      && <Budgets transactions={transactions} />}
