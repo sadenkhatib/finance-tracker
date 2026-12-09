@@ -8,7 +8,7 @@ load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 from fastapi import FastAPI  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 
-from backend.routers import budgets, corrections, insights, transactions  # noqa: E402
+from backend.routers import analytics, budgets, corrections, insights, transactions  # noqa: E402
 
 DEFAULT_ORIGINS = "http://localhost:5173,http://localhost:5174,http://localhost:3000"
 ALLOWED_ORIGINS = [
@@ -29,6 +29,7 @@ app.include_router(transactions.router)
 app.include_router(corrections.router)
 app.include_router(insights.router)
 app.include_router(budgets.router)
+app.include_router(analytics.router)
 
 
 @app.get("/health")
