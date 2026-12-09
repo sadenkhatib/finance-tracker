@@ -4,6 +4,7 @@ import { ThemeToggle } from '../ThemeToggle';
 import { useTheme } from '../../theme';
 import { CAT_META, C, FONT, ink } from '../../tokens';
 import type { Category } from '../../types';
+import 'devices.css/dist/devices.min.css';
 import './landing.css';
 
 const REPO_URL = 'https://github.com/sadenkhatib/finance-tracker';
@@ -72,34 +73,55 @@ const Plus = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
 );
 
-/** Real screenshots of the demo, in a laptop and a phone, swapped with the theme. */
+/* Natural size of the device group, in devices.css pixels; the whole group is scaled to fit. */
+const STAGE_W = 800;
+const STAGE_H = 474;
+
+/** Real screenshots of the demo on a MacBook Pro and an iPhone (devices.css frames), swapped with the theme. */
 function HeroPreview() {
   const [theme] = useTheme();
-  return (
-    <div className="dv" aria-label="Clarity on a laptop and a phone, showing the dashboard with sample data" role="img">
-      <div className="dv-stage">
-      <div className="dv-laptop">
-        <div className="dv-lid">
-          <img
-            src={`/previews/laptop-${theme}.webp`}
-            width={1440}
-            height={900}
-            alt=""
-            decoding="async"
-            fetchPriority="high"
-          />
-        </div>
-        <div className="dv-base" />
-      </div>
-      <div className="dv-phone">
-        <img src={`/previews/phone-${theme}.webp`} width={390} height={844} alt="" loading="lazy" decoding="async" />
-      </div>
-      </div>
+  const box = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
 
-      {/* Floating insight chip, layered above the devices */}
-      <div className="lp-surface dv-chip">
-        <span style={{ width: 8, height: 8, borderRadius: 99, background: C.amber, flexShrink: 0 }} />
-        You spend 48% more per day in the week after payday
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setScale(Math.min(1.1, entry.contentRect.width / STAGE_W)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={box}
+      className="dv"
+      style={{ height: STAGE_H * scale }}
+      role="img"
+      aria-label="Clarity on a MacBook and an iPhone, showing the dashboard with sample data"
+    >
+      <div className="dv-stage" style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}>
+        <div className="device device-macbook-pro dv-laptop">
+          <div className="device-frame">
+            <img className="device-screen" src={`/previews/laptop-${theme}.webp`} alt="" decoding="async" fetchPriority="high" />
+          </div>
+          <div className="device-stripe" />
+          <div className="device-header" />
+          <div className="device-sensors" />
+          <div className="device-btns" />
+          <div className="device-power" />
+        </div>
+
+        <div className="device device-iphone-14-pro device-silver dv-phone">
+          <div className="device-frame">
+            <img className="device-screen" src={`/previews/phone-${theme}.webp`} alt="" loading="lazy" decoding="async" />
+          </div>
+          <div className="device-stripe" />
+          <div className="device-header" />
+          <div className="device-sensors" />
+          <div className="device-btns" />
+          <div className="device-power" />
+          <div className="device-home" />
+        </div>
       </div>
     </div>
   );
@@ -144,7 +166,7 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
         {/* Hero */}
         <section className="lp-hero">
           <div className="lp-wrap lp-hero-grid">
-            <div>
+            <div className="lp-hero-copy">
               <h1 className="lp-h1">Drop in a bank export. Get your spending, sorted.</h1>
               <p className="lp-lead">
                 Clarity reads a CSV from any bank, cleans up merchant names, sorts every transaction into a

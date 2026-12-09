@@ -19,7 +19,7 @@ const n = nums.length ? Math.max(...nums) + 1 : 1;
 const filename = label ? `screenshot-${n}-${label}.png` : `screenshot-${n}.png`;
 const outPath  = join(dir, filename);
 
-const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
+const browser = await puppeteer.launch({ headless: 'shell', args: ['--no-sandbox', '--disable-gpu', '--use-angle=swiftshader'] });
 const page    = await browser.newPage();
 await page.setViewport({ width: 1440, height: 900 });
 await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });

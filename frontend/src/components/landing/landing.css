@@ -71,7 +71,7 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(42% 50% at 78% 40%, rgba(20, 180, 140, 0.13), transparent 70%),
+    radial-gradient(46% 44% at 50% 68%, rgba(20, 180, 140, 0.12), transparent 70%),
     radial-gradient(30% 34% at 92% 80%, rgba(212, 178, 90, 0.08), transparent 70%);
 }
 .lp-hero::after {
@@ -87,10 +87,13 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 64px;
+  justify-items: center;
 }
+.lp-hero-copy { max-width: 760px; text-align: center; }
+.lp-hero-copy .lp-lead { margin-left: auto; margin-right: auto; max-width: 580px; }
+.lp-hero-copy .lp-ctas { justify-content: center; }
 .lp-h1 {
   font-family: var(--font-display);
   font-size: clamp(38px, 4.6vw, 56px);
@@ -104,99 +107,19 @@
 .lp-banks { margin-top: 28px; font-size: 13px; color: var(--text-light); line-height: 1.6; }
 .lp-banks strong { color: var(--text-mid); font-weight: 600; }
 
-/* Device frames around real screenshots (generic, drawn in CSS) */
-.dv { position: relative; }
-.dv-stage { position: relative; padding-bottom: 6%; }
-.dv img { display: block; width: 100%; height: auto; background: var(--bg); }
-.dv-laptop { width: 86%; margin-left: 6%; }
-.dv-lid {
-  position: relative;
-  padding: 2.4% 2.4% 3.2%;
-  background: #0c0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 18px 18px 8px 8px;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 30px 60px -20px rgba(8, 40, 32, 0.45),
-    0 12px 24px -12px rgba(0, 0, 0, 0.35);
-}
-.dv-lid::before {
-  /* camera */
-  content: '';
+/* Device mockups: devices.css frames, positioned at natural size then scaled as one group */
+.dv { position: relative; width: 100%; max-width: 940px; margin: 0 auto; }
+.dv-stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.dv .dv-laptop { position: absolute; top: 0; right: 0; filter: drop-shadow(0 40px 50px rgba(8, 40, 32, 0.22)); }
+.dv .dv-phone {
   position: absolute;
-  top: 0.9%;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  border-radius: 99px;
-  background: #26292a;
-}
-.dv-lid img { border-radius: 4px; aspect-ratio: 1440 / 900; }
-.dv-base {
-  position: relative;
-  height: 0;
-  padding-bottom: 2.6%;
-  margin: 0 -7%;
-  background: linear-gradient(180deg, #d5d8da 0%, #a9adb0 55%, #7d8285 100%);
-  border-radius: 2px 2px 14px 14px / 2px 2px 10px 10px;
-  box-shadow: 0 18px 30px -14px rgba(8, 40, 32, 0.45);
-}
-.dv-base::before {
-  /* thumb notch */
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 15%;
-  height: 40%;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #8e9396, #b3b7ba);
-  border-radius: 0 0 8px 8px;
-}
-.dv-phone {
-  position: absolute;
-  right: 0;
+  left: 0;
   bottom: 0;
-  width: 23%;
-  padding: 2.4% 1.9%;
-  background: #0c0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 18% / 8.4%;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 28px 50px -16px rgba(8, 40, 32, 0.55),
-    0 10px 20px -10px rgba(0, 0, 0, 0.4);
+  transform: scale(0.41);
+  transform-origin: 0 100%;
+  filter: drop-shadow(0 30px 40px rgba(8, 40, 32, 0.3));
 }
-.dv-phone::before {
-  /* speaker and camera pill */
-  content: '';
-  position: absolute;
-  z-index: 1;
-  top: 4%;
-  left: 50%;
-  width: 30%;
-  height: 2.4%;
-  transform: translateX(-50%);
-  background: #0c0d0d;
-  border-radius: 99px;
-}
-.dv-phone img { border-radius: 13% / 6.2%; aspect-ratio: 390 / 844; }
-.dv-chip {
-  position: absolute;
-  left: -2%;
-  bottom: 2%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 290px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.45;
-  box-shadow: var(--shadow-float);
-}
+.dv .device-screen { width: 100%; object-fit: cover; object-position: top center; }
 
 /* ── Sections ────────────────────────────────────────────────── */
 .lp-section { padding: 104px 0; border-top: 1px solid var(--border); }
@@ -389,8 +312,6 @@
 }
 @media (max-width: 640px) {
   .lp-wrap { padding: 0 18px; }
-  .dv-chip { position: relative; left: auto; bottom: auto; margin-top: 28px; max-width: none; }
-  .dv-lid { border-radius: 12px 12px 6px 6px; }
   .lp-hero { padding: 40px 0 64px; }
   .lp-section { padding: 72px 0; }
   .lp-pipe-row { grid-template-columns: 1fr; gap: 6px; }
