@@ -4,19 +4,21 @@ RLS-scoped Supabase client, so it can only ever see that user's rows."""
 import hashlib
 import uuid
 from collections import Counter
+from collections.abc import Callable
 from typing import Any
 
 import pandas as pd
 
-from backend.categoriser import categorise_batch
+from backend.categoriser import categorise_transactions
 from backend.corrections import load_corrections, save_correction
-from backend.db import UserContext
+from backend.db import UserContext, service_client
 from backend.mapper import derive_merchant, merchant_key
 from backend.models import Budget, Category, NewTransaction, Transaction
 
 _COLUMNS = "id, date, description, merchant, amount, category, corrected"
 _PAGE_SIZE = 1000   # Supabase caps a single select at 1000 rows
 _INSERT_CHUNK = 500
+_CACHE_CHUNK = 200   # keys per merchant_cache lookup, keeps the URL short
 
 
 def _to_transaction(row: dict[str, Any]) -> Transaction:
@@ -31,11 +33,47 @@ def _to_transaction(row: dict[str, Any]) -> Transaction:
     )
 
 
+def _text_column(df: pd.DataFrame, name: str) -> list[str]:
+    if name not in df.columns:
+        return [""] * len(df)
+    return df[name].fillna("").astype(str).tolist()
+
+
 def _row_hash(date: str, description: str, amount: float, occurrence: int) -> str:
     """Identifies a CSV row so re-uploading the same export doesn't duplicate it.
     `occurrence` keeps genuinely repeated rows (two identical coffees on one day) apart."""
     raw = f"{date}|{description.strip().lower()}|{amount:.2f}|{occurrence}"
     return hashlib.sha256(raw.encode()).hexdigest()
+
+
+# ── Shared merchant cache ─────────────────────────────────────────────────────
+
+def _cache_lookup(ctx: UserContext) -> Callable[[list[str]], dict[str, str]]:
+    def lookup(keys: list[str]) -> dict[str, str]:
+        found: dict[str, str] = {}
+        for start in range(0, len(keys), _CACHE_CHUNK):
+            rows: list[dict[str, Any]] = (
+                ctx.db.table("merchant_cache")
+                .select("merchant_key, category")
+                .in_("merchant_key", keys[start : start + _CACHE_CHUNK])
+                .execute()
+                .data
+            )
+            found.update({str(r["merchant_key"]): str(r["category"]) for r in rows})
+        return found
+    return lookup
+
+
+def _cache_store(learned: dict[str, str]) -> None:
+    """Users can read the cache but not write it, so writes use the server key.
+    Without that key the cache simply isn't persisted."""
+    admin = service_client()
+    if admin is None or not learned:
+        return
+    admin.table("merchant_cache").upsert(
+        [{"merchant_key": k, "category": c, "source": "llm"} for k, c in learned.items()],
+        on_conflict="merchant_key",
+    ).execute()
 
 
 # ── Transactions ──────────────────────────────────────────────────────────────
@@ -63,15 +101,25 @@ def import_transactions(ctx: UserContext, df: pd.DataFrame) -> tuple[list[Transa
     """Categorise and store a mapped CSV. Returns (newly added, duplicates skipped)."""
     df = df.dropna(subset=["Date", "Amount"]).reset_index(drop=True)
     descriptions = df["Description"].fillna("").astype(str).tolist()
+    signed = [
+        abs(float(a)) if str(t).lower() == "credit" else -abs(float(a))
+        for a, t in zip(df["Amount"], df.get("Transaction Type", pd.Series(["debit"] * len(df))))
+    ]
     corrections = load_corrections(ctx.db)
-    categories = categorise_batch(descriptions, corrections)
+    decisions = categorise_transactions(
+        descriptions,
+        amounts=signed,
+        bank_categories=_text_column(df, "Bank Category"),
+        mccs=_text_column(df, "MCC"),
+        corrections=corrections,
+        cache_lookup=_cache_lookup(ctx),
+        cache_store=_cache_store,
+    )
 
     seen: Counter[tuple[str, str, float]] = Counter()
     rows: list[dict[str, Any]] = []
     for i, desc in enumerate(descriptions):
-        raw = abs(float(df.at[i, "Amount"]))
-        tx_type = str(df.at[i, "Transaction Type"]).lower() if "Transaction Type" in df else "debit"
-        amount = round(raw if tx_type == "credit" else -raw, 2)
+        amount = round(signed[i], 2)
         date = pd.Timestamp(df.at[i, "Date"]).strftime("%Y-%m-%d")
 
         base = (date, desc.strip().lower(), amount)
@@ -84,8 +132,9 @@ def import_transactions(ctx: UserContext, df: pd.DataFrame) -> tuple[list[Transa
             "description": desc,
             "merchant": derive_merchant(desc),
             "amount": amount,
-            "category": categories[i],
-            "corrected": merchant_key(desc) in corrections,
+            "category": decisions[i].category,
+            "category_source": decisions[i].source,
+            "corrected": decisions[i].source == "correction",
             "source": "upload",
             "hash": _row_hash(date, desc, amount, occurrence),
         })
@@ -109,6 +158,7 @@ def create_transaction(ctx: UserContext, tx: NewTransaction) -> Transaction:
         "merchant": tx.merchant.strip() or derive_merchant(tx.description),
         "amount": round(tx.amount, 2),
         "category": tx.category,
+        "category_source": "manual",
         "source": "manual",
         "hash": f"manual-{uuid.uuid4()}",
     }
@@ -141,7 +191,7 @@ def apply_correction(ctx: UserContext, transaction_id: str, category: Category) 
     save_correction(ctx.db, ctx.id, merchant_key(str(tx["description"])), category)
     updated: list[dict[str, Any]] = (
         ctx.db.table("transactions")
-        .update({"category": category, "corrected": True})
+        .update({"category": category, "corrected": True, "category_source": "correction"})
         .eq("merchant", tx["merchant"])
         .execute()
         .data

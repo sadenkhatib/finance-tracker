@@ -36,6 +36,17 @@ def _auth_client() -> Client:
     return create_client(supabase_url(), supabase_anon_key())
 
 
+@lru_cache(maxsize=1)
+def service_client() -> Client | None:
+    """Server-only client that bypasses RLS. Used solely to write the shared
+    merchant cache, which users can read but must never write directly.
+    Returns None when SUPABASE_SERVICE_ROLE_KEY isn't configured."""
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    if not key:
+        return None
+    return create_client(supabase_url(), key)
+
+
 @dataclass(frozen=True)
 class UserContext:
     id: str

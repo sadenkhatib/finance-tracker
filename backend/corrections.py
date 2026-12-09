@@ -9,19 +9,9 @@ from typing import Any
 
 from supabase import Client
 
-VALID_CATEGORIES: frozenset[str] = frozenset({
-    "Groceries",
-    "Dining",
-    "Transport",
-    "Entertainment",
-    "Subscriptions",
-    "Shopping",
-    "Health",
-    "Travel",
-    "Utilities",
-    "Income",
-    "Other",
-})
+from backend.models import CATEGORIES
+
+VALID_CATEGORIES: frozenset[str] = frozenset(CATEGORIES)
 
 
 def load_corrections(db: Client) -> dict[str, str]:

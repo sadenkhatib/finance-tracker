@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Literal, get_args
 
 from pydantic import BaseModel, Field
 
@@ -6,6 +6,9 @@ Category = Literal[
     "Groceries", "Dining", "Transport", "Entertainment", "Subscriptions",
     "Shopping", "Health", "Travel", "Utilities", "Income", "Other",
 ]
+
+# The one list of categories; everything else imports it from here.
+CATEGORIES: tuple[str, ...] = get_args(Category)
 
 
 class Transaction(BaseModel):
