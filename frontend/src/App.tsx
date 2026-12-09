@@ -8,6 +8,7 @@ import { Landing } from './components/landing/Landing';
 import { Sidebar } from './components/Sidebar';
 import { AddModal } from './components/AddModal';
 import { useTransactions } from './hooks/useTransactions';
+import type { UploadSummary } from './hooks/useTransactions';
 import { useAnalytics } from './hooks/useAnalytics';
 import { C } from './tokens';
 import { LogoMark } from './components/Logo';
@@ -30,6 +31,58 @@ function LoadingScreen() {
         <LogoMark size={40} />
       </div>
       <div style={{ fontSize: 14, color: C.textMid }}>Loading your finances…</div>
+    </div>
+  );
+}
+
+/** Shown after an upload: what was added, and a reminder about Gemini with a link to the switch. */
+function UploadNotice({
+  summary,
+  aiEnabled,
+  onOpenSettings,
+  onDismiss,
+}: {
+  summary: UploadSummary;
+  aiEnabled: boolean;
+  onOpenSettings: () => void;
+  onDismiss: () => void;
+}) {
+  const { added, other } = summary;
+  const addedText = added === 0
+    ? 'No new transactions. Everything in this file was already uploaded.'
+    : `Added ${added} transaction${added === 1 ? '' : 's'}.`;
+  const geminiText = added === 0
+    ? null
+    : aiEnabled
+      ? "Any merchant names Clarity couldn't categorise on its own were sent to Google's Gemini."
+      : `Gemini is off, so ${other} ${other === 1 ? 'was' : 'were'} filed under Other for you to check.`;
+
+  return (
+    <div
+      role="status"
+      style={{
+        background: C.brandLight,
+        border: `1px solid ${C.brand}33`,
+        borderRadius: 14,
+        padding: '12px 12px 12px 16px',
+        fontSize: 14,
+        lineHeight: 1.6,
+        color: C.text,
+        marginBottom: 24,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 12,
+      }}
+    >
+      <span style={{ flex: 1 }}>
+        <strong style={{ fontWeight: 600 }}>{addedText}</strong>
+        {geminiText && <> <span style={{ color: C.textMid }}>{geminiText}</span>{' '}
+          <button type="button" className="text-link" onClick={onOpenSettings}>Gemini settings</button>
+        </>}
+      </span>
+      <button type="button" className="icon-btn" onClick={onDismiss} aria-label="Dismiss">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
     </div>
   );
 }
@@ -107,6 +160,8 @@ function AppShell() {
     addTransaction,
     removeTransaction,
     clearAll,
+    lastUpload,
+    dismissUpload,
   } = useTransactions(demo ? 'demo' : user?.id ?? null);
   const analytics = useAnalytics(transactions);
 
@@ -173,6 +228,14 @@ function AppShell() {
                 message={`Upload failed: ${uploadError}`}
                 color={C.red}
                 bg={C.redLight}
+              />
+            )}
+            {lastUpload && !uploading && (
+              <UploadNotice
+                summary={lastUpload}
+                aiEnabled={user?.user_metadata?.ai_categorisation !== false}
+                onOpenSettings={() => { dismissUpload(); navigate('settings'); }}
+                onDismiss={dismissUpload}
               />
             )}
             {uploading && (

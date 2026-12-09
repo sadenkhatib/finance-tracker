@@ -9,12 +9,21 @@ export interface UseTransactionsReturn {
   error: string | null;
   uploadError: string | null;
   actionError: string | null;
+  /** Result of the latest upload, shown until dismissed. */
+  lastUpload: UploadSummary | null;
+  dismissUpload: () => void;
   refresh: () => Promise<void>;
   uploadCSV: (file: File) => Promise<void>;
   correctCategory: (id: string, category: Category) => Promise<void>;
   addTransaction: (tx: NewTransaction) => Promise<void>;
   removeTransaction: (id: string) => Promise<void>;
   clearAll: (includeLearning: boolean) => Promise<number>;
+}
+
+export interface UploadSummary {
+  added: number;
+  /** How many of the added transactions ended up in Other. */
+  other: number;
 }
 
 const message = (e: unknown, fallback: string): string =>
@@ -28,6 +37,7 @@ export function useTransactions(userId: string | null): UseTransactionsReturn {
   const [error, setError] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [lastUpload, setLastUpload] = useState<UploadSummary | null>(null);
 
   const refresh = useCallback(async () => {
     if (!userId) return;
@@ -55,9 +65,11 @@ export function useTransactions(userId: string | null): UseTransactionsReturn {
   const uploadCSV = async (file: File): Promise<void> => {
     setUploading(true);
     setUploadError(null);
+    setLastUpload(null);
     try {
       const added = await api.uploadCSV(file);
       setTransactions((prev) => [...added, ...prev]);
+      setLastUpload({ added: added.length, other: added.filter((t) => t.category === 'Other').length });
     } catch (e) {
       setUploadError(message(e, 'Upload failed'));
     } finally {
@@ -107,6 +119,8 @@ export function useTransactions(userId: string | null): UseTransactionsReturn {
     error,
     uploadError,
     actionError,
+    lastUpload,
+    dismissUpload: () => setLastUpload(null),
     refresh,
     uploadCSV,
     correctCategory,
