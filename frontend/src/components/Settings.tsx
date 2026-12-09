@@ -280,8 +280,8 @@ export function Settings({ transactionCount, onClearData }: SettingsProps) {
                   style={{ marginTop: 3, accentColor: C.red }}
                 />
                 <span>
-                  Also forget my category corrections and budgets
-                  <span style={{ display: 'block', color: C.textMid }}>Leave this on to start exactly like a new account.</span>
+                  Also delete category corrections and budgets
+                  <span style={{ display: 'block', color: C.textMid }}>Recommended for a full reset. Your saved category changes and monthly limits will be removed.</span>
                 </span>
               </label>
               <div style={{ display: 'flex', gap: 8, marginTop: 16, flexWrap: 'wrap' }}>
