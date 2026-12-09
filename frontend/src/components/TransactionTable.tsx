@@ -46,7 +46,7 @@ export function TransactionTable({
     if (search) {
       const q = search.toLowerCase();
       list = list.filter(
-        (t) => t.description.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)
+        (t) => t.merchant.toLowerCase().includes(q) || t.description.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)
       );
     }
     if (catFilter !== 'All') list = list.filter((t) => t.category === catFilter);
@@ -56,7 +56,7 @@ export function TransactionTable({
     list.sort((a, b) => {
       if (sortKey === 'date')        return sortDir * a.date.localeCompare(b.date);
       if (sortKey === 'amount')      return sortDir * (Math.abs(a.amount) - Math.abs(b.amount));
-      if (sortKey === 'description') return sortDir * a.description.localeCompare(b.description);
+      if (sortKey === 'description') return sortDir * (a.merchant || a.description).localeCompare(b.merchant || b.description);
       return 0;
     });
     return list;
@@ -102,7 +102,7 @@ export function TransactionTable({
         <div>
           <div style={pageTitle}>Transactions</div>
           <div style={pageSub}>
-            {filtered.length} transaction{filtered.length !== 1 ? 's' : ''} found
+            {filtered.length} transaction{filtered.length !== 1 ? 's' : ''}
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
@@ -195,9 +195,9 @@ export function TransactionTable({
             className="field"
             style={{ width: 'auto', fontSize: 13 }}
           >
-            {['All', 'Income', 'Expense'].map((t) => (
-              <option key={t}>{t}</option>
-            ))}
+            <option value="All">Money in and out</option>
+            <option value="Income">Money in</option>
+            <option value="Expense">Money out</option>
           </select>
         </div>
 
@@ -207,7 +207,7 @@ export function TransactionTable({
           <thead>
             <tr style={{ borderBottom: `1px solid ${C.border}` }}>
               <th className="th-sort" style={thStyle('description')} onClick={() => toggleSort('description')}>
-                Description <SortIcon col="description" />
+                Merchant <SortIcon col="description" />
               </th>
               <th style={thStyle()}>Category</th>
               <th className="th-sort hide-sm" style={thStyle('date')} onClick={() => toggleSort('date')}>
@@ -216,7 +216,6 @@ export function TransactionTable({
               <th className="th-sort" style={thStyle('amount')} onClick={() => toggleSort('amount')}>
                 Amount <SortIcon col="amount" />
               </th>
-              <th className="hide-sm" style={thStyle()}>Type</th>
               <th className="hide-sm" style={{ padding: '11px 20px' }} />
             </tr>
           </thead>
@@ -250,8 +249,13 @@ export function TransactionTable({
                       </div>
                       <div>
                         <div style={{ fontSize: 14, fontWeight: 600, color: C.text }}>
-                          {tx.description}
+                          {tx.merchant || tx.description}
                         </div>
+                        {tx.merchant && tx.merchant.toLowerCase() !== tx.description.toLowerCase() && (
+                          <div className="hide-sm" style={{ fontSize: 12, color: C.textLight, marginTop: 2 }}>
+                            {tx.description}
+                          </div>
+                        )}
                         <div className="show-sm" style={{ fontSize: 12, color: C.textLight, marginTop: 2 }}>
                           {fmtDate(tx.date)}
                         </div>
@@ -320,14 +324,6 @@ export function TransactionTable({
                     }}
                   >
                     {isPos ? '+' : ''}{fmt(Math.abs(tx.amount), tx.currency ?? currency)}
-                  </td>
-                  <td className="hide-sm" style={{ padding: '14px 20px' }}>
-                    <Badge
-                      color={isPos ? C.green : C.red}
-                      bg={isPos ? C.greenLight : C.redLight}
-                    >
-                      {isPos ? 'Income' : 'Expense'}
-                    </Badge>
                   </td>
                   <td className="hide-sm" style={{ padding: '14px 20px' }}>
                     {confirmDelete === tx.id ? (

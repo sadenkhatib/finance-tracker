@@ -93,10 +93,10 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
 
       {/* Stat cards */}
       <div className="stat-grid" style={{ display: 'grid', gap: 16 }}>
-        <StatCard label="Net Balance"      value={money(balance)} icon="wallet" accent={C.blue}   sub="All time" />
-        <StatCard label="Monthly Income"   value={money(income)}  icon="trendUp" accent={C.green}  sub={monthLabel} />
-        <StatCard label="Monthly Spending" value={money(expense)} icon="trendDown" accent={C.red}    sub={monthLabel} />
-        <StatCard label="Net Savings"      value={money(savings)} icon="piggy" accent={C.purple} sub={monthLabel} />
+        <StatCard label="Net balance"      value={money(balance)} icon="wallet" accent={C.blue}   sub="All time" />
+        <StatCard label="Income"   value={money(income)}  icon="trendUp" accent={C.green}  sub={monthLabel} />
+        <StatCard label="Spending" value={money(expense)} icon="trendDown" accent={C.red}    sub={monthLabel} />
+        <StatCard label="Net savings"      value={money(savings)} icon="piggy" accent={C.purple} sub={monthLabel} />
       </div>
 
       {/* Chart + Breakdown */}
@@ -208,7 +208,7 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
                       </div>
                       <span>
                         <span style={{ display: 'block', fontSize: 14, fontWeight: 600, color: C.text }}>
-                          {tx.description}
+                          {tx.merchant || tx.description}
                         </span>
                         <span className="show-sm" style={{ fontSize: 12, color: C.textLight, marginTop: 2 }}>
                           {fmtDate(tx.date)}
