@@ -9,6 +9,7 @@ import { Analytics } from './components/Analytics';
 import { Settings } from './components/Settings';
 import { AddModal } from './components/AddModal';
 import { useTransactions } from './hooks/useTransactions';
+import { useAnalytics } from './hooks/useAnalytics';
 import { C } from './tokens';
 import type { NewTransaction } from './types';
 
@@ -94,6 +95,7 @@ function AppShell() {
     addTransaction,
     removeTransaction,
   } = useTransactions(user?.id ?? null);
+  const analytics = useAnalytics(transactions);
 
   const navigate = (s: Screen) => {
     setScreen(s);
@@ -155,6 +157,7 @@ function AppShell() {
             {screen === 'dashboard' && (
               <Dashboard
                 transactions={transactions}
+                analytics={analytics}
                 onAdd={() => setShowAdd(true)}
                 onUpload={uploadCSV}
                 uploading={uploading}
@@ -164,6 +167,7 @@ function AppShell() {
             {screen === 'transactions' && (
               <TransactionTable
                 transactions={transactions}
+                analytics={analytics}
                 onAdd={() => setShowAdd(true)}
                 onDelete={removeTransaction}
                 onCorrect={correctCategory}
@@ -172,7 +176,7 @@ function AppShell() {
               />
             )}
             {screen === 'budgets'      && <Budgets transactions={transactions} />}
-            {screen === 'analytics'    && <Analytics transactions={transactions} />}
+            {screen === 'analytics'    && <Analytics transactions={transactions} analytics={analytics} />}
             {screen === 'settings'     && <Settings />}
           </>
         )}

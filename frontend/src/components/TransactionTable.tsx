@@ -1,14 +1,15 @@
 import { useState, useMemo } from 'react';
 import { C, CAT_META, CATEGORIES } from '../tokens';
-import { fmt, fmtDate } from '../utils';
+import { fmt, fmtDate, mainCurrency } from '../utils';
 import { Card, Badge, UploadButton, EmptyState } from './shared';
-import type { Transaction, Category } from '../types';
+import type { AnalyticsData, Transaction, Category } from '../types';
 
 type SortKey = 'date' | 'amount' | 'description';
 type SortDir = 1 | -1;
 
 interface TransactionTableProps {
   transactions: Transaction[];
+  analytics: AnalyticsData | null;
   onAdd: () => void;
   onDelete: (id: string) => void;
   onCorrect: (id: string, category: Category) => Promise<void>;
@@ -18,6 +19,7 @@ interface TransactionTableProps {
 
 export function TransactionTable({
   transactions,
+  analytics,
   onAdd,
   onDelete,
   onCorrect,
@@ -31,6 +33,11 @@ export function TransactionTable({
   const [sortDir, setSortDir]       = useState<SortDir>(-1);
   const [correcting, setCorrecting] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
+  const currency = mainCurrency(transactions);
+  const anomalies = useMemo(
+    () => new Map((analytics?.anomalies ?? []).map((a) => [a.transaction_id, a])),
+    [analytics],
+  );
 
   const filtered = useMemo(() => {
     let list = [...transactions];
@@ -124,9 +131,9 @@ export function TransactionTable({
       {/* Summary pills */}
       <div style={{ display: 'flex', gap: 12 }}>
         {[
-          { label: 'Money In',  val: fmt(totalIn),  color: C.green,            bg: C.greenLight },
-          { label: 'Money Out', val: fmt(totalOut), color: C.red,              bg: C.redLight   },
-          { label: 'Net',       val: fmt(net),      color: net >= 0 ? C.green : C.red,
+          { label: 'Money In',  val: fmt(totalIn, currency),  color: C.green,            bg: C.greenLight },
+          { label: 'Money Out', val: fmt(totalOut, currency), color: C.red,              bg: C.redLight   },
+          { label: 'Net',       val: fmt(net, currency),      color: net >= 0 ? C.green : C.red,
                                                     bg: net >= 0 ? C.greenLight : C.redLight    },
         ].map((p) => (
           <div
@@ -247,6 +254,7 @@ export function TransactionTable({
             {filtered.map((tx) => {
               const isPos = tx.amount > 0;
               const meta  = CAT_META[tx.category];
+              const unusual = anomalies.get(tx.id);
               return (
                 <tr
                   key={tx.id}
@@ -277,6 +285,14 @@ export function TransactionTable({
                         </div>
                         {tx.corrected && (
                           <div style={{ fontSize: 11, color: C.teal, marginTop: 2 }}>✓ corrected</div>
+                        )}
+                        {unusual && (
+                          <div
+                            style={{ fontSize: 11, fontWeight: 600, color: C.amber, marginTop: 2 }}
+                            title={`Typical ${unusual.category} charge: ${fmt(unusual.typical, tx.currency ?? currency)}`}
+                          >
+                            ▲ {unusual.times_typical >= 10 ? Math.round(unusual.times_typical) : unusual.times_typical}× your usual {unusual.category}
+                          </div>
                         )}
                       </div>
                     </div>
@@ -336,7 +352,7 @@ export function TransactionTable({
                       color: isPos ? C.green : C.text,
                     }}
                   >
-                    {isPos ? '+' : ''}{fmt(Math.abs(tx.amount))}
+                    {isPos ? '+' : ''}{fmt(Math.abs(tx.amount), tx.currency ?? currency)}
                   </td>
                   <td style={{ padding: '14px 20px' }}>
                     <Badge

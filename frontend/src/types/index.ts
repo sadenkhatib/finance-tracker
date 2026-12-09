@@ -19,6 +19,7 @@ export interface Transaction {
   category: Category;
   corrected: boolean;
   merchant: string;
+  currency?: string;
 }
 
 export interface Insight {
@@ -37,7 +38,7 @@ export interface CorrectionResult {
   updated_ids: string[];
 }
 
-export type NewTransaction = Omit<Transaction, 'id' | 'corrected'>;
+export type NewTransaction = Omit<Transaction, 'id' | 'corrected' | 'currency'>;
 
 export interface Budget {
   category: Category;
@@ -48,4 +49,56 @@ export interface MonthlyDataPoint {
   month: string;
   income: number;
   expense: number;
+}
+
+export type Cadence = 'weekly' | 'fortnightly' | 'monthly' | 'quarterly' | 'yearly';
+
+export interface RecurringPayment {
+  merchant: string;
+  category: Category;
+  cadence: Cadence;
+  amount: number;
+  annual_cost: number;
+  occurrences: number;
+  last_date: string;
+  next_date: string;
+}
+
+export interface Anomaly {
+  transaction_id: string;
+  category: Category;
+  amount: number;
+  typical: number;
+  times_typical: number;
+}
+
+export interface MonthTotal {
+  month: string;
+  spending: number;
+  income: number;
+}
+
+export interface Projection {
+  month: string;
+  spent_so_far: number;
+  projected: number;
+  days_elapsed: number;
+  days_in_month: number;
+}
+
+export interface PaydayEffect {
+  paydays: number;
+  daily_after: number;
+  daily_rest: number;
+  ratio: number;
+}
+
+export interface AnalyticsData {
+  currency: string;
+  reference_month: string | null;
+  recurring: RecurringPayment[];
+  anomalies: Anomaly[];
+  monthly: MonthTotal[];
+  projection: Projection | null;
+  payday: PaydayEffect | null;
 }

@@ -1,12 +1,14 @@
 import { C, CAT_META } from '../tokens';
-import { fmt, fmtDate, isCurrentMonth, groupByMonth } from '../utils';
+import { fmt, fmtDate, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../utils';
 import { Card, Badge, StatCard, EmptyState, UploadButton } from './shared';
 import { BarChart, Donut } from './Charts';
 import { InsightChips } from './InsightChips';
-import type { Transaction } from '../types';
+import { RecurringCard } from './RecurringCard';
+import type { AnalyticsData, Transaction } from '../types';
 
 interface DashboardProps {
   transactions: Transaction[];
+  analytics: AnalyticsData | null;
   onAdd: () => void;
   onUpload: (file: File) => Promise<void>;
   uploading: boolean;
@@ -20,8 +22,13 @@ function greeting(): string {
   return 'Good evening';
 }
 
-export function Dashboard({ transactions, onAdd, onUpload, uploading, onViewAll }: DashboardProps) {
-  const monthlyTxs = transactions.filter((t) => isCurrentMonth(t.date));
+export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploading, onViewAll }: DashboardProps) {
+  // Report on the latest month in the data, in the user's main currency.
+  const currency = mainCurrency(all);
+  const transactions = all.filter((t) => (t.currency ?? 'USD') === currency);
+  const month = latestMonth(transactions);
+  const money = (n: number) => fmt(n, currency);
+  const monthlyTxs = transactions.filter((t) => isInMonth(t.date, month));
   const income  = monthlyTxs.filter((t) => t.amount > 0).reduce((s, t) => s + t.amount, 0);
   const expense = monthlyTxs.filter((t) => t.amount < 0).reduce((s, t) => s + Math.abs(t.amount), 0);
   const balance = transactions.reduce((s, t) => s + t.amount, 0);
@@ -39,12 +46,10 @@ export function Dashboard({ transactions, onAdd, onUpload, uploading, onViewAll 
   }));
 
   const recent = [...transactions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
-  const monthlyData = groupByMonth(transactions);
+  const monthlyData = groupByMonth(transactions, month);
+  const monthLabel = labelFor(month);
 
-  const now = new Date();
-  const monthLabel = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-
-  if (transactions.length === 0) {
+  if (all.length === 0) {
     return (
       <div className="fade-up">
         <div style={{ marginBottom: 24 }}>
@@ -97,10 +102,10 @@ export function Dashboard({ transactions, onAdd, onUpload, uploading, onViewAll 
 
       {/* Stat cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16 }}>
-        <StatCard label="Net Balance"      value={fmt(balance)} icon="💰" accent={C.blue}   sub="All time" />
-        <StatCard label="Monthly Income"   value={fmt(income)}  icon="📈" accent={C.green}  sub={monthLabel} />
-        <StatCard label="Monthly Spending" value={fmt(expense)} icon="📉" accent={C.red}    sub={monthLabel} />
-        <StatCard label="Net Savings"      value={fmt(savings)} icon="🏦" accent={C.purple} sub="This month" />
+        <StatCard label="Net Balance"      value={money(balance)} icon="💰" accent={C.blue}   sub="All time" />
+        <StatCard label="Monthly Income"   value={money(income)}  icon="📈" accent={C.green}  sub={monthLabel} />
+        <StatCard label="Monthly Spending" value={money(expense)} icon="📉" accent={C.red}    sub={monthLabel} />
+        <StatCard label="Net Savings"      value={money(savings)} icon="🏦" accent={C.purple} sub={monthLabel} />
       </div>
 
       {/* Chart + Breakdown */}
@@ -108,13 +113,13 @@ export function Dashboard({ transactions, onAdd, onUpload, uploading, onViewAll 
         <Card>
           <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Income vs Spending</div>
           <div style={{ fontSize: 13, color: C.textLight, marginBottom: 20 }}>Last 7 months</div>
-          <BarChart data={monthlyData} />
+          <BarChart data={monthlyData} currency={currency} />
         </Card>
         <Card>
           <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 4 }}>Spending by Category</div>
           <div style={{ fontSize: 13, color: C.textLight, marginBottom: 20 }}>{monthLabel}</div>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 20 }}>
-            <Donut segments={donutSegs} size={140} />
+            <Donut segments={donutSegs} size={140} currency={currency} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {catBreakdown.map(([cat, val]) => (
@@ -129,7 +134,7 @@ export function Dashboard({ transactions, onAdd, onUpload, uploading, onViewAll 
                   }}
                 />
                 <div style={{ flex: 1, fontSize: 13, color: C.textMid }}>{cat}</div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: C.text }}>{fmt(val)}</div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: C.text }}>{money(val)}</div>
                 <div style={{ fontSize: 12, color: C.textLight, width: 32, textAlign: 'right' }}>
                   {expense > 0 ? ((val / expense) * 100).toFixed(0) : 0}%
                 </div>
@@ -138,6 +143,10 @@ export function Dashboard({ transactions, onAdd, onUpload, uploading, onViewAll 
           </div>
         </Card>
       </div>
+
+      {analytics && analytics.recurring.length > 0 && (
+        <RecurringCard recurring={analytics.recurring} currency={analytics.currency} />
+      )}
 
       {/* Recent transactions */}
       <Card style={{ padding: 0 }}>
@@ -240,7 +249,7 @@ export function Dashboard({ transactions, onAdd, onUpload, uploading, onViewAll 
                       color: isPos ? C.green : C.text,
                     }}
                   >
-                    {isPos ? '+' : ''}{fmt(Math.abs(tx.amount))}
+                    {isPos ? '+' : ''}{fmt(Math.abs(tx.amount), tx.currency ?? currency)}
                   </td>
                   <td style={{ padding: '14px 20px' }}>
                     <Badge

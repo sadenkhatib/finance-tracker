@@ -1,35 +1,68 @@
 import type { Transaction, MonthlyDataPoint } from './types';
 
-export const fmt = (n: number) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n);
+export const fmt = (n: number, currency = 'USD') =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(n);
 
-export const fmtDate = (d: string) =>
-  new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
-export function isCurrentMonth(dateStr: string): boolean {
-  const d = new Date(dateStr);
-  const now = new Date();
-  return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+/** Parse "YYYY-MM-DD" as a local date. `new Date("2024-01-02")` is UTC midnight,
+ *  which shows as Jan 1 anywhere west of London. */
+function localDate(d: string): Date {
+  const [y, m, day] = d.slice(0, 10).split('-').map(Number);
+  return new Date(y, (m ?? 1) - 1, day ?? 1);
 }
 
-export function groupByMonth(transactions: Transaction[]): MonthlyDataPoint[] {
+export const fmtDate = (d: string) =>
+  localDate(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+/** "YYYY-MM" */
+export const monthKey = (d: string) => d.slice(0, 7);
+
+const thisMonth = () => {
   const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+};
+
+/** The month the app reports on: the latest month in the data, so an old
+ *  export still shows real numbers. Falls back to the current month. */
+export function latestMonth(transactions: Transaction[]): string {
+  let latest = '';
+  for (const t of transactions) if (t.date > latest) latest = t.date;
+  return latest ? monthKey(latest) : thisMonth();
+}
+
+export const isInMonth = (d: string, month: string) => monthKey(d) === month;
+
+export const monthLabel = (month: string) =>
+  localDate(`${month}-01`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+/** Most common currency in the data; amounts are shown in this. */
+export function mainCurrency(transactions: Transaction[]): string {
+  const counts: Record<string, number> = {};
+  let best = 'USD';
+  for (const t of transactions) {
+    const c = t.currency ?? 'USD';
+    counts[c] = (counts[c] ?? 0) + 1;
+    if (counts[c] > (counts[best] ?? 0)) best = c;
+  }
+  return best;
+}
+
+/** Income and spending for the 7 months ending at `anchor` ("YYYY-MM"). */
+export function groupByMonth(transactions: Transaction[], anchor: string): MonthlyDataPoint[] {
+  const [ay, am] = anchor.split('-').map(Number);
   const monthMap: Record<string, { income: number; expense: number; label: string }> = {};
 
   for (let i = 6; i >= 0; i--) {
-    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const d = new Date(ay, am - 1 - i, 1);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     const label = d.toLocaleDateString('en-US', { month: 'short' });
     monthMap[key] = { income: 0, expense: 0, label };
   }
 
   transactions.forEach((tx) => {
-    const d = new Date(tx.date);
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    if (monthMap[key]) {
-      if (tx.amount > 0) monthMap[key].income += tx.amount;
-      else monthMap[key].expense += Math.abs(tx.amount);
-    }
+    const entry = monthMap[monthKey(tx.date)];
+    if (!entry) return;
+    if (tx.amount > 0) entry.income += tx.amount;
+    else entry.expense += Math.abs(tx.amount);
   });
 
   return Object.entries(monthMap)

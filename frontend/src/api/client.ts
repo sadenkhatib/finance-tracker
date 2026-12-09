@@ -7,6 +7,7 @@ import type {
   NewTransaction,
   Budget,
   Category,
+  AnalyticsData,
 } from '../types';
 
 const BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
@@ -60,6 +61,9 @@ export const api = {
 
   getInsights: (): Promise<Insight[]> =>
     request<Insight[]>('/insights'),
+
+  getAnalytics: (): Promise<AnalyticsData> =>
+    request<AnalyticsData>('/analytics'),
 
   getBudgets: (): Promise<Budget[]> =>
     request<Budget[]>('/budgets'),

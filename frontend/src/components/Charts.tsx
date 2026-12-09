@@ -12,15 +12,17 @@ import {
   Cell,
 } from 'recharts';
 import { C } from '../tokens';
+import { fmt } from '../utils';
 import type { MonthlyDataPoint } from '../types';
 
 // ── Bar Chart ─────────────────────────────────────────────────────
 
 interface BarChartProps {
   data: MonthlyDataPoint[];
+  currency?: string;
 }
 
-export function BarChart({ data }: BarChartProps) {
+export function BarChart({ data, currency = 'USD' }: BarChartProps) {
   return (
     <ResponsiveContainer width="100%" height={220}>
       <RechartsBarChart data={data} barGap={4} barCategoryGap="30%">
@@ -39,7 +41,7 @@ export function BarChart({ data }: BarChartProps) {
           width={44}
         />
         <Tooltip
-          formatter={(value: number) => [`$${value.toLocaleString()}`, undefined]}
+          formatter={(value: number) => [fmt(value, currency), undefined]}
           contentStyle={{
             borderRadius: 10,
             border: `1px solid ${C.border}`,
@@ -66,9 +68,10 @@ export interface DonutSegment {
 interface DonutProps {
   segments: DonutSegment[];
   size?: number;
+  currency?: string;
 }
 
-export function Donut({ segments, size = 140 }: DonutProps) {
+export function Donut({ segments, size = 140, currency = 'USD' }: DonutProps) {
   const data = segments.map((s) => ({ name: s.label, value: s.val, color: s.color }));
 
   if (data.length === 0) {
@@ -104,7 +107,7 @@ export function Donut({ segments, size = 140 }: DonutProps) {
         ))}
       </Pie>
       <Tooltip
-        formatter={(v: number) => [`$${v.toFixed(2)}`]}
+        formatter={(v: number) => [fmt(v, currency)]}
         contentStyle={{
           borderRadius: 8,
           border: `1px solid ${C.border}`,

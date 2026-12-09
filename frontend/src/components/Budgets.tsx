@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api/client';
 import { C, CAT_META } from '../tokens';
-import { fmt, isCurrentMonth } from '../utils';
+import { fmt, isInMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../utils';
 import { Card, StatCard, Badge } from './shared';
 import type { Transaction, Category, Budget } from '../types';
 
@@ -29,6 +29,9 @@ interface BudgetsProps {
 }
 
 export function Budgets({ transactions }: BudgetsProps) {
+  const currency = mainCurrency(transactions);
+  const month = latestMonth(transactions);
+  const money = (n: number) => fmt(n, currency);
   const [configs, setConfigs] = useState<BudgetConfig[]>(FALLBACK_BUDGETS);
   const [editing, setEditing] = useState<Category | null>(null);
   const [draft, setDraft] = useState('');
@@ -42,7 +45,9 @@ export function Budgets({ transactions }: BudgetsProps) {
   }, []);
 
   const budgets = useMemo(() => {
-    const monthlyTxs = transactions.filter((t) => isCurrentMonth(t.date) && t.amount < 0);
+    const monthlyTxs = transactions.filter(
+      (t) => isInMonth(t.date, month) && t.amount < 0 && (t.currency ?? 'USD') === currency,
+    );
     const spentMap: Partial<Record<Category, number>> = {};
     monthlyTxs.forEach((t) => {
       spentMap[t.category] = (spentMap[t.category] ?? 0) + Math.abs(t.amount);
@@ -52,14 +57,13 @@ export function Budgets({ transactions }: BudgetsProps) {
       spent: spentMap[b.category] ?? 0,
       meta: CAT_META[b.category],
     }));
-  }, [transactions, configs]);
+  }, [transactions, configs, month, currency]);
 
   const totalLimit = budgets.reduce((s, b) => s + b.limit, 0);
   const totalSpent = budgets.reduce((s, b) => s + b.spent, 0);
   const overallPct = totalLimit > 0 ? (totalSpent / totalLimit) * 100 : 0;
 
-  const now = new Date();
-  const monthLabel = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const monthLabel = labelFor(month);
 
   const startEdit = (cat: Category, currentLimit: number) => {
     setEditing(cat);
@@ -87,9 +91,9 @@ export function Budgets({ transactions }: BudgetsProps) {
 
       {/* Overview cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 16 }}>
-        <StatCard label="Total Budget"   value={fmt(totalLimit)}              icon="🎯" accent={C.blue}  sub="Monthly limit" />
-        <StatCard label="Total Spent"    value={fmt(totalSpent)}              icon="💳" accent={C.red}   sub={`${overallPct.toFixed(1)}% of budget used`} />
-        <StatCard label="Remaining"      value={fmt(totalLimit - totalSpent)} icon="✅" accent={C.green} sub="Available to spend" />
+        <StatCard label="Total Budget"   value={money(totalLimit)}              icon="🎯" accent={C.blue}  sub="Monthly limit" />
+        <StatCard label="Total Spent"    value={money(totalSpent)}              icon="💳" accent={C.red}   sub={`${overallPct.toFixed(1)}% of budget used`} />
+        <StatCard label="Remaining"      value={money(totalLimit - totalSpent)} icon="✅" accent={C.green} sub="Available to spend" />
       </div>
 
       {/* Overall health bar */}
@@ -112,8 +116,8 @@ export function Budgets({ transactions }: BudgetsProps) {
           />
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: C.textLight }}>
-          <span>Spent: {fmt(totalSpent)}</span>
-          <span>Budget: {fmt(totalLimit)}</span>
+          <span>Spent: {money(totalSpent)}</span>
+          <span>Budget: {money(totalLimit)}</span>
         </div>
       </Card>
 
@@ -140,7 +144,7 @@ export function Budgets({ transactions }: BudgetsProps) {
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 15, fontWeight: 700, color: C.text }}>{b.category}</div>
                   <div style={{ fontSize: 13, color: C.textLight, marginTop: 2 }}>
-                    {fmt(b.spent)} of{' '}
+                    {money(b.spent)} of{' '}
                     {isEditingThis ? (
                       <input
                         autoFocus
@@ -168,7 +172,7 @@ export function Budgets({ transactions }: BudgetsProps) {
                           textDecoration: 'underline dotted',
                         }}
                       >
-                        {fmt(b.limit)}
+                        {money(b.limit)}
                       </button>
                     )}
                   </div>
@@ -190,7 +194,7 @@ export function Budgets({ transactions }: BudgetsProps) {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ fontSize: 12, color: C.textLight }}>
-                  {fmt(b.limit - b.spent)} remaining
+                  {money(b.limit - b.spent)} remaining
                 </div>
                 {isWarn && (
                   <Badge
