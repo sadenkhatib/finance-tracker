@@ -12,3 +12,6 @@ screenshots/
 
 
 CLAUDE.md
+
+# Real bank exports for personal testing. Never commit these.
+private-data/
