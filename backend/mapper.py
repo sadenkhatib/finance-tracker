@@ -10,7 +10,8 @@ import pandas as pd
 
 _LEADING_NOISE = re.compile(
     r"^(?:PENDING\s*-\s*|ACH\s+(?:CREDIT|DEBIT)\s+|(?:DEBIT\s+)?CARD\s+PURCHASE\s+|"
-    r"CHECKCARD\s+|PURCHASE\s+|RECURRING\s+PAYMENT\s+|POS\s+)+",
+    r"CHECKCARD\s+|PURCHASE\s+|RECURRING\s+PAYMENT\s+|POS\s+|PAYROLL\s+|"
+    r"DIRECT\s+DEP(?:OSIT)?\s+|DIR\s+DEP\s+)+",
     re.IGNORECASE,
 )
 # Payment processors that prefix the real merchant name.
@@ -70,6 +71,35 @@ _US_STATES = {
     "WY",
     "DC",
 }
+# Words banks append after the merchant that describe the payment, not the payee
+# ("CON EDISON BILL PAYMENT", "SPECTRUM INTERNET AUTOPAY", "STEAM PURCHASE").
+_TRAILING_NOISE = {
+    "BILL",
+    "PAYMENT",
+    "PAYMENTS",
+    "PMT",
+    "AUTOPAY",
+    "PURCHASE",
+    "FEE",
+    "FEES",
+    "ONLINE",
+    "RECURRING",
+    "DEBIT",
+    "SUBSCRIPTION",
+}
+# Weekdays and country codes that trail a name ("LYFT *RIDE SAT", "SPOTIFY USA").
+_TRAILING_CONTEXT = {"MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN", "USA", "US", "UK", "GB"}
+# Common bank abbreviations, spelled out so the name reads naturally.
+_ABBREVIATIONS = {
+    "MKT": "MARKET",
+    "MKTPL": "MARKETPLACE",
+    "MKTPLACE": "MARKETPLACE",
+    "SUPERMKT": "SUPERMARKET",
+    "INTL": "INTERNATIONAL",
+    "SVC": "SERVICE",
+    "SVCS": "SERVICES",
+    "CTR": "CENTER",
+}
 # First words of two-word city names ("SAN FRANCISCO", "NEW YORK").
 _CITY_PREFIXES = {"SAN", "SANTA", "LOS", "LAS", "NEW", "ST", "FORT", "EL", "SALT"}
 _MAX_WORDS = 4
@@ -83,6 +113,8 @@ def _is_location_or_reference(token: str) -> bool:
         or digits >= 3
         or (digits > 0 and len(token) >= 5)  # reference codes like "3RZJM"
         or bool(re.fullmatch(r"\d+/\d+", token))
+        or bool(re.fullmatch(r"\d{1,2}(?::\d{2})?(?:AM|PM)", token, re.IGNORECASE))  # "8PM"
+        or bool(re.fullmatch(r"\d+(?:ST|ND|RD|TH)", token, re.IGNORECASE))  # street "5TH AVE"
     )
 
 
@@ -108,16 +140,17 @@ def _clean_tokens(description: str) -> list[str]:
             if kept:
                 break  # "UBER TRIP HELP.UBER.COM" → stop here
             kept.append(token[: token.index(".")])  # "NETFLIX.COM" → "NETFLIX"
-            continue
+            break  # what follows a domain is billing detail ("APPLE.COM/BILL ICLOUD")
         if _is_location_or_reference(token):
             if kept:
                 break
             continue
         if token.isdigit():
             continue
-        kept.append(token)
+        kept.append(_ABBREVIATIONS.get(token.upper(), token))
 
-    while len(kept) > 1 and kept[-1].upper() in _LEGAL_SUFFIXES:
+    trailing = _LEGAL_SUFFIXES | _TRAILING_NOISE | _TRAILING_CONTEXT
+    while len(kept) > 1 and kept[-1].upper() in trailing:
         kept.pop()
     if len(kept) > 1 and kept[-1].upper() in _US_STATES:
         kept.pop()  # state
@@ -129,7 +162,12 @@ def _clean_tokens(description: str) -> list[str]:
 
 
 def _title(word: str) -> str:
-    if len(word) <= 2 or "&" in word:  # BP, O2, AT&T
+    # BP, O2, AT&T, and short all-consonant initialisms like CVS or NYCT
+    if (
+        len(word) <= 2
+        or "&" in word
+        or (len(word) <= 4 and not re.search(r"[AEIOUY]", word.upper()))
+    ):
         return word.upper()
     return "-".join(part[:1].upper() + part[1:].lower() for part in word.split("-"))
 

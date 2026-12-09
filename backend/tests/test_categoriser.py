@@ -26,6 +26,16 @@ def no_gemini(monkeypatch: pytest.MonkeyPatch) -> None:
         ("RECURRING PAYMENT NETFLIX.COM", "Netflix"),
         ("SALARY EMPLOYER LTD", "Salary Employer"),
         ("McDonald's", "McDonald's"),
+        ("PAYROLL DIRECT DEP NORTHWIND LABS", "Northwind Labs"),
+        ("CON EDISON BILL PAYMENT", "Con Edison"),
+        ("SPECTRUM INTERNET AUTOPAY", "Spectrum Internet"),
+        ("LYFT *RIDE SAT 8PM", "Lyft Ride"),
+        ("SPOTIFY USA 877-778-1161", "Spotify"),
+        ("UNIQLO USA 5TH AVE", "Uniqlo"),
+        ("APPLE.COM/BILL ICLOUD", "Apple"),
+        ("CVS/PHARMACY #04471", "CVS Pharmacy"),
+        ("WHOLEFDS MKT #10234", "Wholefds Market"),
+        ("AMAZON MKTPL*2K4L19", "Amazon Marketplace"),
     ],
 )
 def test_normalise_merchant(raw: str, expected: str) -> None:
