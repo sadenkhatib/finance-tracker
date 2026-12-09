@@ -8,6 +8,7 @@ import type {
   NewTransaction,
   Transaction,
 } from '../types';
+import { isIncome, isSpending, monthKey } from '../utils';
 
 /** In-memory stand-in for the API while in demo mode. The dataset is built by
  *  scripts/build_demo_data.py with the real categoriser and analytics, and is
@@ -36,6 +37,90 @@ function data(): Promise<DemoData> {
 }
 
 let nextId = 1;
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthName = (key: string) => MONTH_NAMES[Number(key.slice(5, 7)) - 1];
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Monthly totals with the backend's rules (analytics.py), from the current demo transactions. */
+function monthlyTotals(txs: Transaction[]): AnalyticsData['monthly'] {
+  const byMonth = new Map<string, { spending: number; income: number }>();
+  for (const t of txs) {
+    const m = monthKey(t.date);
+    const row = byMonth.get(m) ?? { spending: 0, income: 0 };
+    if (isSpending(t)) row.spending += -t.amount;
+    else if (isIncome(t)) row.income += t.amount;
+    byMonth.set(m, row);
+  }
+  return [...byMonth.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([month, r]) => ({ month, spending: round2(r.spending), income: round2(r.income) }));
+}
+
+/** Analytics redone from the edited transactions where that's simple arithmetic; the pattern
+ *  findings (payday, weekends) keep the values the real pipeline computed for the sample. */
+function liveAnalytics(d: DemoData): AnalyticsData {
+  const txs = d.transactions;
+  const monthly = monthlyTotals(txs);
+  const byId = new Map(txs.map((t) => [t.id, t]));
+  const anomalies = d.analytics.anomalies.filter((a) => {
+    const t = byId.get(a.transaction_id);
+    return t !== undefined && isSpending(t) && t.category === a.category;
+  });
+  const recurring = d.analytics.recurring.filter((r) =>
+    txs.some((t) => t.merchant === r.merchant && t.category === r.category && isSpending(t)),
+  );
+  const p = d.analytics.projection;
+  const spent = monthly.find((m) => m.month === p?.month)?.spending ?? 0;
+  const projection = p && { ...p, spent_so_far: spent, projected: round2((spent * p.days_in_month) / p.days_elapsed) };
+  return { ...d.analytics, monthly, anomalies, recurring, projection };
+}
+
+/** Insights kept in step with edits: unusual-charge chips go when that charge does, and the
+ *  category-share and month-on-month chips are recalculated. */
+function liveInsights(d: DemoData): Insight[] {
+  const a = liveAnalytics(d);
+  const ref = a.reference_month;
+  const kept = new Set(a.anomalies.map((x) => x.category));
+  const out: Insight[] = [];
+  for (const ins of d.insights) {
+    const unusual = ins.text.match(/× your usual (\w+) spend$/);
+    if (unusual) {
+      if (kept.has(unusual[1] as Category)) out.push(ins);
+      continue;
+    }
+    if (/^\d+% of your spending goes to /.test(ins.text) && ref) {
+      const totals = new Map<string, number>();
+      let all = 0;
+      for (const t of d.transactions) {
+        if (!isSpending(t) || monthKey(t.date) > ref) continue;
+        totals.set(t.category, (totals.get(t.category) ?? 0) - t.amount);
+        all -= t.amount;
+      }
+      const top = [...totals.entries()].sort((x, y) => y[1] - x[1])[0];
+      if (top && all > 0) out.push({ ...ins, text: `${Math.round((top[1] / all) * 100)}% of your spending goes to ${top[0]}` });
+      continue;
+    }
+    if (/^Spending was (up|down) \d+% in /.test(ins.text) && ref) {
+      const i = a.monthly.findIndex((m) => m.month === ref);
+      const cur = a.monthly[i];
+      const prev = a.monthly[i - 1];
+      if (cur && prev && prev.spending > 0) {
+        const change = Math.round(((cur.spending - prev.spending) / prev.spending) * 100);
+        if (change !== 0) {
+          out.push({
+            ...ins,
+            type: change < 0 ? 'positive' : 'negative',
+            text: `Spending was ${change < 0 ? 'down' : 'up'} ${Math.abs(change)}% in ${monthName(cur.month)} vs ${monthName(prev.month)}`,
+          });
+        }
+      }
+      continue;
+    }
+    out.push(ins);
+  }
+  return out;
+}
 
 export const demoApi = {
   getTransactions: async (): Promise<Transaction[]> => [...(await data()).transactions],
@@ -76,9 +161,9 @@ export const demoApi = {
     return { category, updated_ids: ids };
   },
 
-  getInsights: async (): Promise<Insight[]> => (await data()).insights,
+  getInsights: async (): Promise<Insight[]> => liveInsights(await data()),
 
-  getAnalytics: async (): Promise<AnalyticsData> => (await data()).analytics,
+  getAnalytics: async (): Promise<AnalyticsData> => liveAnalytics(await data()),
 
   getBudgets: async (): Promise<Budget[]> => (await data()).budgets.map((b) => ({ ...b })),
 
