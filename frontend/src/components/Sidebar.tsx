@@ -206,7 +206,7 @@ export function Sidebar({ active, onNav, onExitDemo }: SidebarProps) {
               width: 34,
               height: 34,
               borderRadius: '50%',
-              background: `linear-gradient(135deg,${C.brandMid},${C.gold})`,
+              background: C.brandMid,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

@@ -1,5 +1,6 @@
 import { useAuth } from '../context/AuthContext';
 import { Logo } from './Logo';
+import { C } from '../tokens';
 import { ThemeToggle } from './ThemeToggle';
 import type { Screen } from '../App';
 
@@ -54,7 +55,7 @@ export function MobileTopBar({ onNav, active, onExitDemo }: {
           className="btn"
           style={{
             width: 34, height: 34, padding: 0, justifyContent: 'center', borderRadius: 99,
-            background: 'linear-gradient(135deg, #0f9474, #d4b25a)', color: '#fff', fontWeight: 700, fontSize: 14,
+            background: C.brandMid, color: '#fff', fontWeight: 700, fontSize: 14,
           }}
         >
           {name.charAt(0).toUpperCase()}

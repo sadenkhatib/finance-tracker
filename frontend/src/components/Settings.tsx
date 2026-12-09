@@ -135,7 +135,7 @@ export function Settings({ transactionCount, onClearData }: SettingsProps) {
                 width: 56,
                 height: 56,
                 borderRadius: '50%',
-                background: `linear-gradient(135deg,${C.brandMid},${C.gold})`,
+                background: C.brandMid,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
