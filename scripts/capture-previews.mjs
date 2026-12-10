@@ -22,6 +22,9 @@ const shots = [
     { name: 'feature-budgets', store: { clarity_screen: 'budgets' }, ready: 'Total spent' },
     { name: 'feature-cashflow', store: { clarity_screen: 'analytics', clarity_stats_tab: 'cashflow' }, ready: 'Money in' },
   ].map((f) => ({ ...f, width: 1280, height: 800, scale: 1.25, mobile: false })),
+  // Landing-page Privacy section: the top of the Settings Privacy card, with the Gemini switch.
+  // Phone width so the text stays readable once it's scaled into the page.
+  { name: 'privacy-card', width: 440, height: 1400, scale: 3, mobile: false, store: { clarity_screen: 'settings' }, ready: 'Categorise with Gemini', card: '#ai-label' },
 ];
 
 /** Paints an iOS-style status bar above the app, like a phone browser in standalone mode. */
@@ -65,7 +68,17 @@ try {
       if (s.mobile) await page.evaluate(addStatusBar);
       await new Promise((r) => setTimeout(r, 1500)); // let charts settle
       const file = join(out, `${s.name}-${theme}.webp`);
-      await page.screenshot({ path: file, type: 'webp', quality: 82 });
+      // `card`: crop to the card around this element instead of the whole page.
+      const clip = s.card ? await page.evaluate((sel) => {
+        let el = document.querySelector(sel);
+        while (el && getComputedStyle(el).borderRadius !== '18px') el = el.parentElement;
+        const r = el.getBoundingClientRect();
+        // Stop at the card's first divider, so only the heading and switch are shown.
+        const divider = [...el.querySelectorAll('div')].find((d) => parseFloat(getComputedStyle(d).borderTopWidth) > 0 && d.getBoundingClientRect().top > r.top + 1);
+        const bottom = divider ? divider.getBoundingClientRect().top : r.bottom;
+        return { x: r.x, y: r.y + window.scrollY, width: r.width, height: bottom - r.top };
+      }, s.card) : undefined;
+      await page.screenshot({ path: file, type: 'webp', quality: 86, clip });
       console.log(`${s.name}-${theme}.webp  ${(statSync(file).size / 1024).toFixed(0)} KB`);
       await page.close();
     }

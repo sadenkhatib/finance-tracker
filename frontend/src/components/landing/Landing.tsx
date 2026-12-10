@@ -257,9 +257,22 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
                 <li><Check /><span><strong>No bank credentials.</strong> Clarity never connects to your bank account.</span></li>
                 <li><Check /><span><strong>Private to your account.</strong> Database access rules stop any other account from reading your transactions.</span></li>
                 <li><Check /><span><strong>Limited AI use.</strong> Only merchant names Clarity can't categorise are sent to Gemini. Amounts, dates and account numbers are never sent.</span></li>
+                <li><Check /><span><strong>AI is optional.</strong> Turn Gemini off in Settings and Clarity uses only its own rules. Anything they can't place goes to Other for you to sort.</span></li>
                 <li><Check /><span><strong>Open source.</strong> The full code is on GitHub.</span></li>
               </ul>
             </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+            <figure className="lp-privacy-shot">
+              <img
+                src={`/previews/privacy-card-${theme}.webp`}
+                alt="Clarity's Privacy settings, with a switch to turn Gemini categorisation on or off"
+                width={612}
+                height={258}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Gemini can be switched off any time in Settings, under Privacy.</figcaption>
+            </figure>
             <div className="lp-surface" style={{ padding: 28 }}>
               <div style={{ fontSize: 13, color: 'var(--text-light)', marginBottom: 14 }}>Example: what Gemini receives for one upload</div>
               <pre style={{
@@ -274,6 +287,7 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
               <div style={{ fontSize: 13, color: 'var(--text-mid)', marginTop: 14, lineHeight: 1.6 }}>
                 Three merchant names from a 95-row file. The other rows were categorised without AI.
               </div>
+            </div>
             </div>
           </div>
         </section>
