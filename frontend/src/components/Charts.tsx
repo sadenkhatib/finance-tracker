@@ -22,9 +22,11 @@ import type { MonthlyDataPoint } from '../types';
 interface BarChartProps {
   data: MonthlyDataPoint[];
   currency?: string;
+  /** Off when there's no income data, so there's no row of empty bars. */
+  showIncome?: boolean;
 }
 
-export function BarChart({ data, currency = 'USD' }: BarChartProps) {
+export function BarChart({ data, currency = 'USD', showIncome = true }: BarChartProps) {
   return (
     <ResponsiveContainer width="100%" height={220}>
       <RechartsBarChart data={data} barGap={4} barCategoryGap="30%">
@@ -55,7 +57,7 @@ export function BarChart({ data, currency = 'USD' }: BarChartProps) {
           wrapperStyle={{ fontSize: 12, paddingTop: 12 }}
           formatter={(value: string) => <span style={{ color: C.textMid }}>{value}</span>}
         />
-        <Bar dataKey="income" name="Income" fill={C.blue} radius={[6, 6, 2, 2]} maxBarSize={28} />
+        {showIncome && <Bar dataKey="income" name="Income" fill={C.blue} radius={[6, 6, 2, 2]} maxBarSize={28} />}
         <Bar dataKey="expense" name="Spending" fill={C.red} radius={[6, 6, 2, 2]} maxBarSize={28} />
       </RechartsBarChart>
     </ResponsiveContainer>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { C } from '../../tokens';
-import { latestMonth, mainCurrency, monthKey, monthLabel } from '../../utils';
+import { hasIncome, latestMonth, mainCurrency, monthKey, monthLabel } from '../../utils';
 import { RANGES, monthKeys } from '../../stats';
 import type { Range } from '../../stats';
 import { pageTitle, pageSub } from '../../textStyles';
@@ -29,9 +29,11 @@ function saved<T extends string>(key: string, options: readonly T[], fallback: T
 interface Props {
   transactions: Transaction[];
   analytics: AnalyticsData | null;
+  onUpload: (file: File) => Promise<void>;
+  uploading: boolean;
 }
 
-export function Statistics({ transactions: all, analytics }: Props) {
+export function Statistics({ transactions: all, analytics, onUpload, uploading }: Props) {
   const [tab, setTab] = useState<Tab>(() => saved(TAB_KEY, TABS.map((t) => t.id), 'overview'));
   const [range, setRange] = useState<Range>(() => saved(RANGE_KEY, RANGES.map((r) => r.id), '6m'));
 
@@ -111,7 +113,14 @@ export function Statistics({ transactions: all, analytics }: Props) {
         ) : tab === 'spending' ? (
           <SpendingTab transactions={transactions} keys={keys} currency={currency} />
         ) : (
-          <CashflowTab monthly={analytics?.monthly ?? null} keys={keys} currency={currency} />
+          <CashflowTab
+            monthly={analytics?.monthly ?? null}
+            keys={keys}
+            currency={currency}
+            hasIncome={hasIncome(transactions)}
+            onUpload={onUpload}
+            uploading={uploading}
+          />
         )}
       </div>
     </div>

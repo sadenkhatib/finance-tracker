@@ -5,6 +5,8 @@ import type { Category, Transaction, MonthlyDataPoint } from './types';
 const NON_SPENDING: ReadonlySet<Category> = new Set<Category>(['Income', 'Other']);
 export const isSpending = (t: Transaction): boolean => t.amount < 0 && !NON_SPENDING.has(t.category);
 export const isIncome = (t: Transaction): boolean => t.amount > 0 && t.category === 'Income';
+/** Whether any paycheck or other income is in the data. Card-only uploads have none. */
+export const hasIncome = (transactions: Transaction[]): boolean => transactions.some(isIncome);
 /** In a category that counts as spending, whichever way the money went. */
 export const inSpendingCategory = (t: Transaction): boolean => !NON_SPENDING.has(t.category);
 /** What a transaction adds to spending totals: purchases add, refunds take away

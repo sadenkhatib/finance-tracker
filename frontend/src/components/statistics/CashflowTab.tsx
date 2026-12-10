@@ -6,7 +6,7 @@ import { C, FONT, ink } from '../../tokens';
 import { fmt, fmtCompact, monthLabel } from '../../utils';
 import { cashflow } from '../../stats';
 import { cardTitle } from '../../textStyles';
-import { Card, StatCard } from '../shared';
+import { Card, FileHelp, StatCard, UploadButton } from '../shared';
 import { tooltipStyle } from '../../chartStyles';
 import type { MonthTotal } from '../../types';
 
@@ -14,11 +14,31 @@ interface Props {
   monthly: MonthTotal[] | null;
   keys: string[];
   currency: string;
+  hasIncome: boolean;
+  onUpload: (file: File) => Promise<void>;
+  uploading: boolean;
 }
 
-export function CashflowTab({ monthly, keys, currency }: Props) {
+export function CashflowTab({ monthly, keys, currency, hasIncome, onUpload, uploading }: Props) {
   const money = (n: number) => fmt(n, currency);
   const flow = useMemo(() => (monthly ? cashflow(monthly, keys) : null), [monthly, keys]);
+
+  // Card-only data: there's no money in to compare against, so say what's missing.
+  if (!hasIncome) {
+    return (
+      <Card>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, padding: '40px 16px', textAlign: 'center' }}>
+          <div style={{ ...cardTitle }}>Cashflow needs your income</div>
+          <div style={{ fontSize: 14, color: C.textMid, maxWidth: 420, lineHeight: 1.7 }}>
+            Your uploads have spending but no paychecks, which usually means a credit card export.
+            Add your checking account's CSV to see money in, money out and what you keep each month.
+          </div>
+          <UploadButton onUpload={onUpload} label="Upload checking CSV" uploading={uploading} />
+          <FileHelp />
+        </div>
+      </Card>
+    );
+  }
 
   if (!flow) {
     return (

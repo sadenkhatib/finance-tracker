@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { api } from '../api/client';
+import { hasIncome } from '../utils';
 import type { Transaction, Category, NewTransaction } from '../types';
 
 export interface UseTransactionsReturn {
@@ -24,6 +25,8 @@ export interface UploadSummary {
   added: number;
   /** How many of the added transactions ended up in Other. */
   other: number;
+  /** No income anywhere in the data yet, e.g. a credit card export on its own. */
+  noIncome: boolean;
 }
 
 const message = (e: unknown, fallback: string): string =>
@@ -71,7 +74,11 @@ export function useTransactions(userId: string | null): UseTransactionsReturn {
     try {
       const added = await api.uploadCSV(file);
       setTransactions((prev) => [...added, ...prev]);
-      setLastUpload({ added: added.length, other: added.filter((t) => t.category === 'Other').length });
+      setLastUpload({
+        added: added.length,
+        other: added.filter((t) => t.category === 'Other').length,
+        noIncome: !hasIncome(added) && !hasIncome(transactions),
+      });
     } catch (e) {
       setUploadError(message(e, 'Upload failed'));
     } finally {

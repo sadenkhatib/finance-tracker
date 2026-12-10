@@ -483,3 +483,19 @@ select.field option { background: var(--card); color: var(--text); }
   .toast { right: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+
+/* Card-only data: spending card beside the wider "add checking" prompt */
+.stat-grid.stat-grid-split { grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr); }
+@media (max-width: 768px) { .stat-grid.stat-grid-split { grid-template-columns: minmax(0, 1fr); } }
+
+/* "Which file should I upload?" panel */
+.file-help {
+  margin-top: 10px; padding: 14px 16px; border-radius: 12px;
+  background: var(--overlay); border: 1px solid var(--border);
+  animation: reveal 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.file-help p { margin: 0; }
+.file-help p + p { margin-top: 8px; }
+.file-help strong { color: var(--text); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .file-help { animation: none; } }

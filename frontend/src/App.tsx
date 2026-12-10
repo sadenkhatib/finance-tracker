@@ -58,7 +58,7 @@ function UploadToast({
     return () => window.clearTimeout(timer);
   }, [held, onDismiss, summary]);
 
-  const { added, other } = summary;
+  const { added, other, noIncome } = summary;
   const addedText = added === 0
     ? 'No new transactions'
     : `Added ${added} transaction${added === 1 ? '' : 's'}`;
@@ -80,6 +80,11 @@ function UploadToast({
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontWeight: 600, color: C.text }}>{addedText}</div>
         <div style={{ color: C.textMid, marginTop: 2 }}>{detail}</div>
+        {added > 0 && noIncome && (
+          <div style={{ color: C.textMid, marginTop: 6 }}>
+            No paychecks in this file, so it's likely a credit card. Add your checking account's CSV to see income and savings.
+          </div>
+        )}
         {added > 0 && (
           <button type="button" className="text-link" style={{ marginTop: 8 }} onClick={onOpenSettings}>
             Gemini settings
@@ -277,7 +282,7 @@ function AppShell() {
               />
             )}
             {screen === 'budgets'      && <Budgets transactions={transactions} />}
-            {screen === 'analytics'    && <Statistics transactions={transactions} analytics={analytics} />}
+            {screen === 'analytics'    && <Statistics transactions={transactions} analytics={analytics} onUpload={uploadCSV} uploading={uploading} />}
             {screen === 'settings'     && <Settings transactionCount={transactions.length} onClearData={clearAll} />}
             </Suspense>
           </>

@@ -1,7 +1,7 @@
 import { C, CAT_META, FONT, ink } from '../tokens';
 import { Icon } from './Icon';
-import { fmt, fmtDate, isIncome, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor, spendByCategory } from '../utils';
-import { Card, Badge, StatCard, EmptyState, UploadButton } from './shared';
+import { fmt, fmtDate, hasIncome, isIncome, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor, spendByCategory } from '../utils';
+import { AddAccountCard, Card, Badge, StatCard, EmptyState, UploadButton } from './shared';
 import { pageTitle, cardTitle } from '../textStyles';
 import { BarChart, Donut } from './Charts';
 import { InsightChips } from './InsightChips';
@@ -37,6 +37,8 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
   const expense = Object.values(byCat).reduce((s, v) => s + v, 0);
   const balance = transactions.reduce((s, t) => s + t.amount, 0);
   const savings = income - expense;
+  // Card-only data has no paychecks: income, savings and balance would be misleading.
+  const withIncome = hasIncome(transactions);
 
   const catBreakdown = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const donutSegs = catBreakdown.map(([cat, val]) => ({
@@ -90,19 +92,28 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
       <InsightChips transactions={transactions} />
 
       {/* Stat cards */}
-      <div className="stat-grid" style={{ display: 'grid', gap: 16 }}>
-        <StatCard label="Net balance"      value={money(balance)} icon="wallet" accent={C.blue}   sub="All time" />
-        <StatCard label="Income"   value={money(income)}  icon="trendUp" accent={C.green}  sub={monthLabel} />
-        <StatCard label="Spending" value={money(expense)} icon="trendDown" accent={C.red}    sub={monthLabel} />
-        <StatCard label="Net savings"      value={money(savings)} icon="piggy" accent={C.purple} sub={monthLabel} />
+      <div className={withIncome ? 'stat-grid' : 'stat-grid stat-grid-split'} style={{ display: 'grid', gap: 16 }}>
+        {withIncome ? (
+          <>
+            <StatCard label="Net balance"      value={money(balance)} icon="wallet" accent={C.blue}   sub="All time" />
+            <StatCard label="Income"   value={money(income)}  icon="trendUp" accent={C.green}  sub={monthLabel} />
+            <StatCard label="Spending" value={money(expense)} icon="trendDown" accent={C.red}    sub={monthLabel} />
+            <StatCard label="Net savings"      value={money(savings)} icon="piggy" accent={C.purple} sub={monthLabel} />
+          </>
+        ) : (
+          <>
+            <StatCard label="Spending" value={money(expense)} icon="trendDown" accent={C.red} sub={monthLabel} />
+            <AddAccountCard onUpload={onUpload} uploading={uploading} />
+          </>
+        )}
       </div>
 
       {/* Chart + Breakdown */}
       <div className="grid-main-side" style={{ ['--side' as string]: '320px' }}>
         <Card>
-          <div style={{ ...cardTitle, marginBottom: 4 }}>Income vs spending</div>
+          <div style={{ ...cardTitle, marginBottom: 4 }}>{withIncome ? 'Income vs spending' : 'Spending by month'}</div>
           <div style={{ fontSize: 13, color: C.textLight, marginBottom: 20 }}>Last 7 months</div>
-          <BarChart data={monthlyData} currency={currency} />
+          <BarChart data={monthlyData} currency={currency} showIncome={withIncome} />
         </Card>
         <Card>
           <div style={{ ...cardTitle, marginBottom: 4 }}>Spending by category</div>

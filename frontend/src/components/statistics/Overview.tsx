@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Icon } from '../Icon';
 import { C, CAT_META, FONT, ink } from '../../tokens';
-import { fmt, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor, spendByCategory } from '../../utils';
+import { fmt, hasIncome, isInMonth, groupByMonth, latestMonth, mainCurrency, monthLabel as labelFor, spendByCategory } from '../../utils';
 import { Card } from '../shared';
 import { cardTitle } from '../../textStyles';
 import { BarChart, Donut } from '../Charts';
@@ -22,6 +22,7 @@ export function Overview({ transactions: all, analytics }: OverviewProps) {
   const month = latestMonth(transactions);
   const money = (n: number) => fmt(n, currency);
   const monthlyData = useMemo(() => groupByMonth(transactions, month), [transactions, month]);
+  const withIncome = hasIncome(transactions);
 
   const { breakdown, total } = useMemo(() => {
     const byCat = spendByCategory(transactions.filter((t) => isInMonth(t.date, month)));
@@ -63,8 +64,8 @@ export function Overview({ transactions: all, analytics }: OverviewProps) {
       <div className="grid-main-side" style={{ ['--side' as string]: '340px' }}>
         <Card>
           <div style={{ ...cardTitle, marginBottom: 4 }}>7-month trend</div>
-          <div style={{ fontSize: 13, color: C.textLight, marginBottom: 20 }}>Income vs spending</div>
-          <BarChart data={monthlyData} currency={currency} />
+          <div style={{ fontSize: 13, color: C.textLight, marginBottom: 20 }}>{withIncome ? 'Income vs spending' : 'Spending'}</div>
+          <BarChart data={monthlyData} currency={currency} showIncome={withIncome} />
         </Card>
 
         <Card>

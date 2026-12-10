@@ -1,4 +1,4 @@
-import { CSSProperties, ReactNode } from 'react';
+import { CSSProperties, ReactNode, useId, useState } from 'react';
 import { Icon } from './Icon';
 import type { IconName } from './Icon';
 import { C, FONT, RADIUS, SHADOW, ink } from '../tokens';
@@ -212,6 +212,7 @@ export function EmptyState({ onUpload, uploading, onOpenSettings }: EmptyStatePr
         currency on its own, so there's nothing to set up.
       </div>
       <UploadButton onUpload={onUpload} label="Upload your first CSV" uploading={uploading} />
+      <FileHelp />
       {/* Said here, before the first upload, so nobody finds out about Gemini only in Settings. */}
       <div style={{ fontSize: 12.5, color: C.textLight, maxWidth: 380, lineHeight: 1.6, marginTop: 4 }}>
         {aiEnabled
@@ -222,5 +223,59 @@ export function EmptyState({ onUpload, uploading, onOpenSettings }: EmptyStatePr
         </button>
       </div>
     </div>
+  );
+}
+
+// ── FileHelp ──────────────────────────────────────────────────────
+
+/** "Which file should I upload?" — explains card vs checking exports. */
+export function FileHelp({ align = 'center' }: { align?: 'center' | 'left' }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div style={{ fontSize: 13, color: C.textMid, lineHeight: 1.7, textAlign: 'left', maxWidth: 420, alignSelf: align === 'center' ? 'center' : 'flex-start' }}>
+      <div style={{ textAlign: align }}>
+        <button type="button" className="text-link" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+          Which file should I upload?
+        </button>
+      </div>
+      {open && (
+        <div id={id} className="file-help">
+          <p><strong>Checking account.</strong> Paychecks, bills, transfers and debit card purchases. This is the one that shows your income and savings.</p>
+          <p><strong>Credit card.</strong> Each card purchase, usually with your bank's own category. Upload it alongside checking. Card payments aren't counted as spending, so nothing is counted twice.</p>
+          <p><strong>Getting the file.</strong> On your bank's website, open the account, find Download or Export above the transactions, and choose CSV. Pick the longest date range it offers.</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── AddAccountCard ────────────────────────────────────────────────
+
+/** Stands in for income and savings when the data has no income, e.g. a
+ *  credit card export on its own, instead of showing a misleading $0. */
+export function AddAccountCard({ onUpload, uploading }: { onUpload: (file: File) => Promise<void>; uploading?: boolean }) {
+  return (
+    <Card style={{ padding: '20px 22px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div
+          style={{
+            width: 32, height: 32, borderRadius: 10, background: C.green + '1f',
+            boxShadow: `inset 0 0 0 1px ${C.green}26`, display: 'flex', alignItems: 'center',
+            justifyContent: 'center', flexShrink: 0,
+          }}
+        >
+          <Icon name="trendUp" size={16} color={ink(C.green)} />
+        </div>
+        <div style={{ fontSize: 13, fontWeight: 500, color: C.textMid }}>Income and savings</div>
+      </div>
+      <div style={{ fontSize: 14, color: C.text, lineHeight: 1.6, maxWidth: 520 }}>
+        No paychecks in your uploads yet. Add your checking account's CSV to see what comes in and what you keep.
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+        <UploadButton onUpload={onUpload} label="Upload checking CSV" uploading={uploading} />
+      </div>
+      <FileHelp align="left" />
+    </Card>
   );
 }
