@@ -37,6 +37,8 @@ def no_gemini(monkeypatch: pytest.MonkeyPatch) -> None:
         ("WHOLEFDS MKT #10234", "Wholefds Market"),
         ("AMAZON MKTPL*2K4L19", "Amazon Marketplace"),
         ("WWW COSTCO COM", "Costco"),
+        ("ANDY'S - ORLAND PARK ORLAND PARK IL          11/28", "Andy's Orland Park"),
+        ("CULVERS OF ORLAND PARK ORLAND PARK IL        07/16", "Culvers of Orland Park"),
         ("WWW.SHOPNAME.ORG WWW.SHOPNAME.ORG VA 09/11", "Shopname"),
         ("Pirate Ship      payment    payment         WEB ID: 1234567", "Pirate Ship"),
         ("ACME CORP PAYROLL PPD ID: 9111111101", "Acme Corp Payroll"),
@@ -193,3 +195,28 @@ def test_money_out_is_never_income() -> None:
 
 def test_membership_fees_are_not_bank_fees() -> None:
     assert categorise_transactions(["CITY GYM CLUB FEES"], amounts=[-24.99])[0].category != "Other"
+
+
+def test_bank_label_is_reused_for_the_same_merchant(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[list[str]] = []
+
+    def fake_llm(merchants: list[str]) -> dict[str, str]:
+        calls.append(merchants)
+        return {n: "Groceries" for n in merchants}
+
+    monkeypatch.setattr("backend.categoriser._llm_categorise", fake_llm)
+    # Same file: the card row is labelled by the bank, the debit row isn't.
+    same_file = categorise_transactions(
+        ["ANDY'S - ORLAND PARK", "ANDY'S - ORLAND PARK ORLAND PARK IL 11/28"],
+        amounts=[-9.0, -8.0],
+        bank_categories=["Food & Drink", ""],
+    )
+    # A later file, with the label remembered from an earlier upload.
+    later = categorise_transactions(
+        ["ANDY'S - ORLAND PARK ORLAND PARK IL 12/02"],
+        amounts=[-7.0],
+        bank_history={"andys orland park": "Dining"},
+    )
+    assert [d.category for d in same_file] == ["Dining", "Dining"]
+    assert later[0].category == "Dining"
+    assert calls == []  # never asked Gemini

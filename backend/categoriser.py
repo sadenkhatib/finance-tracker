@@ -463,10 +463,14 @@ def categorise_transactions(
     cache_lookup: CacheLookup | None = None,
     cache_store: CacheStore | None = None,
     use_llm: bool = True,
+    bank_history: dict[str, str] | None = None,
 ) -> list[Decision]:
     """Run every transaction through the layers in order. Returns one Decision
     per description, recording both the category and which layer chose it.
-    With use_llm=False nothing is sent to Gemini: unplaced merchants become Other."""
+    With use_llm=False nothing is sent to Gemini: unplaced merchants become Other.
+    bank_history maps merchant keys to the category the user's bank gave them in
+    earlier uploads, so a merchant labelled on a card export keeps that label
+    when it shows up unlabelled in a checking export."""
     n = len(descriptions)
     amounts = amounts if amounts is not None else [0.0] * n
     bank_categories = bank_categories if bank_categories is not None else [""] * n
@@ -491,6 +495,16 @@ def categorise_transactions(
             pending.setdefault(key, []).append(i)
         else:
             decisions[i] = Decision("Other", "default")
+
+    # The bank's own label for the same merchant, from this file or earlier ones,
+    # before asking the shared cache or Gemini.
+    bank_by_key = dict(bank_history or {})
+    for i, d in enumerate(decisions):
+        if d is not None and d.source == "bank":
+            bank_by_key[keys[i]] = d.category
+    for key in [k for k in pending if k in bank_by_key]:
+        for i in pending.pop(key):
+            decisions[i] = Decision(bank_by_key[key], "bank")
 
     if pending and cache_lookup is not None:
         try:

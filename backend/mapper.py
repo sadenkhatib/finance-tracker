@@ -105,6 +105,8 @@ _ABBREVIATIONS = {
     "CTR": "CENTER",
 }
 # First words of two-word city names ("SAN FRANCISCO", "NEW YORK").
+# Joining words that stay lowercase inside a name: "Culvers of Orland Park"
+_SMALL_WORDS = {"OF", "THE", "AND", "AT", "ON", "IN", "BY", "FOR"}
 _CITY_PREFIXES = {"SAN", "SANTA", "LOS", "LAS", "NEW", "ST", "FORT", "EL", "SALT"}
 _MAX_WORDS = 4
 
@@ -173,10 +175,19 @@ def _clean_tokens(description: str) -> list[str]:
         kept.pop()
     if len(kept) > 1 and kept[-1].upper() in _US_STATES:
         kept.pop()  # state
-        if len(kept) > 1:
-            kept.pop()  # city
-        while len(kept) > 1 and kept[-1].upper() in _CITY_PREFIXES:
-            kept.pop()
+        upper = [w.upper() for w in kept]
+        # The town is already in the name: "ANDY'S - ORLAND PARK ORLAND PARK IL"
+        repeat = next(
+            (k for k in (3, 2, 1) if len(kept) > 2 * k and upper[-k:] == upper[-2 * k : -k]),
+            0,
+        )
+        if repeat:
+            del kept[-repeat:]
+        else:
+            if len(kept) > 1:
+                kept.pop()  # city
+            while len(kept) > 1 and kept[-1].upper() in _CITY_PREFIXES:
+                kept.pop()
     return kept[:_MAX_WORDS]
 
 
@@ -199,7 +210,10 @@ def normalise_merchant(description: str) -> str:
     name = " ".join(tokens)
     # Leave names that already have deliberate casing ("DoorDash", "McDonald's") alone.
     if name.isupper() or name.islower():
-        name = " ".join(_title(w) for w in tokens)
+        name = " ".join(
+            w.lower() if i > 0 and w.upper() in _SMALL_WORDS else _title(w)
+            for i, w in enumerate(tokens)
+        )
     return name
 
 

@@ -99,6 +99,30 @@ def list_transactions(ctx: UserContext) -> list[Transaction]:
         start += _PAGE_SIZE
 
 
+def _bank_history(ctx: UserContext) -> dict[str, str]:
+    """{merchant key: category} the user's bank gave in earlier uploads, the
+    most common label per merchant."""
+    labels: dict[str, Counter[str]] = {}
+    start = 0
+    while True:
+        rows = rows_of(
+            ctx.db.table("transactions")
+            .select("description, category")
+            .eq("category_source", "bank")
+            .order("id")
+            .range(start, start + _PAGE_SIZE - 1)
+            .execute()
+        )
+        for r in rows:
+            key = merchant_key(str(r["description"]))
+            if key:
+                labels.setdefault(key, Counter())[str(r["category"])] += 1
+        if len(rows) < _PAGE_SIZE:
+            break
+        start += _PAGE_SIZE
+    return {key: counts.most_common(1)[0][0] for key, counts in labels.items()}
+
+
 class NoUsableRowsError(ValueError):
     """An upload where no row has a readable date and amount."""
 
@@ -133,6 +157,7 @@ def import_transactions(ctx: UserContext, df: pd.DataFrame) -> tuple[list[Transa
         cache_lookup=_cache_lookup(ctx),
         cache_store=_cache_store,
         use_llm=ctx.use_ai,
+        bank_history=_bank_history(ctx),
     )
 
     dates = pd.to_datetime(df["Date"]).dt.strftime("%Y-%m-%d").tolist()
