@@ -368,7 +368,10 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
 _TRANSFER = re.compile(
     r"\b(?:payment\s*-?\s*thank\s*you|thank\s*you\s*for\s*(?:your\s*)?payment|payment\s+received|"
     r"automatic\s+payment\s*-\s*thank|credit\s+card\s+payment|card\s+ending\s+in|"
-    r"online\s+transfer|transfer\s+(?:to|from)|zelle|venmo|cash\s*app|atm\s+withdrawal)\b",
+    r"transfer|zelle|venmo|cash\s*app|withdrawal|wire|real\s*-?\s*time\s+payment|"
+    # Bank charges only: "CLUB FEES" or "MEMBERSHIP FEE" are real purchases.
+    r"(?:service|monthly|maintenance|overdraft|nsf|insufficient\s+funds|returned\s+item|"
+    r"foreign\s+transaction|international\s+transaction|atm|wire)\s+(?:charge|fees?))\b",
     re.IGNORECASE,
 )
 
@@ -515,7 +518,16 @@ def categorise_transactions(
             except Exception as exc:
                 log.warning("Merchant cache write failed: %s", exc)
 
-    return [d if d is not None else Decision("Other", "default") for d in decisions]
+    # Money out can't be income, whatever a lookup said ("INCOMING WIRE FEE").
+    # The user's own corrections are left as they are.
+    return [
+        Decision("Other", d.source)
+        if d is not None and d.category == "Income" and amounts[i] < 0 and d.source != "correction"
+        else d
+        if d is not None
+        else Decision("Other", "default")
+        for i, d in enumerate(decisions)
+    ]
 
 
 def categorise(description: str, corrections: dict[str, str] | None = None) -> str:

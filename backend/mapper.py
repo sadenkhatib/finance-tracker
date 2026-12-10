@@ -125,6 +125,8 @@ def _is_location_or_reference(token: str) -> bool:
 def _clean_tokens(description: str) -> list[str]:
     text = _LEADING_NOISE.sub("", description.strip())
     text = _PROCESSOR_PREFIX.sub("", text)
+    # ACH originator codes US banks append: "... PPD ID: 9111111101", "... WEB ID: 123"
+    text = re.sub(r"\b(?:PPD|WEB|CCD|TEL|ARC|POP|BOC)\s+ID\b.*$", "", text, flags=re.IGNORECASE)
     text = text.replace("*", " * ").replace("/", " / ").replace("#", " #")
     # Web addresses written with spaces instead of dots: "WWW COSTCO COM" → "COSTCO"
     text = re.sub(r"^WWW\s+", "", text, flags=re.IGNORECASE)
@@ -146,7 +148,8 @@ def _clean_tokens(description: str) -> list[str]:
         if _DOMAIN.search(token):
             if kept:
                 break  # "UBER TRIP HELP.UBER.COM" → stop here
-            kept.append(token[: token.index(".")])  # "NETFLIX.COM" → "NETFLIX"
+            site = re.sub(r"^www\.", "", token, flags=re.IGNORECASE)  # "WWW.SHOP.ORG"
+            kept.append(site[: site.index(".")])  # "NETFLIX.COM" → "NETFLIX"
             break  # what follows a domain is billing detail ("APPLE.COM/BILL ICLOUD")
         if _is_location_or_reference(token):
             if kept:

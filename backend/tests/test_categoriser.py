@@ -37,6 +37,9 @@ def no_gemini(monkeypatch: pytest.MonkeyPatch) -> None:
         ("WHOLEFDS MKT #10234", "Wholefds Market"),
         ("AMAZON MKTPL*2K4L19", "Amazon Marketplace"),
         ("WWW COSTCO COM", "Costco"),
+        ("WWW.SHOPNAME.ORG WWW.SHOPNAME.ORG VA 09/11", "Shopname"),
+        ("Pirate Ship      payment    payment         WEB ID: 1234567", "Pirate Ship"),
+        ("ACME CORP PAYROLL PPD ID: 9111111101", "Acme Corp Payroll"),
         ("TRADER JOE S #552", "Trader Joe's"),
         ("COSTCO WHSE #0388", "Costco"),
         ("MEIJER STORE #123", "Meijer"),
@@ -150,6 +153,12 @@ def test_llm_is_skipped_when_switched_off(monkeypatch: pytest.MonkeyPatch) -> No
         "ONLINE TRANSFER TO CHK ...1234",
         "Payment to Chase card ending in 1234 11/02",
         "VENMO PAYMENT 1023456789",
+        "BOOK TRANSFER CREDIT B/O: SOME BANK REF: 12345",
+        "PAYPAL           TRANSFER                   PPD ID: PAYPALSD11",
+        "Online RealTime payment to Brokerage Securities transaction#: 123",
+        "WITHDRAWAL 08/06",
+        "INTERNATIONAL INCOMING WIRE FEE",
+        "MONTHLY SERVICE FEE",
     ],
 )
 def test_transfers_and_card_payments_are_other(description: str) -> None:
@@ -168,3 +177,19 @@ def test_chase_health_and_wellness_label() -> None:
         ["WALGREENS #1234"], bank_categories=["Health & Wellness"], use_llm=False
     )[0]
     assert decision.category == "Health"
+
+
+def test_money_out_is_never_income() -> None:
+    def cache(keys: list[str]) -> dict[str, str]:
+        return {k: "Income" for k in keys}  # a bad cached answer
+
+    out = categorise_transactions(["QWERTY LABS"], amounts=[-15.0], cache_lookup=cache)
+    assert out[0].category == "Other"
+    kept = categorise_transactions(
+        ["QWERTY LABS"], amounts=[-15.0], corrections={"qwerty labs": "Income"}
+    )
+    assert kept[0].category == "Income"  # the user's own choice stands
+
+
+def test_membership_fees_are_not_bank_fees() -> None:
+    assert categorise_transactions(["CITY GYM CLUB FEES"], amounts=[-24.99])[0].category != "Other"
