@@ -60,8 +60,13 @@ def _frame(transactions: list[Transaction]) -> tuple[pd.DataFrame, str]:
     return df, currency
 
 
-def _spending(df: pd.DataFrame) -> pd.DataFrame:
-    out = df[(df["amount"] < 0) & ~df["category"].isin(_NON_SPENDING)].copy()
+def _spending(df: pd.DataFrame, net_refunds: bool = False) -> pd.DataFrame:
+    """Spending rows with a positive `value`. Purchases only by default, for
+    checks on individual charges. With net_refunds, money back in a spending
+    category (a refund) is included with a negative value, so totals net it off."""
+    in_category = ~df["category"].isin(_NON_SPENDING)
+    rows = in_category if net_refunds else in_category & (df["amount"] < 0)
+    out = df[rows].copy()
     out["value"] = -out["amount"]
     return out
 
@@ -192,7 +197,7 @@ def detect_anomalies(df: pd.DataFrame, recurring: list[RecurringPayment]) -> lis
 def monthly_totals(df: pd.DataFrame) -> list[MonthTotal]:
     if df.empty:
         return []
-    spend = _spending(df).groupby("month")["value"].sum()
+    spend = _spending(df, net_refunds=True).groupby("month")["value"].sum().clip(lower=0)
     income = df[(df["amount"] > 0) & (df["category"] == "Income")].groupby("month")["amount"].sum()
     months = pd.period_range(df["month"].min(), df["month"].max(), freq="M")
     return [
@@ -213,7 +218,7 @@ def project_month(df: pd.DataFrame) -> Projection | None:
     """Where the latest month will land: spending so far, plus the remaining
     days at the daily rate of the previous (up to three) full months. Falls
     back to this month's own pace when there's no history."""
-    spend = _spending(df)
+    spend = _spending(df, net_refunds=True)
     if spend.empty:
         return None
     ref_date = df["date"].max()
@@ -394,7 +399,7 @@ def _category_shift_insight(
     if len(complete) < 2:
         return None
     last, prev = pd.Period(complete[-1].month, "M"), pd.Period(complete[-2].month, "M")
-    spend = _spending(df)
+    spend = _spending(df, net_refunds=True)
     by = spend[spend["month"].isin([last, prev])].pivot_table(
         index="category", columns="month", values="value", aggfunc="sum", fill_value=0.0
     )
@@ -427,7 +432,7 @@ def _subscription_insight(
         return None
     annual = sum(r.annual_cost for r in recurring)
     days = max((df["date"].max() - df["date"].min()).days, 30)
-    yearly_spend = float(_spending(df)["value"].sum()) * 365 / days
+    yearly_spend = max(0.0, float(_spending(df, net_refunds=True)["value"].sum())) * 365 / days
     biggest = recurring[0]
     n = len(recurring)
     return _Candidate(
@@ -485,10 +490,12 @@ def _weekend_insight(df: pd.DataFrame) -> _Candidate | None:
 
 
 def _top_category_insight(df: pd.DataFrame) -> _Candidate | None:
-    spend = _spending(df)
+    spend = _spending(df, net_refunds=True)
     if spend.empty:
         return None
-    by = spend.groupby("category")["value"].sum().sort_values(ascending=False)
+    by = spend.groupby("category")["value"].sum().clip(lower=0).sort_values(ascending=False)
+    if by.sum() <= 0:
+        return None
     share = by.iloc[0] / by.sum()
     return _Candidate(
         f"{round(share * 100)}% of your spending goes to {by.index[0]}", "neutral", 0.15

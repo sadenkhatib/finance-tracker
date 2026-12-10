@@ -105,3 +105,15 @@ def test_reference_month_is_latest_data_not_today() -> None:
 def test_empty_history() -> None:
     assert build_analytics([]).recurring == []
     assert build_insights([])[0].text.startswith("Upload")
+
+
+def test_refunds_reduce_monthly_spending() -> None:
+    history = [
+        tx(date(2024, 3, 2), "Shop A", -100.0, "Shopping"),
+        tx(date(2024, 3, 5), "Shop A", 30.0, "Shopping"),  # refund
+        tx(date(2024, 3, 6), "Employer", 2000.0, "Income"),
+        tx(date(2024, 3, 7), "Card payment", 500.0, "Other"),  # neither income nor a refund
+    ]
+    (month,) = build_analytics(history).monthly
+    assert month.spending == 70.0
+    assert month.income == 2000.0

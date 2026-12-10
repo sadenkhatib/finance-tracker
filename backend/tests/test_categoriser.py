@@ -48,7 +48,13 @@ def test_same_merchant_shares_a_key() -> None:
 
 
 def test_layers_run_in_order() -> None:
-    descriptions = ["CORNER PHARMACY", "CORNER PHARMACY", "MYSTERY CO", "ACME PAYROLL", "QWERTY LABS"]
+    descriptions = [
+        "CORNER PHARMACY",
+        "CORNER PHARMACY",
+        "MYSTERY CO",
+        "ACME PAYROLL",
+        "QWERTY LABS",
+    ]
     decisions = categorise_transactions(
         descriptions,
         amounts=[-10, -10, -5, 2000, 50],
