@@ -5,6 +5,10 @@ import type { Category, Transaction, MonthlyDataPoint } from './types';
 const NON_SPENDING: ReadonlySet<Category> = new Set<Category>(['Income', 'Other']);
 export const isSpending = (t: Transaction): boolean => t.amount < 0 && !NON_SPENDING.has(t.category);
 export const isIncome = (t: Transaction): boolean => t.amount > 0 && t.category === 'Income';
+/** Person-to-person app payments, same rule as the backend's PERSON_PAYMENT. */
+const PERSON_PAYMENT = /\b(?:zelle|venmo|cash\s*app)\b/i;
+export const isPersonPayment = (t: Transaction): boolean =>
+  t.category === 'Other' && PERSON_PAYMENT.test(t.description);
 /** Whether any paycheck or other income is in the data. Card-only uploads have none. */
 export const hasIncome = (transactions: Transaction[]): boolean => transactions.some(isIncome);
 /** In a category that counts as spending, whichever way the money went. */

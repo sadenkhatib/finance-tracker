@@ -131,3 +131,16 @@ def test_occasional_bigger_meals_are_not_unusual() -> None:
     found = detect_anomalies(df, [])
     assert [a.category for a in found] == ["Shopping"]
     assert found[0].amount == 420.0
+
+
+def test_payments_to_and_from_people_are_counted_apart() -> None:
+    history = [
+        tx(date(2024, 3, 2), "Shop", -100.0, "Shopping"),
+        tx(date(2024, 3, 3), "Employer", 2000.0, "Income"),
+        tx(date(2024, 3, 4), "Zelle payment to Sam", -600.0, "Other"),
+        tx(date(2024, 3, 5), "Venmo from Alex", 40.0, "Other"),
+        tx(date(2024, 3, 6), "Payment to card", -500.0, "Other"),  # own card: not counted
+    ]
+    (month,) = build_analytics(history).monthly
+    assert (month.spending, month.income) == (100.0, 2000.0)
+    assert (month.sent, month.received) == (600.0, 40.0)

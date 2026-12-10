@@ -375,6 +375,10 @@ _TRANSFER = re.compile(
     re.IGNORECASE,
 )
 
+# Person-to-person apps. Filed as Other (Clarity can't tell rent from paying a
+# friend back), but Cashflow still counts them as money out and in.
+PERSON_PAYMENT = re.compile(r"\b(?:zelle|venmo|cash\s*app)\b", re.IGNORECASE)
+
 _PATTERNS: dict[str, re.Pattern[str]] = {
     category: re.compile(r"\b(?:" + "|".join(re.escape(w) for w in words) + r")\b", re.IGNORECASE)
     for category, words in CATEGORY_KEYWORDS.items()

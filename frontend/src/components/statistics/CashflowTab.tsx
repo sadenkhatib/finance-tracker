@@ -56,21 +56,33 @@ export function CashflowTab({ monthly, keys, currency, hasIncome, onUpload, uplo
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className="stat-grid" style={{ display: 'grid', gap: 16 }}>
-        <StatCard label="Money in" value={money(flow.income)} icon="trendUp" accent={C.blue} sub="Income only, transfers left out" />
-        <StatCard label="Money out" value={money(flow.spending)} icon="trendDown" accent={C.red} sub="Spending, transfers left out" />
+        <StatCard
+          label="Money in"
+          value={money(flow.moneyIn)}
+          icon="trendUp"
+          accent={C.blue}
+          sub={flow.received > 0 ? `Includes ${money(flow.received)} from people` : 'Income, transfers left out'}
+        />
+        <StatCard
+          label="Money out"
+          value={money(flow.moneyOut)}
+          icon="trendDown"
+          accent={C.red}
+          sub={flow.sent > 0 ? `Includes ${money(flow.sent)} sent to people` : 'Spending, transfers left out'}
+        />
         <StatCard
           label="Kept"
           value={signed(flow.net)}
           icon="piggy"
           accent={flow.net >= 0 ? C.green : C.red}
-          sub={rate === null ? 'No income in this period' : `${Math.round(rate * 100)}% of income saved`}
+          sub={rate === null ? 'Nothing came in this period' : `${Math.round(rate * 100)}% of money in`}
         />
         <StatCard
           label="Cushion"
           value={flow.monthsCovered === null ? 'None yet' : `${flow.monthsCovered.toFixed(1)} months`}
           icon="wallet"
           accent={C.gold}
-          sub="Of spending, from what you kept"
+          sub="Of money out, from what you kept"
         />
       </div>
 
@@ -98,8 +110,8 @@ export function CashflowTab({ monthly, keys, currency, hasIncome, onUpload, uplo
                 itemStyle={{ color: C.text, padding: '1px 0' }}
                 cursor={{ fill: 'var(--overlay)' }}
               />
-              <Bar dataKey="income" name="Money in" fill={C.blue} radius={[6, 6, 2, 2]} maxBarSize={30} />
-              <Bar dataKey="spending" name="Money out" fill={C.red} radius={[6, 6, 2, 2]} maxBarSize={30} />
+              <Bar dataKey="moneyIn" name="Money in" fill={C.blue} radius={[6, 6, 2, 2]} maxBarSize={30} />
+              <Bar dataKey="moneyOut" name="Money out" fill={C.red} radius={[6, 6, 2, 2]} maxBarSize={30} />
               <Line dataKey="net" name="Kept" type="monotone" stroke={C.green} strokeWidth={2.5} dot={{ r: 3.5, fill: C.green, strokeWidth: 0 }} activeDot={{ r: 5 }} />
             </ComposedChart>
           </ResponsiveContainer>
@@ -113,11 +125,11 @@ export function CashflowTab({ monthly, keys, currency, hasIncome, onUpload, uplo
         <Card>
           <div style={{ fontSize: 13, color: C.textMid }}>Kept in an average month</div>
           <div style={{ fontFamily: FONT.display, fontSize: 32, fontWeight: 600, letterSpacing: '-0.03em', color: C.text, marginTop: 6 }}>
-            {signed(flow.avgIncome - flow.avgSpending)}
+            {signed(flow.avgIn - flow.avgOut)}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 14, fontSize: 14 }}>
-            <Pair label="Average income" value={money(flow.avgIncome)} color={ink(C.blue)} />
-            <Pair label="Average spending" value={money(flow.avgSpending)} color={ink(C.red)} />
+            <Pair label="Average money in" value={money(flow.avgIn)} color={ink(C.blue)} />
+            <Pair label="Average money out" value={money(flow.avgOut)} color={ink(C.red)} />
           </div>
 
           <div style={{ fontSize: 13, color: C.textLight, marginTop: 24, paddingBottom: 6, borderBottom: `1px solid ${C.border}` }}>
@@ -130,8 +142,8 @@ export function CashflowTab({ monthly, keys, currency, hasIncome, onUpload, uplo
                 <span style={{ fontSize: 14, fontWeight: 600, color: ink(r.net >= 0 ? C.green : C.red) }}>{signed(r.net)}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: C.textLight, marginTop: 4 }}>
-                <span>In {money(r.income)}</span>
-                <span>Out {money(r.spending)}</span>
+                <span>In {money(r.moneyIn)}</span>
+                <span>Out {money(r.moneyOut)}</span>
               </div>
             </div>
           ))}

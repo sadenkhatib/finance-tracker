@@ -3567,37 +3567,51 @@
    {
     "month": "2026-05",
     "spending": 1426.38,
-    "income": 4300.0
+    "income": 4300.0,
+    "sent": 0.0,
+    "received": 0.0
    },
    {
     "month": "2026-06",
     "spending": 1613.94,
-    "income": 4300.0
+    "income": 4300.0,
+    "sent": 0.0,
+    "received": 0.0
    },
    {
     "month": "2026-07",
     "spending": 1562.41,
-    "income": 4300.0
+    "income": 4300.0,
+    "sent": 0.0,
+    "received": 0.0
    },
    {
     "month": "2026-08",
     "spending": 2607.5,
-    "income": 4300.0
+    "income": 4300.0,
+    "sent": 0.0,
+    "received": 0.0
    },
    {
     "month": "2026-09",
     "spending": 1792.25,
-    "income": 4300.0
+    "income": 4300.0,
+    "sent": 0.0,
+    "received": 0.0
    },
    {
     "month": "2026-10",
     "spending": 1962.6,
-    "income": 4300.0
+    "income": 4300.0,
+    "sent": 0.0,
+    "received": 0.0
    },
    {
     "month": "2026-11",
     "spending": 1694.19,
-    "income": 4300.0
+    "income": 4300.0,
+    "sent": 0.0,
+    "received": 0.0
    }
   ],
   "projection": {
@@ -3616,27 +3630,27 @@
  },
  "insights": [
   {
-   "id": "55352b9d-af4c-442d-8489-8e04f158c64f",
+   "id": "c6485e74-4231-4bc2-a0b8-e935f9af26c4",
    "text": "Best Buy at $350 was 7.4\u00d7 your usual Shopping spend",
    "type": "negative"
   },
   {
-   "id": "569bcd2f-b3dd-4220-bc35-ecaa96fdeec0",
+   "id": "aa79aac0-b3fb-4e92-8a29-3f9393a88059",
    "text": "You spend 63% more per day on weekends",
    "type": "negative"
   },
   {
-   "id": "aa7bb015-f648-46ca-8e4c-761fb9692104",
+   "id": "9287e89a-d859-47fd-9d11-08005c8d2277",
    "text": "You spend 48% more per day in the week after payday",
    "type": "negative"
   },
   {
-   "id": "404a1c00-3825-4a2a-946e-f19119e32275",
+   "id": "35231036-482d-4fbb-97bf-df1680513307",
    "text": "28% of your spending goes to Dining",
    "type": "neutral"
   },
   {
-   "id": "9531ab62-5341-40ad-9d6a-6573a87e38ed",
+   "id": "19704207-aa06-4212-8180-74bca723c7c6",
    "text": "Spending was down 14% in November vs October",
    "type": "positive"
   }

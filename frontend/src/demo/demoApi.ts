@@ -8,7 +8,7 @@ import type {
   NewTransaction,
   Transaction,
 } from '../types';
-import { inSpendingCategory, isIncome, isSpending, monthKey, spendValue } from '../utils';
+import { inSpendingCategory, isIncome, isPersonPayment, isSpending, monthKey, spendValue } from '../utils';
 
 /** In-memory stand-in for the API while in demo mode. The dataset is built by
  *  scripts/build_demo_data.py with the real categoriser and analytics, and is
@@ -44,17 +44,27 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 
 /** Monthly totals with the backend's rules (analytics.py), from the current demo transactions. */
 function monthlyTotals(txs: Transaction[]): AnalyticsData['monthly'] {
-  const byMonth = new Map<string, { spending: number; income: number }>();
+  const byMonth = new Map<string, { spending: number; income: number; sent: number; received: number }>();
   for (const t of txs) {
     const m = monthKey(t.date);
-    const row = byMonth.get(m) ?? { spending: 0, income: 0 };
+    const row = byMonth.get(m) ?? { spending: 0, income: 0, sent: 0, received: 0 };
     if (inSpendingCategory(t)) row.spending += spendValue(t);
     else if (isIncome(t)) row.income += t.amount;
+    else if (isPersonPayment(t)) {
+      if (t.amount < 0) row.sent -= t.amount;
+      else row.received += t.amount;
+    }
     byMonth.set(m, row);
   }
   return [...byMonth.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([month, r]) => ({ month, spending: round2(Math.max(0, r.spending)), income: round2(r.income) }));
+    .map(([month, r]) => ({
+      month,
+      spending: round2(Math.max(0, r.spending)),
+      income: round2(r.income),
+      sent: round2(r.sent),
+      received: round2(r.received),
+    }));
 }
 
 /** Analytics redone from the edited transactions where that's simple arithmetic; the pattern

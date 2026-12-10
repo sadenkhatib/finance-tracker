@@ -90,48 +90,63 @@ export function categoryTotals(rows: CategoryMonthRow[]): CategoryTotal[] {
 export interface CashflowRow {
   key: string;
   label: string;
-  income: number;
-  spending: number;
+  /** Income plus money received from people. */
+  moneyIn: number;
+  /** Spending plus money sent to people. */
+  moneyOut: number;
   net: number;
 }
 
 export interface CashflowSummary {
   rows: CashflowRow[];
+  moneyIn: number;
+  moneyOut: number;
   income: number;
+  received: number;
   spending: number;
+  sent: number;
   net: number;
-  /** Share of income kept, or null with no income. */
+  /** Share of money in that was kept, or null with nothing coming in. */
   savingsRate: number | null;
-  avgIncome: number;
-  avgSpending: number;
-  /** Months of average spending the period's surplus would cover. */
+  avgIn: number;
+  avgOut: number;
+  /** Months of average money out the period's surplus would cover. */
   monthsCovered: number | null;
   positiveMonths: number;
 }
 
-/** Built from the backend's monthly totals, so it matches the Overview tab. */
+/** Built from the backend's monthly totals, so it matches the Overview tab.
+ *  Payments to and from people count here (they're real money out and in),
+ *  but not in spending or income elsewhere. Card payments and transfers
+ *  between your own accounts never count. */
 export function cashflow(monthly: MonthTotal[], keys: string[]): CashflowSummary {
   const byKey = new Map(monthly.map((m) => [m.month, m]));
+  const sum = (f: (m: MonthTotal) => number) =>
+    keys.reduce((s, k) => { const m = byKey.get(k); return s + (m ? f(m) : 0); }, 0);
   const rows = keys.map((key) => {
     const m = byKey.get(key);
-    const income = m?.income ?? 0;
-    const spending = m?.spending ?? 0;
-    return { key, label: shortMonth(key), income, spending, net: income - spending };
+    const moneyIn = (m?.income ?? 0) + (m?.received ?? 0);
+    const moneyOut = (m?.spending ?? 0) + (m?.sent ?? 0);
+    return { key, label: shortMonth(key), moneyIn, moneyOut, net: moneyIn - moneyOut };
   });
-  const income = rows.reduce((s, r) => s + r.income, 0);
-  const spending = rows.reduce((s, r) => s + r.spending, 0);
-  const net = income - spending;
+  const moneyIn = rows.reduce((s, r) => s + r.moneyIn, 0);
+  const moneyOut = rows.reduce((s, r) => s + r.moneyOut, 0);
+  const net = moneyIn - moneyOut;
   const n = rows.length || 1;
-  const avgSpending = spending / n;
+  const avgOut = moneyOut / n;
   return {
     rows,
-    income,
-    spending,
+    moneyIn,
+    moneyOut,
+    income: sum((m) => m.income),
+    received: sum((m) => m.received ?? 0),
+    spending: sum((m) => m.spending),
+    sent: sum((m) => m.sent ?? 0),
     net,
-    savingsRate: income > 0 ? net / income : null,
-    avgIncome: income / n,
-    avgSpending,
-    monthsCovered: avgSpending > 0 && net > 0 ? net / avgSpending : null,
+    savingsRate: moneyIn > 0 ? net / moneyIn : null,
+    avgIn: moneyIn / n,
+    avgOut,
+    monthsCovered: avgOut > 0 && net > 0 ? net / avgOut : null,
     positiveMonths: rows.filter((r) => r.net > 0).length,
   };
 }

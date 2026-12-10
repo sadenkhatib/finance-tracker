@@ -98,6 +98,10 @@ class MonthTotal(BaseModel):
     month: str  # YYYY-MM
     spending: float
     income: float
+    # Payments to and from people (Zelle, Venmo...): not spending or income,
+    # but real money out and in, so Cashflow counts them.
+    sent: float = 0.0
+    received: float = 0.0
 
 
 class Projection(BaseModel):

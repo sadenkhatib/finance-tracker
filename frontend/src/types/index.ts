@@ -76,6 +76,10 @@ export interface MonthTotal {
   month: string;
   spending: number;
   income: number;
+  /** Paid to people (Zelle, Venmo...): not spending, but money out. */
+  sent: number;
+  /** Received from people: not income, but money in. */
+  received: number;
 }
 
 export interface Projection {

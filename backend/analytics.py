@@ -16,6 +16,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
+from backend.categoriser import PERSON_PAYMENT
 from backend.models import (
     Analytics,
     Anomaly,
@@ -206,12 +207,19 @@ def monthly_totals(df: pd.DataFrame) -> list[MonthTotal]:
         return []
     spend = _spending(df, net_refunds=True).groupby("month")["value"].sum().clip(lower=0)
     income = df[(df["amount"] > 0) & (df["category"] == "Income")].groupby("month")["amount"].sum()
+    person = df[
+        (df["category"] == "Other") & df["description"].str.contains(PERSON_PAYMENT, na=False)
+    ]
+    sent = (-person[person["amount"] < 0]["amount"]).groupby(person["month"]).sum()
+    received = person[person["amount"] > 0]["amount"].groupby(person["month"]).sum()
     months = pd.period_range(df["month"].min(), df["month"].max(), freq="M")
     return [
         MonthTotal(
             month=str(m),
             spending=round(float(spend.get(m, 0.0)), 2),
             income=round(float(income.get(m, 0.0)), 2),
+            sent=round(float(sent.get(m, 0.0)), 2),
+            received=round(float(received.get(m, 0.0)), 2),
         )
         for m in months
     ]
