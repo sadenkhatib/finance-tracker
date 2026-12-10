@@ -6,6 +6,14 @@ import './landing.css';
 
 const REPO_URL = 'https://github.com/sadenkhatib/finance-tracker';
 const UPDATED = '10 December 2026';
+const CONTACT_EMAIL = 'clarity.finapp@gmail.com';
+
+const Contact = () => (
+  <>
+    email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or{' '}
+    <a href={`${REPO_URL}/issues`} target="_blank" rel="noreferrer">open an issue on GitHub</a>
+  </>
+);
 
 export type LegalDoc = 'privacy' | 'terms';
 
@@ -72,8 +80,9 @@ const PRIVACY: Section[] = [
     body: (
       <p>
         Settings → Your data → Start over deletes all your transactions, and optionally your corrections and budgets,
-        straight away. To delete your account as well, contact us using the details below and it will be removed
-        along with everything linked to it.
+        straight away. To delete your account as well, email{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> from the address you signed up with, and it will be
+        removed along with everything linked to it.
       </p>
     ),
   },
@@ -82,7 +91,7 @@ const PRIVACY: Section[] = [
     body: (
       <p>
         If this policy changes, the date at the top will change with it. Questions or requests:{' '}
-        <a href={`${REPO_URL}/issues`} target="_blank" rel="noreferrer">open an issue on GitHub</a>.
+        <Contact />.
       </p>
     ),
   },
@@ -142,7 +151,7 @@ const TERMS: Section[] = [
     body: (
       <p>
         These terms may change as Clarity does; the date at the top shows the latest version. Questions:{' '}
-        <a href={`${REPO_URL}/issues`} target="_blank" rel="noreferrer">open an issue on GitHub</a>.
+        <Contact />.
       </p>
     ),
   },
