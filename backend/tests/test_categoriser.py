@@ -37,6 +37,9 @@ def no_gemini(monkeypatch: pytest.MonkeyPatch) -> None:
         ("WHOLEFDS MKT #10234", "Wholefds Market"),
         ("AMAZON MKTPL*2K4L19", "Amazon Marketplace"),
         ("WWW COSTCO COM", "Costco"),
+        ("TRADER JOE S #552", "Trader Joe's"),
+        ("COSTCO WHSE #0388", "Costco"),
+        ("MEIJER STORE #123", "Meijer"),
     ],
 )
 def test_normalise_merchant(raw: str, expected: str) -> None:

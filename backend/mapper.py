@@ -87,6 +87,9 @@ _TRAILING_NOISE = {
     "DEBIT",
     "SUBSCRIPTION",
 }
+# Store-format words after a chain's name ("COSTCO WHSE", "MEIJER STORE"), so
+# every branch of the same chain gets the same merchant name.
+_STORE_WORDS = {"WHSE", "WAREHOUSE", "STORE", "STORES", "SUPERCENTER", "SUPERSTORE", "OUTLET"}
 # Weekdays and country codes that trail a name ("LYFT *RIDE SAT", "SPOTIFY USA").
 _TRAILING_CONTEXT = {"MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN", "USA", "US", "UK", "GB"}
 # Common bank abbreviations, spelled out so the name reads naturally.
@@ -152,7 +155,16 @@ def _clean_tokens(description: str) -> list[str]:
             continue
         kept.append(_ABBREVIATIONS.get(token.upper(), token))
 
-    trailing = _LEGAL_SUFFIXES | _TRAILING_NOISE | _TRAILING_CONTEXT
+    # Banks drop apostrophes and leave the "S" on its own: "TRADER JOE S" → "TRADER JOE'S"
+    merged: list[str] = []
+    for token in kept:
+        if token.upper() == "S" and merged and merged[-1][-1:].isalpha():
+            merged[-1] += "'" + token
+        else:
+            merged.append(token)
+    kept = merged
+
+    trailing = _LEGAL_SUFFIXES | _TRAILING_NOISE | _TRAILING_CONTEXT | _STORE_WORDS
     while len(kept) > 1 and kept[-1].upper() in trailing:
         kept.pop()
     if len(kept) > 1 and kept[-1].upper() in _US_STATES:
