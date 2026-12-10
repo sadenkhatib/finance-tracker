@@ -157,10 +157,10 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
         <table className="tx-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
-              {['Description', 'Category', 'Date', 'Amount', ''].map((h) => (
+              {['Merchant', 'Category', 'Date', 'Amount'].map((h) => (
                 <th
                   key={h}
-                  className={h === 'Date' || h === '' ? 'hide-sm' : undefined}
+                  className={h === 'Date' ? 'hide-sm' : undefined}
                   style={{
                     padding: '10px 20px',
                     textAlign: 'left',
@@ -233,14 +233,6 @@ export function Dashboard({ transactions: all, analytics, onAdd, onUpload, uploa
                     }}
                   >
                     {isPos ? '+' : ''}{fmt(Math.abs(tx.amount), tx.currency ?? currency)}
-                  </td>
-                  <td className="hide-sm" style={{ padding: '14px 20px' }}>
-                    <Badge
-                      color={isPos ? C.green : C.red}
-                      bg={isPos ? C.greenLight : C.redLight}
-                    >
-                      {isPos ? 'Income' : 'Expense'}
-                    </Badge>
                   </td>
                 </tr>
               );
