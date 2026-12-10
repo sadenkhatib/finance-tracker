@@ -76,6 +76,7 @@ export const CAT_META: Record<Category, { icon: IconName; color: string }> = {
   Health:        { icon: 'pulse', color: '#e27aa5' },
   Travel:        { icon: 'plane', color: '#e0905f' },
   Utilities:     { icon: 'bolt', color: '#8fa3b8' },
+  Giving:        { icon: 'heart', color: C.gold },
   Income:        { icon: 'briefcase', color: C.blue   },
   Other:         { icon: 'tag', color: C.textLight },
 };
@@ -83,7 +84,7 @@ export const CAT_META: Record<Category, { icon: IconName; color: string }> = {
 export const CATEGORIES: Category[] = [
   'Groceries', 'Dining', 'Transport', 'Entertainment',
   'Subscriptions', 'Shopping', 'Health', 'Travel',
-  'Utilities', 'Income', 'Other',
+  'Utilities', 'Giving', 'Income', 'Other',
 ];
 
 /**

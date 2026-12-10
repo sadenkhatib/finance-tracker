@@ -106,6 +106,12 @@ BANK_CATEGORY_MAP: dict[str, str] = {
     # Utilities — household bills
     "bills & utilities": "Utilities",
     "utilities": "Utilities",
+    # Giving
+    "gifts & donations": "Giving",
+    "charity": "Giving",
+    "charities": "Giving",
+    "donations": "Giving",
+    "charitable giving": "Giving",
     "mobile phone": "Utilities",
     "internet": "Utilities",
     "auto insurance": "Utilities",
@@ -142,6 +148,8 @@ _MCC_RANGES: list[tuple[int, int, str]] = [
     (4812, 4816, "Utilities"),
     (4900, 4900, "Utilities"),
     (4899, 4899, "Subscriptions"),
+    (8398, 8398, "Giving"),  # charitable organisations
+    (8661, 8661, "Giving"),  # religious organisations
     (5968, 5968, "Subscriptions"),
     (5411, 5422, "Groceries"),
     (5441, 5499, "Groceries"),
@@ -334,6 +342,32 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
         "resort",
         "vacation",
     ],
+    "Giving": [
+        "donation",
+        "donations",
+        "donate",
+        "charity",
+        "charities",
+        "charitable",
+        "relief",
+        "appeal",
+        "foundation",
+        "fundraiser",
+        "fundraising",
+        "mosque",
+        "masjid",
+        "islamic center",
+        "church",
+        "parish",
+        "ministries",
+        "temple",
+        "synagogue",
+        "gurdwara",
+        "zakat",
+        "sadaqah",
+        "tithe",
+        "tithing",
+    ],
     "Utilities": [
         "electric",
         "electricity",
@@ -385,12 +419,18 @@ _PATTERNS: dict[str, re.Pattern[str]] = {
 }
 
 
+_ORG_SITE = re.compile(r"\.org\b", re.IGNORECASE)
+
+
 def _keyword_match(description: str) -> str | None:
     if _TRANSFER.search(description):
         return "Other"
     for category, pattern in _PATTERNS.items():
         if pattern.search(description):
             return category
+    # Charities nearly always use .org web addresses ("WWW.SOMECHARITY.ORG").
+    if _ORG_SITE.search(description):
+        return "Giving"
     return None
 
 
@@ -417,6 +457,7 @@ def _llm_categorise(merchants: list[str]) -> dict[str, str]:
     prompt = (
         "You categorise merchants from bank statements.\n"
         f"Allowed categories: {options}.\n"
+        "Giving is for charities, donations and places of worship.\n"
         "Use Other only for transfers, fees or merchants you genuinely cannot place.\n"
         "Return a JSON array with one object per merchant, in the same order: "
         '[{"id": 0, "category": "..."}]\n\n'

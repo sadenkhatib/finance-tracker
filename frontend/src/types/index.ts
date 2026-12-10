@@ -8,6 +8,7 @@ export type Category =
   | 'Health'
   | 'Travel'
   | 'Utilities'
+  | 'Giving'
   | 'Income'
   | 'Other';
 

@@ -12,6 +12,7 @@ Category = Literal[
     "Health",
     "Travel",
     "Utilities",
+    "Giving",
     "Income",
     "Other",
 ]

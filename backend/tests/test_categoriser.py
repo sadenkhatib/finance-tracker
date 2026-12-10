@@ -220,3 +220,18 @@ def test_bank_label_is_reused_for_the_same_merchant(monkeypatch: pytest.MonkeyPa
     assert [d.category for d in same_file] == ["Dining", "Dining"]
     assert later[0].category == "Dining"
     assert calls == []  # never asked Gemini
+
+
+@pytest.mark.parametrize(
+    "description,bank",
+    [
+        ("ISLAMIC RELIEF EM ECOMM", ""),
+        ("PALOS ISLAMIC CENTER", ""),
+        ("GRACE COMMUNITY CHURCH ONLINE", ""),
+        ("WWW.SOMECHARITY.ORG WWW.SOMECHARITY.ORG VA 09/11", ""),
+        ("QWERTY LABS", "Gifts & Donations"),
+    ],
+)
+def test_donations_are_giving(description: str, bank: str) -> None:
+    out = categorise_transactions([description], amounts=[-10.0], bank_categories=[bank])
+    assert out[0].category == "Giving"
