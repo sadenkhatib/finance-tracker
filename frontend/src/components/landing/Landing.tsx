@@ -267,9 +267,9 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
                 fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: 13, lineHeight: 1.8,
                 color: 'var(--text-mid)', overflowX: 'auto',
               }}>{`[
-  "Blue Bottle Coffe",
+  "Northside Coffee",
   "Local Taqueria",
-  "Paddle Software"
+  "Fernwood Studio"
 ]`}</pre>
               <div style={{ fontSize: 13, color: 'var(--text-mid)', marginTop: 14, lineHeight: 1.6 }}>
                 Three merchant names from a 95-row file. The other rows were categorised without AI.

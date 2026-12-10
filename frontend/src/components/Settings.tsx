@@ -286,7 +286,7 @@ export function Settings({ transactionCount, onClearData }: SettingsProps) {
             </p>
             <p>
               <strong style={{ color: C.text, fontWeight: 600 }}>What Gemini receives.</strong> Only cleaned merchant names,
-              such as "Blue Bottle Coffee". Never amounts, dates, account details or your name. Clarity uses Gemini's free
+              such as "Northside Coffee". Never amounts, dates, account details or your name. Clarity uses Gemini's free
               tier, and Google may use what it receives to improve its products.
             </p>
             <p>
