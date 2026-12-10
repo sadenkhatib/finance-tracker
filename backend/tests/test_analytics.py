@@ -117,3 +117,17 @@ def test_refunds_reduce_monthly_spending() -> None:
     (month,) = build_analytics(history).monthly
     assert month.spending == 70.0
     assert month.income == 2000.0
+
+
+def test_occasional_bigger_meals_are_not_unusual() -> None:
+    def day(n: int) -> date:
+        return START + timedelta(days=n)
+
+    lunches = [tx(day(i * 3), "Cafe", -12.0 - i % 5, "Dining") for i in range(14)]
+    dinners = [tx(day(i * 9 + 1), "Bistro", -85.0 - i * 10, "Dining") for i in range(5)]
+    one_off = [tx(START + timedelta(days=50), "Gadget Store", -420.0, "Shopping")]
+    shopping = [tx(START + timedelta(days=i * 4), "Shop", -20.0 - i, "Shopping") for i in range(10)]
+    df, _ = _frame(lunches + dinners + one_off + shopping)
+    found = detect_anomalies(df, [])
+    assert [a.category for a in found] == ["Shopping"]
+    assert found[0].amount == 420.0

@@ -149,14 +149,15 @@ def detect_recurring(df: pd.DataFrame) -> list[RecurringPayment]:
 # ── Anomalies ─────────────────────────────────────────────────────────────────
 
 _MIN_CATEGORY_SIZE = 6
-_ROBUST_Z = 3.5
+_ANOMALY_VS_HIGH_END = 2.5
 
 
 def detect_anomalies(df: pd.DataFrame, recurring: list[RecurringPayment]) -> list[Anomaly]:
-    """Unusually large charges for their category, using a robust z-score
-    (median and MAD rather than mean and std, so one big charge can't hide
-    itself by inflating the average). Recurring bills are skipped: rent is
-    always large next to a phone bill, and that isn't news."""
+    """Charges that stand out even against your bigger purchases in the same
+    category: at least 2.5x the 90th-percentile of the category's other charges
+    (and 3x the typical one). Comparing with the top of the range rather than
+    the middle matters because spending is lopsided: lots of $15 lunches and the
+    odd $90 dinner is normal, not news. Recurring bills are skipped too."""
     spend = _spending(df)
     if spend.empty:
         return []
@@ -167,17 +168,23 @@ def detect_anomalies(df: pd.DataFrame, recurring: list[RecurringPayment]) -> lis
     for category, g in spend.groupby("category"):
         if len(g) < _MIN_CATEGORY_SIZE:
             continue
-        median = float(g["value"].median())
-        mad = float((g["value"] - median).abs().median()) or 0.1 * median
-        if median <= 0 or mad <= 0:
+        values = g["value"].astype(float)
+        median = float(values.median())
+        if median <= 0:
             continue
-        for _, row in g.iterrows():
+        for idx, row in g.iterrows():
             value = float(row["value"])
-            score = 0.6745 * (value - median) / mad
-            if score > _ROBUST_Z and value >= 2 * median and value - median >= 10:
+            high_end = float(values.drop(idx).quantile(0.9))
+            if high_end <= 0:
+                continue
+            if (
+                value >= _ANOMALY_VS_HIGH_END * high_end
+                and value >= 3 * median
+                and value - median >= 10
+            ):
                 found.append(
                     (
-                        score,
+                        value / high_end,
                         Anomaly(
                             transaction_id=str(row["id"]),
                             category=str(category),

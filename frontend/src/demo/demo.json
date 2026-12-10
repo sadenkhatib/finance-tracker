@@ -3561,97 +3561,6 @@
     "amount": 214.0,
     "typical": 16.93,
     "times_typical": 12.6
-   },
-   {
-    "transaction_id": "9bdf7543-7afd-5dd2-8977-c78c32d1f52c",
-    "category": "Dining",
-    "amount": 89.17,
-    "typical": 16.93,
-    "times_typical": 5.3
-   },
-   {
-    "transaction_id": "28676ffb-1794-5b90-a176-d341f0b7a60d",
-    "category": "Dining",
-    "amount": 89.15,
-    "typical": 16.93,
-    "times_typical": 5.3
-   },
-   {
-    "transaction_id": "43b0189d-7372-5fdd-8658-e2402892de4c",
-    "category": "Dining",
-    "amount": 86.7,
-    "typical": 16.93,
-    "times_typical": 5.1
-   },
-   {
-    "transaction_id": "d3b89e9a-76cd-5c1a-9fe6-dfd1cdf1d0de",
-    "category": "Dining",
-    "amount": 85.51,
-    "typical": 16.93,
-    "times_typical": 5.1
-   },
-   {
-    "transaction_id": "38b4f0a7-7a13-5a49-868c-cdb034c55794",
-    "category": "Dining",
-    "amount": 81.34,
-    "typical": 16.93,
-    "times_typical": 4.8
-   },
-   {
-    "transaction_id": "c720dd1b-8c9b-5d31-9e94-f53837324169",
-    "category": "Dining",
-    "amount": 79.52,
-    "typical": 16.93,
-    "times_typical": 4.7
-   },
-   {
-    "transaction_id": "5bd01543-b52d-5ff8-bde1-2019250fe26c",
-    "category": "Dining",
-    "amount": 78.74,
-    "typical": 16.93,
-    "times_typical": 4.7
-   },
-   {
-    "transaction_id": "ecd1dc97-22b8-5660-b583-41935ce22aec",
-    "category": "Dining",
-    "amount": 76.46,
-    "typical": 16.93,
-    "times_typical": 4.5
-   },
-   {
-    "transaction_id": "4932c166-a419-53bd-8a1b-689a503e603f",
-    "category": "Dining",
-    "amount": 75.02,
-    "typical": 16.93,
-    "times_typical": 4.4
-   },
-   {
-    "transaction_id": "5517bfe8-e9e3-51bf-b806-0c918c5ef5c5",
-    "category": "Dining",
-    "amount": 74.62,
-    "typical": 16.93,
-    "times_typical": 4.4
-   },
-   {
-    "transaction_id": "2e3ad97c-d0de-5ca2-8933-ba2aafbfdc67",
-    "category": "Dining",
-    "amount": 73.64,
-    "typical": 16.93,
-    "times_typical": 4.3
-   },
-   {
-    "transaction_id": "ab9c6a82-21ed-579d-ad04-6875d4fb96c8",
-    "category": "Dining",
-    "amount": 73.01,
-    "typical": 16.93,
-    "times_typical": 4.3
-   },
-   {
-    "transaction_id": "35e18187-9ab7-5517-afab-d1e2d29b9e02",
-    "category": "Dining",
-    "amount": 71.07,
-    "typical": 16.93,
-    "times_typical": 4.2
    }
   ],
   "monthly": [
@@ -3707,27 +3616,27 @@
  },
  "insights": [
   {
-   "id": "daac32e0-2f2f-424e-86dd-aa2e630ef36c",
+   "id": "55352b9d-af4c-442d-8489-8e04f158c64f",
    "text": "Best Buy at $350 was 7.4\u00d7 your usual Shopping spend",
    "type": "negative"
   },
   {
-   "id": "4f3cba73-a7ef-42ae-a954-fc4843bbce8a",
+   "id": "569bcd2f-b3dd-4220-bc35-ecaa96fdeec0",
    "text": "You spend 63% more per day on weekends",
    "type": "negative"
   },
   {
-   "id": "2817b49c-7f09-46dc-b091-a9a5f18b6620",
+   "id": "aa7bb015-f648-46ca-8e4c-761fb9692104",
    "text": "You spend 48% more per day in the week after payday",
    "type": "negative"
   },
   {
-   "id": "17a6b0aa-cb87-46be-824c-516e2d6b56ea",
+   "id": "404a1c00-3825-4a2a-946e-f19119e32275",
    "text": "28% of your spending goes to Dining",
    "type": "neutral"
   },
   {
-   "id": "dc4ba234-638d-43cb-9b3a-7694fdc4c0b1",
+   "id": "9531ab62-5341-40ad-9d6a-6573a87e38ed",
    "text": "Spending was down 14% in November vs October",
    "type": "positive"
   }
