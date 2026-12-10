@@ -99,9 +99,22 @@ def list_transactions(ctx: UserContext) -> list[Transaction]:
         start += _PAGE_SIZE
 
 
+class NoUsableRowsError(ValueError):
+    """An upload where no row has a readable date and amount."""
+
+
 def import_transactions(ctx: UserContext, df: pd.DataFrame) -> tuple[list[Transaction], int]:
     """Categorise and store a mapped CSV. Returns (newly added, duplicates skipped)."""
+    if df.empty:
+        raise NoUsableRowsError("This file has no transactions in it.")
     df = df.dropna(subset=["Date", "Amount"]).reset_index(drop=True)
+    if df.empty:
+        # Every row lost its date or amount: the file wasn't read as intended,
+        # which shouldn't be reported as "nothing new".
+        raise NoUsableRowsError(
+            "Couldn't read the dates or amounts in this file. "
+            "Check it's the CSV export from your bank, not a statement."
+        )
     descriptions = df["Description"].fillna("").astype(str).tolist()
     signed = [
         abs(float(a)) if str(t).lower() == "credit" else -abs(float(a))

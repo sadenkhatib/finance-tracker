@@ -1,14 +1,12 @@
-import io
 import uuid
 from typing import Annotated
 
-import pandas as pd
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Response, UploadFile, status
 from starlette.concurrency import run_in_threadpool
 
 from backend import repository
 from backend.db import UserContext, get_user
-from backend.mapper import map_csv
+from backend.mapper import map_csv, read_bank_csv
 from backend.models import ClearResult, NewTransaction, Transaction
 
 router = APIRouter(prefix="/transactions", tags=["transactions"])
@@ -31,7 +29,7 @@ async def upload_csv(
 
     contents = await file.read()
     try:
-        df = pd.read_csv(io.BytesIO(contents))
+        df = read_bank_csv(contents)
     except Exception as exc:
         raise HTTPException(status_code=422, detail=f"Could not parse CSV: {exc}") from exc
 
@@ -42,7 +40,10 @@ async def upload_csv(
             detail=f"CSV is missing required columns. {' '.join(warnings)}",
         )
 
-    added, _skipped = await run_in_threadpool(repository.import_transactions, user, df)
+    try:
+        added, _skipped = await run_in_threadpool(repository.import_transactions, user, df)
+    except repository.NoUsableRowsError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     return added
 
 

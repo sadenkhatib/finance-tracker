@@ -1,3 +1,4 @@
+import io
 import re
 
 import pandas as pd
@@ -370,6 +371,15 @@ def apply_mapping(df: pd.DataFrame, mapping: dict[str, str]) -> pd.DataFrame:
     if "Bank Category" not in df.columns:
         df["Bank Category"] = ""
     return df
+
+
+def read_bank_csv(contents: bytes) -> pd.DataFrame:
+    """Read an uploaded export. `index_col=False` matters: some banks (Chase
+    checking, for one) end every row with an extra comma, one more field than
+    the header has. pandas would otherwise take the first field as a row label
+    and shift every column left, so dates end up under the wrong heading.
+    utf-8-sig drops the byte-order mark some exports start with."""
+    return pd.read_csv(io.BytesIO(contents), index_col=False, encoding="utf-8-sig")
 
 
 def map_csv(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, str], list[str]]:

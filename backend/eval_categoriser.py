@@ -17,7 +17,7 @@ import pandas as pd
 from dotenv import load_dotenv
 
 from backend.categoriser import categorise_transactions
-from backend.mapper import map_csv
+from backend.mapper import map_csv, read_bank_csv
 
 ROOT = Path(__file__).resolve().parent.parent
 LAYERS = ["correction", "bank", "keyword", "sign", "cache", "llm", "default"]
@@ -39,7 +39,7 @@ def main() -> None:
 
     print(f"{'file':28} {'rows':>5} {'other':>7}  " + " ".join(f"{name:>10}" for name in LAYERS))
     for path in sorted((ROOT / "sample_data").glob("*.csv")):
-        df, _, _ = map_csv(pd.read_csv(path))
+        df, _, _ = map_csv(read_bank_csv(Path(path).read_bytes()))
         df = df.dropna(subset=["Date", "Amount"]).reset_index(drop=True)
         descriptions = df["Description"].fillna("").astype(str).tolist()
         amounts = [
