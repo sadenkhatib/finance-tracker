@@ -1,31 +1,35 @@
 import { C, FONT } from '../tokens';
 
 /**
- * Clarity mark: three concentric arcs opening to the upper right around a
- * focal point, a "C" that reads as a lens coming into focus.
- * Monochrome; it takes the current text colour.
+ * Clarity mark: three category bars, long, short, long, that together read as
+ * a "C", for spending sorted into categories. A dark tile with a faint ring so
+ * it holds its edge on the dark theme too. Same drawing as public/favicon.svg.
  */
 export function LogoMark({ size = 28, title }: { size?: number; title?: string }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="-2 -2 36 36"
+      viewBox="0 0 32 32"
       fill="none"
       role={title ? 'img' : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
       style={{ display: 'block', flexShrink: 0 }}
     >
-      <g stroke="currentColor" strokeWidth={2.2} strokeLinecap="round">
-        <path d="M20.79 2.84A14 14 0 1 0 29.79 13.57" />
-        <path d="M17.39 6.10A10 10 0 1 0 25.99 16.35" />
-        <path d="M14.96 10.09A6 6 0 1 0 21.64 18.05" />
+      <rect width="32" height="32" rx="8" fill="#121313" />
+      <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="rgba(255,255,255,0.1)" />
+      <g strokeWidth={3.6} strokeLinecap="round">
+        <path d="M9.5 9.5h13" stroke={MARK.bar} />
+        <path d="M9.5 16h6.5" stroke={MARK.accent} />
+        <path d="M9.5 22.5h13" stroke={MARK.bar} />
       </g>
-      <circle cx={16} cy={16} r={2.2} fill="currentColor" />
     </svg>
   );
 }
+
+/** The mark's own colours: a lighter cut of the brand teal, and the brand gold. */
+const MARK = { bar: '#5fd3b0', accent: C.gold } as const;
 
 /** Mark plus wordmark, used in the sidebar and on the sign-in page. */
 export function Logo({ size = 30, fontSize = 20 }: { size?: number; fontSize?: number }) {
