@@ -8,7 +8,7 @@ import type {
   NewTransaction,
   Transaction,
 } from '../types';
-import { isIncome, isSpending, monthKey } from '../utils';
+import { inSpendingCategory, isIncome, isSpending, monthKey, spendValue } from '../utils';
 
 /** In-memory stand-in for the API while in demo mode. The dataset is built by
  *  scripts/build_demo_data.py with the real categoriser and analytics, and is
@@ -48,13 +48,13 @@ function monthlyTotals(txs: Transaction[]): AnalyticsData['monthly'] {
   for (const t of txs) {
     const m = monthKey(t.date);
     const row = byMonth.get(m) ?? { spending: 0, income: 0 };
-    if (isSpending(t)) row.spending += -t.amount;
+    if (inSpendingCategory(t)) row.spending += spendValue(t);
     else if (isIncome(t)) row.income += t.amount;
     byMonth.set(m, row);
   }
   return [...byMonth.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([month, r]) => ({ month, spending: round2(r.spending), income: round2(r.income) }));
+    .map(([month, r]) => ({ month, spending: round2(Math.max(0, r.spending)), income: round2(r.income) }));
 }
 
 /** Analytics redone from the edited transactions where that's simple arithmetic; the pattern
@@ -93,9 +93,9 @@ function liveInsights(d: DemoData): Insight[] {
       const totals = new Map<string, number>();
       let all = 0;
       for (const t of d.transactions) {
-        if (!isSpending(t) || monthKey(t.date) > ref) continue;
-        totals.set(t.category, (totals.get(t.category) ?? 0) - t.amount);
-        all -= t.amount;
+        if (!inSpendingCategory(t) || monthKey(t.date) > ref) continue;
+        totals.set(t.category, (totals.get(t.category) ?? 0) + spendValue(t));
+        all += spendValue(t);
       }
       const top = [...totals.entries()].sort((x, y) => y[1] - x[1])[0];
       if (top && all > 0) out.push({ ...ins, text: `${Math.round((top[1] / all) * 100)}% of your spending goes to ${top[0]}` });

@@ -1,5 +1,5 @@
 import type { Category, MonthTotal, Transaction } from './types';
-import { isSpending, monthKey } from './utils';
+import { inSpendingCategory, monthKey, spendValue } from './utils';
 
 /** Time windows offered on the Statistics tabs. */
 export type Range = '3m' | '6m' | '1y' | 'all';
@@ -46,12 +46,17 @@ export function spendingByMonth(transactions: Transaction[], keys: string[]): Ca
     keys.map((k) => [k, { key: k, label: shortMonth(k), total: 0, byCat: {} }]),
   );
   for (const t of transactions) {
-    if (!isSpending(t)) continue;
+    if (!inSpendingCategory(t)) continue;
     const row = rows.get(monthKey(t.date));
     if (!row) continue;
-    const v = -t.amount;
-    row.total += v;
-    row.byCat[t.category] = (row.byCat[t.category] ?? 0) + v;
+    row.byCat[t.category] = (row.byCat[t.category] ?? 0) + spendValue(t);
+  }
+  // Refunds are netted off; a category can't go below zero in a month.
+  for (const row of rows.values()) {
+    for (const [cat, v] of Object.entries(row.byCat) as [Category, number][]) {
+      if (v <= 0) delete row.byCat[cat];
+    }
+    row.total = Object.values(row.byCat).reduce((a, b) => a + (b ?? 0), 0);
   }
   return [...rows.values()];
 }

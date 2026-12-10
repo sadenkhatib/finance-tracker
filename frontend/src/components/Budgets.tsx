@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Icon } from './Icon';
 import { api } from '../api/client';
 import { C, CAT_META, FONT, ink } from '../tokens';
-import { fmt, isInMonth, latestMonth, mainCurrency, monthLabel as labelFor } from '../utils';
+import { fmt, isInMonth, latestMonth, mainCurrency, monthLabel as labelFor, spendByCategory } from '../utils';
 import { Card, StatCard, Badge } from './shared';
 import { pageTitle, pageSub, cardTitle } from '../textStyles';
 import type { Transaction, Category, Budget } from '../types';
@@ -48,12 +48,9 @@ export function Budgets({ transactions }: BudgetsProps) {
 
   const budgets = useMemo(() => {
     const monthlyTxs = transactions.filter(
-      (t) => isInMonth(t.date, month) && t.amount < 0 && (t.currency ?? 'USD') === currency,
+      (t) => isInMonth(t.date, month) && (t.currency ?? 'USD') === currency,
     );
-    const spentMap: Partial<Record<Category, number>> = {};
-    monthlyTxs.forEach((t) => {
-      spentMap[t.category] = (spentMap[t.category] ?? 0) + Math.abs(t.amount);
-    });
+    const spentMap: Partial<Record<Category, number>> = spendByCategory(monthlyTxs);
     return configs.map((b) => ({
       ...b,
       spent: spentMap[b.category] ?? 0,

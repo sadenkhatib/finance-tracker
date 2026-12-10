@@ -5,6 +5,20 @@ import type { Category, Transaction, MonthlyDataPoint } from './types';
 const NON_SPENDING: ReadonlySet<Category> = new Set<Category>(['Income', 'Other']);
 export const isSpending = (t: Transaction): boolean => t.amount < 0 && !NON_SPENDING.has(t.category);
 export const isIncome = (t: Transaction): boolean => t.amount > 0 && t.category === 'Income';
+/** In a category that counts as spending, whichever way the money went. */
+export const inSpendingCategory = (t: Transaction): boolean => !NON_SPENDING.has(t.category);
+/** What a transaction adds to spending totals: purchases add, refunds take away
+ *  (same as the backend's `_spending(net_refunds=True)`). Totals are floored at zero. */
+export const spendValue = (t: Transaction): number => (inSpendingCategory(t) ? -t.amount : 0);
+/** Spending per category, refunds netted off, categories with nothing left dropped. */
+export function spendByCategory(transactions: Transaction[]): Record<string, number> {
+  const byCat: Record<string, number> = {};
+  for (const t of transactions) {
+    if (inSpendingCategory(t)) byCat[t.category] = (byCat[t.category] ?? 0) + spendValue(t);
+  }
+  for (const k of Object.keys(byCat)) if (byCat[k] <= 0) delete byCat[k];
+  return byCat;
+}
 
 export const fmt = (n: number, currency = 'USD') =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(n);
@@ -72,10 +86,10 @@ export function groupByMonth(transactions: Transaction[], anchor: string): Month
     const entry = monthMap[monthKey(tx.date)];
     if (!entry) return;
     if (isIncome(tx)) entry.income += tx.amount;
-    else if (isSpending(tx)) entry.expense += Math.abs(tx.amount);
+    else if (inSpendingCategory(tx)) entry.expense += spendValue(tx);
   });
 
   return Object.entries(monthMap)
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([, { income, expense, label }]) => ({ month: label, income, expense }));
+    .map(([, { income, expense, label }]) => ({ month: label, income, expense: Math.max(0, expense) }));
 }
