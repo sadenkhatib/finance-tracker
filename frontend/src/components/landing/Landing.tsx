@@ -347,6 +347,10 @@ export function Landing({ onSignIn, onSignUp, onDemo }: Props) {
           </div>
           <div className="lp-footer-base">
             <span>© {new Date().getFullYear()} Clarity</span>
+            <span className="lp-footer-legal">
+              <a href="/privacy">Privacy policy</a>
+              <a href="/terms">Terms</a>
+            </span>
           </div>
         </div>
       </footer>

@@ -216,6 +216,10 @@ export function AuthPage({ initialMode = 'login', onBack }: Props) {
                   {mode === 'login' ? 'Sign up' : 'Sign in'}
                 </button>
               </div>
+              <p className="au-legal">
+                By continuing, you agree to the <a href="/terms">terms</a> and{' '}
+                <a href="/privacy">privacy policy</a>.
+              </p>
             </>
           )}
         </motion.div>
