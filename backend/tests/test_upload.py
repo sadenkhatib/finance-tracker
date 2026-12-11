@@ -35,3 +35,21 @@ def test_unreadable_dates_are_an_error_not_nothing_new() -> None:
     ctx = UserContext(id="u", db=None)  # type: ignore[arg-type]  # never reached
     with pytest.raises(repository.NoUsableRowsError):
         repository.import_transactions(ctx, df)
+
+
+def test_oversized_upload_is_refused() -> None:
+    from fastapi.testclient import TestClient
+
+    from backend.db import get_user
+    from backend.main import app
+    from backend.routers.transactions import MAX_UPLOAD_BYTES
+
+    app.dependency_overrides[get_user] = lambda: UserContext(id="u", db=None)  # type: ignore[arg-type]
+    try:
+        big = b"Date,Description,Amount\n" + b"x" * MAX_UPLOAD_BYTES
+        res = TestClient(app).post(
+            "/transactions/upload", files={"file": ("big.csv", big, "text/csv")}
+        )
+    finally:
+        app.dependency_overrides.clear()
+    assert res.status_code == 413

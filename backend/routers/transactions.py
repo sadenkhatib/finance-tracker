@@ -19,6 +19,10 @@ def get_transactions(user: CurrentUser) -> list[Transaction]:
     return repository.list_transactions(user)
 
 
+# Years of bank history is well under 1 MB; anything far bigger isn't a bank export.
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+
+
 @router.post("/upload", response_model=list[Transaction])
 async def upload_csv(
     user: CurrentUser,
@@ -27,7 +31,11 @@ async def upload_csv(
     if not file.filename or not file.filename.lower().endswith(".csv"):
         raise HTTPException(status_code=400, detail="Only CSV files are accepted.")
 
-    contents = await file.read()
+    contents = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(contents) > MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=413, detail="This file is too large. Bank CSV exports are under 5 MB."
+        )
     try:
         df = read_bank_csv(contents)
     except Exception as exc:
