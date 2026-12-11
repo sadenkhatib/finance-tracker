@@ -5,6 +5,7 @@ access token and returns a client that acts as that user, so Postgres
 row-level security limits every query to the caller's own rows.
 """
 
+import logging
 import os
 from dataclasses import dataclass
 from functools import lru_cache
@@ -14,6 +15,8 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from supabase import Client, ClientOptions, create_client
+
+log = logging.getLogger(__name__)
 
 _bearer = HTTPBearer(auto_error=False)
 
@@ -80,6 +83,9 @@ def get_user(
     try:
         response = _auth_client().auth.get_user(token)
     except Exception as exc:
+        # The token itself is never logged; the error type and message are
+        # enough to tell a bad token from a misconfigured server.
+        log.warning("Token check failed: %s: %s", type(exc).__name__, exc)
         raise _unauthorised("Session expired or invalid. Please sign in again.") from exc
 
     if response is None or response.user is None:
