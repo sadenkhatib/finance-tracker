@@ -16,13 +16,62 @@
       })();
     </script>
     <title>Clarity — Finance Tracker</title>
+    <meta
+      name="description"
+      content="Clarity turns the CSV export from your bank into categorised transactions, spending trends, cashflow, budgets and insights."
+    />
+    <style>
+      /* Shown until the app loads, and to crawlers that don't run JavaScript,
+         so it carries its own colours instead of relying on the app's CSS. */
+      body:has(.static-home) { margin: 0; background: #f3f4f4; }
+      .static-home { --sh-text: #121313; --sh-mid: #52585a; max-width: 640px; margin: 0 auto; padding: 72px 28px; font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.7; color: var(--sh-mid); }
+      @media (prefers-color-scheme: dark) {
+        body:has(.static-home) { background: #121313; }
+        .static-home { --sh-text: #f3f4f4; --sh-mid: #a3aaad; }
+      }
+      .static-home h1 { margin: 0; font-family: 'Sora', system-ui, sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: var(--sh-text); }
+      .static-home h2 { margin: 32px 0 0; font-family: 'Sora', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: var(--sh-text); }
+      .static-home p, .static-home ul { margin: 12px 0 0; }
+      .static-home ul { padding-left: 20px; }
+      .static-home a { color: var(--sh-text); text-underline-offset: 3px; text-decoration-color: #14b48c; }
+      .static-home a:hover { opacity: 0.75; }
+      .static-home a:focus-visible { outline: 2px solid #14b48c; outline-offset: 2px; border-radius: 2px; }
+    </style>
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sora:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="static-home">
+        <h1>Clarity</h1>
+        <p>
+          Clarity is a personal finance app. Upload the CSV export from your bank and Clarity cleans up the
+          merchant names, puts each transaction in a category, and shows your spending trends, cashflow,
+          budgets and insights about your spending habits.
+        </p>
+        <h2>What Clarity does</h2>
+        <ul>
+          <li>Reads CSV exports from most banks with no setup.</li>
+          <li>Categorises transactions and learns from the corrections you make.</li>
+          <li>Shows monthly spending, money in and out, and budgets by category.</li>
+          <li>Finds recurring payments, unusual charges and spending patterns.</li>
+        </ul>
+        <h2>Why Clarity asks for your data</h2>
+        <p>
+          Signing in with Google gives Clarity your name and email address, used only to create your account
+          and keep your data private to you. The transactions you upload are stored so you can see them
+          across visits, and only your account can read them. Clarity doesn't sell data or show ads. If you
+          turn AI categorisation on, only cleaned merchant names are sent to Google's Gemini.
+        </p>
+        <p>
+          <a href="https://clarityfinancetracker.vercel.app/privacy">Privacy policy</a> ·
+          <a href="https://clarityfinancetracker.vercel.app/terms">Terms of service</a> ·
+          Contact: <a href="mailto:clarity.finapp@gmail.com">clarity.finapp@gmail.com</a>
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
