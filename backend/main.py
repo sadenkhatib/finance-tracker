@@ -32,6 +32,7 @@ app.include_router(budgets.router)
 app.include_router(analytics.router)
 
 
-@app.get("/health")
+# HEAD too: uptime monitors such as UptimeRobot check with HEAD by default.
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health() -> dict[str, str]:
     return {"status": "ok"}
